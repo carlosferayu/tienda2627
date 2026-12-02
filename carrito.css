@@ -1,0 +1,244 @@
+/* ==========================================
+   ESTILOS GENERALES
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==========================================
+   NAV Y FOOTER
+   (SUSTITUYE ESTA SECCIÓN por los estilos de nav,
+   header y footer que ya usas en index.html,
+   productos.html y contacto.html para que sean iguales)
+   ========================================== */
+nav {
+    background-color: #222;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #ffb400;
+}
+
+footer {
+    background-color: #222;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+    margin-top: auto;
+}
+
+/* ==========================================
+   CONTENEDOR PRINCIPAL
+   ========================================== */
+.contenedor {
+    width: 90%;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+.contenedor h1 {
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+/* ==========================================
+   CARRITO: productos a la izquierda, resumen a la derecha
+   ========================================== */
+.carrito {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+/* ---------- Productos ---------- */
+.productos {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.producto {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.producto img {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.info-producto {
+    flex: 1;
+}
+
+.info-producto h3 {
+    margin-bottom: 8px;
+}
+
+.precio {
+    color: #666;
+    margin-bottom: 12px;
+}
+
+#subtotal {
+    font-size: 1.2rem;
+    white-space: nowrap;
+}
+
+/* ---------- Cantidad ---------- */
+.cantidad {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.cantidad button {
+    width: 32px;
+    height: 32px;
+    border: 1px solid #ccc;
+    background-color: #fff;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.cantidad button:hover {
+    background-color: #eee;
+}
+
+.cantidad span {
+    min-width: 20px;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* ---------- Botón eliminar ---------- */
+.eliminar {
+    background: none;
+    border: none;
+    color: #d9534f;
+    cursor: pointer;
+    text-decoration: underline;
+    font-size: 0.9rem;
+}
+
+.eliminar:hover {
+    color: #a94442;
+}
+
+/* ---------- Carrito vacío ---------- */
+.vacio {
+    text-align: center;
+    padding: 40px 10px;
+    color: #666;
+}
+
+.vacio h3 {
+    margin-bottom: 10px;
+    color: #333;
+}
+
+/* ==========================================
+   RESUMEN DEL PEDIDO
+   ========================================== */
+.resumen {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.resumen h2 {
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+}
+
+.linea {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.linea.total {
+    font-weight: bold;
+    font-size: 1.2rem;
+    border-bottom: none;
+    margin-top: 5px;
+}
+
+.comprar {
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px;
+    background-color: #28a745;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.comprar:hover {
+    background-color: #218838;
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+@media (max-width: 800px) {
+    .carrito {
+        grid-template-columns: 1fr;
+    }
+
+    .producto {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .cantidad {
+        justify-content: center;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
