@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="carrito.css">
+    <title>Mi carrito</title>
+</head>
+
+<body>
+
+    <!-- NAV PRINCIPAL -->
+    <nav>
+        <h2>Mi Tienda</h2>
+
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="productos.html">Productos</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+            <li><a href="carrito.html">Carrito 🛒</a></li>
+        </ul>
+    </nav>
+
+    <!-- CARRITO DE COMPRA -->
+    <main class="contenedor">
+
+        <h1>Mi carrito de compra 🛒</h1>
+
+        <section class="carrito">
+
+            <!-- PRODUCTO AÑADIDO -->
+            <div class="productos" id="productos">
+
+                <div class="producto" id="producto">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"
+                        alt="Zapatillas deportivas rojas"
+                    >
+
+                    <div class="info-producto">
+                        <h3>Zapatillas deportivas</h3>
+
+                        <p class="precio">Precio: 59,99 €</p>
+
+                        <div class="cantidad">
+                            <button onclick="cambiarCantidad(-1)">-</button>
+
+                            <span id="cantidad">1</span>
+
+                            <button onclick="cambiarCantidad(1)">+</button>
+                        </div>
+
+                        <button class="eliminar" onclick="eliminarProducto()">
+                            Eliminar producto
+                        </button>
+                    </div>
+
+                    <strong id="subtotal">59,99 €</strong>
+
+                </div>
+
+            </div>
+
+            <!-- RESUMEN DEL PEDIDO -->
+            <div class="resumen" id="resumen">
+
+                <h2>Resumen del pedido</h2>
+
+                <div class="linea">
+                    <span>Productos</span>
+                    <span id="totalProductos">59,99 €</span>
+                </div>
+
+                <div class="linea">
+                    <span>Envío</span>
+                    <span>4,99 €</span>
+                </div>
+
+                <div class="linea total">
+                    <span>Total</span>
+                    <span id="total">64,98 €</span>
+                </div>
+
+                <button class="comprar" onclick="finalizarCompra()">
+                    Finalizar compra
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER PRINCIPAL -->
+    <footer>
+        <p>© 2026 Mi Tienda - Todos los derechos reservados</p>
+    </footer>
+
+    <script>
+        let cantidad = 1;
+        const precio = 59.99;
+        const envio = 4.99;
+
+        function actualizarCarrito() {
+            const subtotal = precio * cantidad;
+            const total = subtotal + envio;
+
+            document.getElementById("cantidad").textContent = cantidad;
+            document.getElementById("subtotal").textContent =
+                subtotal.toFixed(2) + " €";
+
+            document.getElementById("totalProductos").textContent =
+                subtotal.toFixed(2) + " €";
+
+            document.getElementById("total").textContent =
+                total.toFixed(2) + " €";
+        }
+
+        function cambiarCantidad(valor) {
+            cantidad += valor;
+
+            if (cantidad < 1) {
+                cantidad = 1;
+            }
+
+            actualizarCarrito();
+        }
+
+        function eliminarProducto() {
+            document.getElementById("productos").innerHTML =
+                '<div class="vacio"><h3>Tu carrito está vacío</h3><p>Añade productos para continuar comprando.</p></div>';
+
+            document.getElementById("resumen").style.display = "none";
+        }
+
+        function finalizarCompra() {
+            alert("¡Gracias por tu compra! Esta es una demostración.");
+        }
+    </script>
+
+</body>
+</html>
