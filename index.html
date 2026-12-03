@@ -1,81 +1,149 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>PCDESCOMPONENTES</title>
+		<title>PCDESCOMPONENTES</title>
 
-    <link rel="stylesheet" href="estilos.css">
-    <link rel="stylesheet" href="nav.css">
-</head>
+		<link rel="stylesheet" href="estilos.css" />
+		<link rel="stylesheet" href="nav.css" />
+        <link rel="stylesheet" href="carta.css" />
+	</head>
 
-<body>
+	<body>
+		<!-- CABECERA -->
+		<header>
+			<div class="logo">PC<span>DESCOMPONENTES</span></div>
 
-    <!-- CABECERA -->
-    <header>
-        <div class="logo">PC<span>DESCOMPONENTES</span></div>
+			<nav>
+				<a href="#">Inicio</a>
+				<a href="#">Servicios</a>
+				<a href="#">Nosotros</a>
+				<a href="#">Proyectos</a>
+			</nav>
 
-        <nav>
-            <a href="#">Inicio</a>
-            <a href="#">Servicios</a>
-            <a href="#">Nosotros</a>
-            <a href="#">Proyectos</a>
-        </nav>
+			<a href="#contacto" class="contacto">Contacto</a>
+		</header>
 
-        <a href="#contacto" class="contacto">Contacto</a>
-    </header>
+		<!-- NAVEGACIÓN DE COMPONENTES -->
+		<nav aria-label="Navegación principal">
+			<ul>
+				<li><a href="/">Inicio</a></li>
 
-    <!-- NAVEGACIÓN DE COMPONENTES -->
-    <nav aria-label="Navegación principal">
-        <ul>
-            <li><a href="/">Inicio</a></li>
+				<li>
+					<a href="/componentes">Componentes</a>
 
-            <li>
-                <a href="/componentes">Componentes</a>
+					<ul>
+						<li>
+							<a href="/componentes/procesadores">Procesadores</a>
+						</li>
+						<li>
+							<a href="/componentes/tarjetas-graficas"
+								>Tarjetas Gráficas</a
+							>
+						</li>
+						<li>
+							<a href="/componentes/placas-base">Placas Base</a>
+						</li>
+						<li>
+							<a href="/componentes/memoria-ram">Memoria RAM</a>
+						</li>
+						<li>
+							<a href="/componentes/almacenamiento"
+								>Almacenamiento</a
+							>
+						</li>
+					</ul>
+				</li>
 
-                <ul>
-                    <li><a href="/componentes/procesadores">Procesadores</a></li>
-                    <li><a href="/componentes/tarjetas-graficas">Tarjetas Gráficas</a></li>
-                    <li><a href="/componentes/placas-base">Placas Base</a></li>
-                    <li><a href="/componentes/memoria-ram">Memoria RAM</a></li>
-                    <li><a href="/componentes/almacenamiento">Almacenamiento</a></li>
-                </ul>
-            </li>
+				<li><a href="/ordenadores">Ordenadores y Portátiles</a></li>
+				<li><a href="/perifericos">Periféricos</a></li>
+				<li><a href="/monitores">Monitores</a></li>
+				<li><a href="/gaming">Gaming</a></li>
+				<li><a href="/configurador">Configurador PC</a></li>
+				<li><a href="/ofertas">Ofertas</a></li>
+			</ul>
+		</nav>
 
-            <li><a href="/ordenadores">Ordenadores y Portátiles</a></li>
-            <li><a href="/perifericos">Periféricos</a></li>
-            <li><a href="/monitores">Monitores</a></li>
-            <li><a href="/gaming">Gaming</a></li>
-            <li><a href="/configurador">Configurador PC</a></li>
-            <li><a href="/ofertas">Ofertas</a></li>
-        </ul>
-    </nav>
+		<!-- CONTENIDO LATERAL -->
+		<aside>
+			<h2>Aside</h2>
+		</aside>
 
-    <!-- CONTENIDO LATERAL -->
-    <aside>
-        <h2>Aside</h2>
-    </aside>
-
-    <!-- CONTENIDO PRINCIPAL -->
-    <section>
-        <div class="card">
-            <h3>Card 1</h3>
-        </div>
-
-        <div class="card">
-            <h3>Card 2</h3>
-        </div>
-
-        <div class="card">
-            <h3>Card 3</h3>
-        </div>
-
-        <div class="card">
-            <h3>Card 4</h3>
-        </div>
-    </section>
-
-</body>
+		<!-- CONTENIDO PRINCIPAL -->
+		<section>
+			<div class="contenedorCartas">
+				<!-- Carta producto - By Samuel Perez -->
+				<div class="carta">
+					<div class="imagenProd">
+						<img src="producto1.webp" alt="Producto1" />
+					</div>
+					<div class="descripcionProd">
+						<h2>NovaWork Studio i5</h2>
+						<div class="precio">
+							<h3>Precio:</h3>
+							<span>609€</span>
+						</div>
+						<div class="stock">
+							<h3>Cantidad:</h3>
+							<span>23 unidades</span>
+						</div>
+						<a href="carrito.html">Añadir al carrito</a>
+					</div>
+				</div>
+                <div class="carta">
+					<div class="imagenProd">
+						<img src="producto2.webp" alt="Producto1" />
+					</div>
+					<div class="descripcionProd">
+						<h2>Aether Mini S1</h2>
+						<div class="precio">
+							<h3>Precio:</h3>
+							<span>777.77€</span>
+						</div>
+						<div class="stock">
+							<h3>Cantidad:</h3>
+							<span>3 unidades</span>
+						</div>
+						<a href="carrito.html">Añadir al carrito</a>
+					</div>
+				</div>
+                <div class="carta">
+					<div class="imagenProd">
+						<img src="producto3.webp" alt="Producto1" />
+					</div>
+					<div class="descripcionProd">
+						<h2>TitanCore Workstation Z9</h2>
+						<div class="precio">
+							<h3>Precio:</h3>
+							<span>69.69€</span>
+						</div>
+						<div class="stock">
+							<h3>Cantidad:</h3>
+							<span>5 unidades</span>
+						</div>
+						<a href="carrito.html">Añadir al carrito</a>
+					</div>
+				</div>
+                <div class="carta">
+					<div class="imagenProd">
+						<img src="producto4.png" alt="Producto1" />
+					</div>
+					<div class="descripcionProd">
+						<h2>Vortex Gaming Pro X7</h2>
+						<div class="precio">
+							<h3>Precio:</h3>
+							<span>33.33€</span>
+						</div>
+						<div class="stock">
+							<h3>Cantidad:</h3>
+							<span>33 unidades</span>
+						</div>
+						<a href="carrito.html">Añadir al carrito</a>
+					</div>
+				</div>
+			</div>
+		</section>
+	</body>
 </html>
