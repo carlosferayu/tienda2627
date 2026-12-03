@@ -3,32 +3,66 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC Descomponentes | Mi carrito</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../estilos.css">
     <link rel="stylesheet" href="carrito.css">
-    <title>Mi carrito</title>
 </head>
-
 <body>
 
-    <!-- NAV PRINCIPAL -->
-    <nav>
-        <h2>Mi Tienda</h2>
+    <!-- CABECERA -->
+    <header class="main-header">
+        <div class="header-container">
+            <a href="../index.html" class="logo">PC<span>DESCOMPONENTES</span></a>
 
+            <nav class="nav-principal" aria-label="Navegación principal">
+                <a href="../index.html">Inicio</a>
+                <a href="#">Nosotros</a>
+                <a href="#">Contacto</a>
+            </nav>
+
+            <div class="acciones">
+                <a href="../Formulario/formulario.html" class="btn-sesion">Iniciar sesión</a>
+                <a href="carrito.html" class="btn-carrito" aria-label="Carrito de compras">
+                    <img src="../imagenes/carrito-de-compras.png" alt="" width="24" height="24">
+                    <span class="carrito-contador" id="contadorCarrito">1</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- CATEGORÍAS DE PRODUCTOS -->
+    <nav class="categorias" aria-label="Categorías de productos">
         <ul>
-            <li><a href="index.html">Inicio</a></li>
-            <li><a href="productos.html">Productos</a></li>
-            <li><a href="contacto.html">Contacto</a></li>
-            <li><a href="carrito.html">Carrito 🛒</a></li>
+            <li>
+                <a href="#">Componentes</a>
+                <ul>
+                    <li><a href="#">Procesadores</a></li>
+                    <li><a href="#">Tarjetas gráficas</a></li>
+                    <li><a href="#">Placas base</a></li>
+                    <li><a href="#">Memoria RAM</a></li>
+                    <li><a href="#">Almacenamiento</a></li>
+                </ul>
+            </li>
+            <li><a href="#">Ordenadores y portátiles</a></li>
+            <li><a href="#">Periféricos</a></li>
+            <li><a href="#">Monitores</a></li>
+            <li><a href="#">Gaming</a></li>
+            <li><a href="#">Configurador PC</a></li>
+            <li><a href="#" class="oferta">Ofertas</a></li>
         </ul>
     </nav>
 
     <!-- CARRITO DE COMPRA -->
     <main class="contenedor">
 
-        <h1>Mi carrito de compra 🛒</h1>
+        <h1>Mi carrito de compra</h1>
 
         <section class="carrito">
 
-            <!-- PRODUCTO AÑADIDO -->
+            <!-- Producto añadido -->
             <div class="productos" id="productos">
 
                 <div class="producto" id="producto">
@@ -44,14 +78,12 @@
                         <p class="precio">Precio: 59,99 €</p>
 
                         <div class="cantidad">
-                            <button onclick="cambiarCantidad(-1)">-</button>
-
+                            <button type="button" onclick="cambiarCantidad(-1)" aria-label="Quitar una unidad">-</button>
                             <span id="cantidad">1</span>
-
-                            <button onclick="cambiarCantidad(1)">+</button>
+                            <button type="button" onclick="cambiarCantidad(1)" aria-label="Añadir una unidad">+</button>
                         </div>
 
-                        <button class="eliminar" onclick="eliminarProducto()">
+                        <button type="button" class="eliminar" onclick="eliminarProducto()">
                             Eliminar producto
                         </button>
                     </div>
@@ -62,7 +94,7 @@
 
             </div>
 
-            <!-- RESUMEN DEL PEDIDO -->
+            <!-- Resumen del pedido -->
             <div class="resumen" id="resumen">
 
                 <h2>Resumen del pedido</h2>
@@ -82,7 +114,7 @@
                     <span id="total">64,98 €</span>
                 </div>
 
-                <button class="comprar" onclick="finalizarCompra()">
+                <button type="button" class="comprar" onclick="finalizarCompra()">
                     Finalizar compra
                 </button>
 
@@ -92,9 +124,19 @@
 
     </main>
 
-    <!-- FOOTER PRINCIPAL -->
-    <footer>
-        <p>© 2026 Mi Tienda - Todos los derechos reservados</p>
+    <!-- PIE DE PÁGINA -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <p class="footer-brand"><strong>PC DESCOMPONENTES</strong> — Tu tecnología, tus reglas.</p>
+            <nav class="footer-nav" aria-label="Enlaces legales">
+                <a href="#">Política de privacidad</a>
+                <span>•</span>
+                <a href="#">Condiciones de uso</a>
+                <span>•</span>
+                <a href="#">Ayuda y contacto</a>
+            </nav>
+            <p class="copyright">&copy; 2026 PC Descomponentes. Todos los derechos reservados.</p>
+        </div>
     </footer>
 
     <script>
@@ -107,14 +149,12 @@
             const total = subtotal + envio;
 
             document.getElementById("cantidad").textContent = cantidad;
-            document.getElementById("subtotal").textContent =
-                subtotal.toFixed(2) + " €";
+            document.getElementById("subtotal").textContent = subtotal.toFixed(2) + " €";
+            document.getElementById("totalProductos").textContent = subtotal.toFixed(2) + " €";
+            document.getElementById("total").textContent = total.toFixed(2) + " €";
 
-            document.getElementById("totalProductos").textContent =
-                subtotal.toFixed(2) + " €";
-
-            document.getElementById("total").textContent =
-                total.toFixed(2) + " €";
+            // Contador del carrito en la cabecera
+            document.getElementById("contadorCarrito").textContent = cantidad;
         }
 
         function cambiarCantidad(valor) {
@@ -132,6 +172,7 @@
                 '<div class="vacio"><h3>Tu carrito está vacío</h3><p>Añade productos para continuar comprando.</p></div>';
 
             document.getElementById("resumen").style.display = "none";
+            document.getElementById("contadorCarrito").textContent = 0;
         }
 
         function finalizarCompra() {

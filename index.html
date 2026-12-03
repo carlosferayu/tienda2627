@@ -1,81 +1,90 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>PCDESCOMPONENTES</title>
-
+    <title>PC Descomponentes | Inicio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="estilos.css">
-    <link rel="stylesheet" href="nav.css">
 </head>
-
 <body>
-
+ 
     <!-- CABECERA -->
-    <header>
-        <div class="logo">PC<span>DESCOMPONENTES</span></div>
-
-        <nav>
-            <a href="#">Inicio</a>
-            <a href="#">Servicios</a>
-            <a href="#">Nosotros</a>
-            <a href="#">Proyectos</a>
-        </nav>
-
-        <a href="#contacto" class="contacto">Contacto</a>
+    <header class="main-header">
+        <div class="header-container">
+            <a href="index.html" class="logo">PC<span>DESCOMPONENTES</span></a>
+ 
+            <nav class="nav-principal" aria-label="Navegación principal">
+                <a href="index.html">Inicio</a>
+                <a href="#">Nosotros</a>
+                <a href="#">Contacto</a>
+            </nav>
+ 
+            <div class="acciones">
+                <a href="Formulario/formulario.html" class="btn-sesion">Iniciar sesión</a>
+                <a href="Carrito/carrito.html" class="btn-carrito" aria-label="Carrito de compras">
+                    <img src="imagenes/carrito-de-compras.png" alt="" width="24" height="24">
+                    <span class="carrito-contador" id="contadorCarrito">0</span>
+                </a>
+            </div>
+        </div>
     </header>
-
-    <!-- NAVEGACIÓN DE COMPONENTES -->
-    <nav aria-label="Navegación principal">
+ 
+    <!-- CATEGORÍAS DE PRODUCTOS -->
+    <nav class="categorias" aria-label="Categorías de productos">
         <ul>
-            <li><a href="/">Inicio</a></li>
-
             <li>
-                <a href="/componentes">Componentes</a>
-
+                <a href="#">Componentes</a>
                 <ul>
-                    <li><a href="/componentes/procesadores">Procesadores</a></li>
-                    <li><a href="/componentes/tarjetas-graficas">Tarjetas Gráficas</a></li>
-                    <li><a href="/componentes/placas-base">Placas Base</a></li>
-                    <li><a href="/componentes/memoria-ram">Memoria RAM</a></li>
-                    <li><a href="/componentes/almacenamiento">Almacenamiento</a></li>
+                    <li><a href="#">Procesadores</a></li>
+                    <li><a href="#">Tarjetas gráficas</a></li>
+                    <li><a href="#">Placas base</a></li>
+                    <li><a href="#">Memoria RAM</a></li>
+                    <li><a href="#">Almacenamiento</a></li>
                 </ul>
             </li>
-
-            <li><a href="/ordenadores">Ordenadores y Portátiles</a></li>
-            <li><a href="/perifericos">Periféricos</a></li>
-            <li><a href="/monitores">Monitores</a></li>
-            <li><a href="/gaming">Gaming</a></li>
-            <li><a href="/configurador">Configurador PC</a></li>
-            <li><a href="/ofertas">Ofertas</a></li>
+            <li><a href="#">Ordenadores y portátiles</a></li>
+            <li><a href="#">Periféricos</a></li>
+            <li><a href="#">Monitores</a></li>
+            <li><a href="#">Gaming</a></li>
+            <li><a href="#">Configurador PC</a></li>
+            <li><a href="#" class="oferta">Ofertas</a></li>
         </ul>
     </nav>
-
-    <!-- CONTENIDO LATERAL -->
-    <aside>
-        <h2>Aside</h2>
-    </aside>
-
-    <!-- CONTENIDO PRINCIPAL -->
-    <section>
-        <div class="card">
-            <h3>Card 1</h3>
+ 
+    <!-- CONTENIDO -->
+    <main class="pagina-inicio">
+        <aside>
+            <h2>Filtros</h2>
+        </aside>
+ 
+        <section>
+            <h2>Productos destacados</h2>
+ 
+            <div class="tarjeta-producto"><h3>Producto 1</h3></div>
+            <div class="tarjeta-producto"><h3>Producto 2</h3></div>
+            <div class="tarjeta-producto"><h3>Producto 3</h3></div>
+            <div class="tarjeta-producto"><h3>Producto 4</h3></div>
+        </section>
+    </main>
+ 
+    <!-- PIE DE PÁGINA -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <p class="footer-brand"><strong>PC DESCOMPONENTES</strong> — Tu tecnología, tus reglas.</p>
+            <nav class="footer-nav" aria-label="Enlaces legales">
+                <a href="#">Política de privacidad</a>
+                <span>•</span>
+                <a href="#">Condiciones de uso</a>
+                <span>•</span>
+                <a href="#">Ayuda y contacto</a>
+            </nav>
+            <p class="copyright">&copy; 2026 PC Descomponentes. Todos los derechos reservados.</p>
         </div>
-
-        <div class="card">
-            <h3>Card 2</h3>
-        </div>
-
-        <div class="card">
-            <h3>Card 3</h3>
-        </div>
-
-        <div class="card">
-            <h3>Card 4</h3>
-        </div>
-    </section>
-
+    </footer>
+ 
 </body>
 </html>
+ 
