@@ -1,4 +1,4 @@
-
+HTML
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -9,9 +9,103 @@
 
     <link rel="stylesheet" href="estilos.css">
     <link rel="stylesheet" href="nav.css">
+
+    <style>
+        /* Recuadro de bienvenida (Modal) */
+        .modal-bienvenida {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            padding: 16px;
+        }
+
+        .modal-bienvenida.activo {
+            display: flex;
+        }
+
+        .modal-contenido {
+            background-color: #ffffff;
+            color: #222222;
+            max-width: 440px;
+            width: 100%;
+            padding: 28px 24px;
+            border-radius: 12px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+            text-align: center;
+            position: relative;
+            animation: aparecerModal 0.25s ease-out;
+        }
+
+        .modal-contenido h2 {
+            margin: 0 0 10px;
+            font-size: 1.5rem;
+        }
+
+        .modal-contenido p {
+            margin: 0 0 20px;
+            line-height: 1.5;
+            color: #4b5563;
+        }
+
+        .modal-cerrar-x {
+            position: absolute;
+            top: 10px;
+            right: 14px;
+            background: transparent;
+            border: none;
+            font-size: 1.5rem;
+            line-height: 1;
+            cursor: pointer;
+            color: #6b7280;
+        }
+
+        .modal-cerrar-x:hover {
+            color: #111827;
+        }
+
+        .btn-bienvenida {
+            background-color: #ff6000;
+            color: #ffffff;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-bienvenida:hover {
+            background-color: #e05500;
+        }
+
+        @keyframes aparecerModal {
+            from {
+                opacity: 0;
+                transform: translateY(-10px) scale(0.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+    </style>
 </head>
 
 <body>
+
+    <!-- RECUADRO DE BIENVENIDA -->
+    <div id="modalBienvenida" class="modal-bienvenida" role="dialog" aria-modal="true" aria-labelledby="tituloBienvenida">
+        <div class="modal-contenido">
+            <button type="button" class="modal-cerrar-x" id="cerrarXBienvenida" aria-label="Cerrar mensaje">&times;</button>
+            <h2 id="tituloBienvenida">¡Bienvenido a PCdescomponentes!</h2>
+            <p>Explora nuestros componentes, configurador de PCs y ofertas exclusivas.</p>
+            <button type="button" class="btn-bienvenida" id="btnEntrarBienvenida">Empezar a navegar</button>
+        </div>
+    </div>
 
     <!-- CABECERA -->
     <header>
@@ -152,6 +246,38 @@
     </div>
   </div>
 </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const modal = document.getElementById("modalBienvenida");
+            const btnEntrar = document.getElementById("btnEntrarBienvenida");
+            const btnCerrarX = document.getElementById("cerrarXBienvenida");
+
+            // Mostrar el recuadro al cargar la página
+            modal.classList.add("activo");
+
+            function cerrarModal() {
+                modal.classList.remove("activo");
+            }
+
+            btnEntrar.addEventListener("click", cerrarModal);
+            btnCerrarX.addEventListener("click", cerrarModal);
+
+            // Cerrar al hacer clic en el fondo oscuro
+            modal.addEventListener("click", (e) => {
+                if (e.target === modal) {
+                    cerrarModal();
+                }
+            });
+
+            // Cerrar con la tecla Escape
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape" && modal.classList.contains("activo")) {
+                    cerrarModal();
+                }
+            });
+        });
+    </script>
 
 </body>
 </html>
