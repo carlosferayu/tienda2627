@@ -1,0 +1,467 @@
+/* =========================================
+   VARIABLES Y PALETA DE COLORES (AZULES)
+   ========================================= */
+:root {
+    --blue-darkest: #0a192f;      /* Azul marino profundo (Header/Footer) */
+    --blue-dark: #112240;         /* Azul pizarra oscuro */
+    --blue-primary: #0066ff;      /* Azul eléctrico vibrante (Botón principal) */
+    --blue-primary-hover: #0052cc;
+    --blue-accent: #38bdf8;       /* Azul cian brillante (Detalles y brillos) */
+    --blue-light: #e0f2fe;        /* Azul hielo muy claro (Fondos suaves/badges) */
+    --blue-border: #bae6fd;       /* Borde azul clarito */
+    
+    --bg-page: #f0f6fc;           /* Fondo general azulado muy sutil */
+    --bg-card: #ffffff;           /* Blanco puro para tarjetas */
+    
+    --text-main: #0f172a;         /* Texto principal casi negro azulado */
+    --text-muted: #475569;        /* Texto secundario gris azulado */
+    --text-light: #f8fafc;        /* Texto claro sobre fondos oscuros */
+    
+    --shadow-card: 0 10px 25px -5px rgba(10, 25, 47, 0.08), 0 8px 10px -6px rgba(10, 25, 47, 0.04);
+    --radius-lg: 14px;
+    --radius-md: 8px;
+}
+
+/* =========================================
+   RESET Y ESTILOS BASE
+   ========================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+/* =========================================
+   CABECERA (HEADER)
+   ========================================= */
+.main-header {
+    background: linear-gradient(135deg, var(--blue-darkest) 0%, var(--blue-dark) 100%);
+    color: var(--text-light);
+    padding: 1.25rem 2rem;
+    border-bottom: 3px solid var(--blue-primary);
+    box-shadow: 0 4px 12px rgba(10, 25, 47, 0.15);
+}
+
+.header-container {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.brand h1 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.logo-icon {
+    color: var(--blue-accent);
+}
+
+.logo-highlight {
+    color: var(--blue-accent);
+}
+
+.tagline {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    margin-top: 0.1rem;
+}
+
+.main-nav {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.main-nav a {
+    color: #cbd5e1;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 0.4rem 0.6rem;
+    border-radius: 6px;
+}
+
+.main-nav a:hover {
+    color: #ffffff;
+    background-color: rgba(56, 189, 248, 0.15);
+}
+
+.main-nav a.nav-offer {
+    background-color: rgba(0, 102, 255, 0.25);
+    color: var(--blue-accent);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    font-weight: 600;
+}
+
+.main-nav a.nav-offer:hover {
+    background-color: var(--blue-primary);
+    color: #ffffff;
+}
+
+/* =========================================
+   CONTENEDOR PRINCIPAL Y GRID DE ACCESO
+   ========================================= */
+.main-content {
+    max-width: 1080px;
+    width: 100%;
+    margin: 2.5rem auto;
+    padding: 0 1.5rem;
+    flex: 1;
+}
+
+.auth-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: stretch;
+}
+
+/* Tarjetas */
+.card {
+    background-color: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem;
+    box-shadow: var(--shadow-card);
+    border: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-header h2,
+.card-header h3 {
+    color: var(--blue-darkest);
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.card-header p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 1.75rem;
+}
+
+/* =========================================
+   FORMULARIO DE LOGIN
+   ========================================= */
+.login-form fieldset {
+    border: none;
+    padding: 0;
+}
+
+.login-form legend {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+    color: var(--blue-primary);
+    background-color: var(--blue-light);
+    padding: 0.35rem 0.85rem;
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+    display: inline-block;
+}
+
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--blue-dark);
+    margin-bottom: 0.45rem;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    font-size: 0.95rem;
+    font-family: inherit;
+    color: var(--text-main);
+    background-color: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: var(--radius-md);
+    transition: all 0.2s ease;
+}
+
+.form-group input::placeholder {
+    color: #94a3b8;
+}
+
+.form-group input:focus {
+    outline: none;
+    background-color: #ffffff;
+    border-color: var(--blue-primary);
+    box-shadow: 0 0 0 4px rgba(0, 102, 255, 0.12);
+}
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.75rem;
+    font-size: 0.88rem;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--blue-primary);
+    cursor: pointer;
+}
+
+.forgot-link {
+    color: var(--blue-primary);
+    font-weight: 600;
+}
+
+.forgot-link:hover {
+    color: var(--blue-darkest);
+    text-decoration: underline;
+}
+
+/* =========================================
+   BOTONES
+   ========================================= */
+.btn {
+    display: inline-block;
+    width: 100%;
+    text-align: center;
+    padding: 0.9rem 1.5rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--blue-primary) 0%, #004ecc 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(0, 102, 255, 0.35);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #0052cc 0%, #003d99 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(0, 102, 255, 0.45);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* =========================================
+   TARJETA DE REGISTRO (DERECHA)
+   ========================================= */
+.register-card {
+    background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
+    border: 1px solid var(--blue-border);
+    justify-content: space-between;
+}
+
+.benefits-list {
+    list-style: none;
+    margin-bottom: 2rem;
+}
+
+.benefits-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+    color: var(--blue-dark);
+}
+
+.check-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    background-color: var(--blue-light);
+    color: var(--blue-primary);
+    font-weight: 800;
+    font-size: 0.8rem;
+    border-radius: 50%;
+    margin-top: 2px;
+}
+
+.btn-secondary {
+    background-color: #ffffff;
+    color: var(--blue-primary);
+    border: 2px solid var(--blue-primary);
+}
+
+.btn-secondary:hover {
+    background-color: var(--blue-primary);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 102, 255, 0.2);
+}
+
+/* =========================================
+   BANNER DE CONFIANZA
+   ========================================= */
+.trust-banner {
+    margin-top: 2.5rem;
+    background-color: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem 2rem;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 15px rgba(10, 25, 47, 0.04);
+}
+
+.trust-banner h3 {
+    text-align: center;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: 1.25rem;
+}
+
+.trust-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+}
+
+.trust-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background-color: #f8fafc;
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-md);
+    border: 1px solid #e2e8f0;
+}
+
+.trust-icon {
+    font-size: 1.4rem;
+}
+
+.trust-item p {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--blue-dark);
+    line-height: 1.3;
+}
+
+/* =========================================
+   PIE DE PÁGINA (FOOTER)
+   ========================================= */
+.main-footer {
+    background-color: var(--blue-darkest);
+    color: #94a3b8;
+    padding: 2rem 1.5rem;
+    margin-top: 3rem;
+    border-top: 1px solid #1e293b;
+}
+
+.footer-container {
+    max-width: 1140px;
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.footer-brand {
+    color: #ffffff;
+    font-size: 1rem;
+}
+
+.footer-nav {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    font-size: 0.9rem;
+}
+
+.footer-nav a {
+    color: var(--blue-accent);
+}
+
+.footer-nav a:hover {
+    text-decoration: underline;
+    color: #ffffff;
+}
+
+.copyright {
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+/* =========================================
+   DISEÑO RESPONSIVE (MÓVILES Y TABLETS)
+   ========================================= */
+@media (max-width: 850px) {
+    .auth-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .trust-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 520px) {
+    .header-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .main-nav {
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .card {
+        padding: 1.75rem 1.25rem;
+    }
+
+    .trust-grid {
+        grid-template-columns: 1fr;
+    }
+}
