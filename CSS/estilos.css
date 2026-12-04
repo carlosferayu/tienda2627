@@ -290,26 +290,13 @@ button:focus-visible {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
     gap: 1.25rem;
-    align-content: start;
+    align-self: start;
 }
 
 .pagina-inicio section h2 {
     grid-column: 1 / -1;
 }
 
-.tarjeta-producto {
-    background: var(--bg-card);
-    border: 1px solid #e2e8f0;
-    border-radius: var(--radius-lg);
-    padding: 1.5rem;
-    min-height: 180px;
-    box-shadow: var(--shadow-card);
-}
-
-.tarjeta-producto h3 {
-    font-size: 1.05rem;
-    color: var(--blue-dark);
-}
 
 /* =========================================
    PIE DE PÁGINA
