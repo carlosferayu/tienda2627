@@ -28,13 +28,4 @@ document.addEventListener("DOMContentLoaded", () => {
             cerrarModal();
         }
     });
-    //  <!-- RECUADRO DE BIENVENIDA -->
-    // <div id="modalBienvenida" class="modal-bienvenida" role="dialog" aria-modal="true" aria-labelledby="tituloBienvenida">
-    //     <div class="modal-contenido">
-    //         <button type="button" class="modal-cerrar-x" id="cerrarXBienvenida" aria-label="Cerrar mensaje">&times;</button>
-    //         <h2 id="tituloBienvenida">¡Bienvenido a PCdescomponentes!</h2>
-    //         <p>Explora nuestros componentes, configurador de PCs y ofertas exclusivas.</p>
-    //         <button type="button" class="btn-bienvenida" id="btnEntrarBienvenida">Empezar a navegar</button>
-    //     </div>
-    // </div>
 });

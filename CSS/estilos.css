@@ -1,0 +1,377 @@
+/* =========================================
+   ESTILOS COMPARTIDOS: variables, base,
+   cabecera, categorías, footer y portada
+   (lo cargan TODAS las páginas)
+   ========================================= */
+
+/* ---------- Variables ---------- */
+:root {
+    --blue-darkest: #0a192f;
+    --blue-dark: #112240;
+    --blue-primary: #0066ff;
+    --blue-primary-hover: #0052cc;
+    --blue-accent: #38bdf8;
+    --blue-light: #e0f2fe;
+    --blue-border: #bae6fd;
+
+    --bg-page: #f0f6fc;
+    --bg-card: #ffffff;
+
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --text-light: #f8fafc;
+
+    --shadow-card: 0 10px 25px -5px rgba(10, 25, 47, 0.08), 0 8px 10px -6px rgba(10, 25, 47, 0.04);
+    --radius-lg: 14px;
+    --radius-md: 8px;
+}
+
+/* ---------- Reset y base ---------- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
+
+a {
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--blue-accent);
+    outline-offset: 2px;
+}
+
+/* =========================================
+   CABECERA
+   ========================================= */
+.main-header {
+    background: linear-gradient(135deg, var(--blue-darkest) 0%, var(--blue-dark) 100%);
+    color: var(--text-light);
+    padding: 1rem 2rem;
+}
+
+.header-container {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem 1.5rem;
+}
+
+/* Logo: va sobre una "pastilla" blanca porque sus letras son azul marino/gris
+   y no se verían sobre el fondo oscuro de la cabecera */
+.logo {
+    display: flex;
+    align-items: center;
+    padding: 0.35rem 0.9rem;
+    background: #ffffff;
+    border-radius: var(--radius-md);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+.logo img {
+    display: block;
+    height: 44px;
+    width: auto;
+}
+
+/* Menú principal */
+.nav-principal {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.nav-principal a {
+    position: relative;
+    padding: 0.4rem 0.9rem;
+    color: #cbd5e1;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.nav-principal a::after {
+    content: "";
+    position: absolute;
+    left: 0.9rem;
+    right: 0.9rem;
+    bottom: 0;
+    height: 2px;
+    background: var(--blue-accent);
+    transform: scaleX(0);
+    transition: transform 0.25s;
+}
+
+.nav-principal a:hover,
+.nav-principal a:focus-visible {
+    color: #ffffff;
+}
+
+.nav-principal a:hover::after,
+.nav-principal a:focus-visible::after {
+    transform: scaleX(1);
+}
+
+/* Botón de sesión + carrito */
+.acciones {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+}
+
+.btn-sesion {
+    padding: 0.6rem 1.25rem;
+    background: var(--blue-accent);
+    color: var(--blue-darkest);
+    font-weight: 700;
+    font-size: 0.92rem;
+    border-radius: var(--radius-md);
+}
+
+.btn-sesion:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+}
+
+.btn-carrito {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+}
+
+.btn-carrito:hover {
+    background: rgba(56, 189, 248, 0.25);
+    border-color: var(--blue-accent);
+}
+
+/* Si tu icono PNG es oscuro y no se ve, descomenta: */
+/* .btn-carrito img { filter: invert(1); } */
+
+.carrito-contador {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 5px;
+    display: grid;
+    place-items: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--blue-darkest);
+    background: var(--blue-accent);
+    border-radius: 10px;
+}
+
+/* =========================================
+   CATEGORÍAS DE PRODUCTOS
+   ========================================= */
+.categorias {
+    background: var(--blue-dark);
+    border-bottom: 3px solid var(--blue-primary);
+    box-shadow: 0 4px 12px rgba(10, 25, 47, 0.15);
+    position: relative;
+    z-index: 20;
+}
+
+.categorias > ul {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+}
+
+.categorias li {
+    position: relative;
+}
+
+.categorias a {
+    display: block;
+    padding: 0.85rem 1rem;
+    color: #cbd5e1;
+    font-weight: 600;
+    font-size: 0.92rem;
+}
+
+.categorias a:hover,
+.categorias a:focus-visible {
+    color: var(--blue-accent);
+}
+
+.categorias a.oferta {
+    color: var(--blue-accent);
+}
+
+/* Desplegable */
+.categorias li ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 220px;
+    padding: 0.5rem 0;
+    list-style: none;
+    background: var(--blue-dark);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.35);
+}
+
+.categorias li:hover > ul,
+.categorias li:focus-within > ul {
+    display: block;
+}
+
+.categorias li ul a {
+    padding: 0.6rem 1.1rem;
+    font-weight: 500;
+}
+
+.categorias li ul a:hover {
+    background: rgba(56, 189, 248, 0.12);
+}
+
+/* =========================================
+   PORTADA (index.html)
+   ========================================= */
+.pagina-inicio {
+    width: 100%;
+    max-width: 1140px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 1.5rem;
+    align-content: start;
+}
+
+.pagina-inicio aside {
+    background: var(--bg-card);
+    border: 1px solid #e2e8f0;
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-card);
+    align-self: start;
+}
+
+.pagina-inicio h2 {
+    font-size: 1.25rem;
+    color: var(--blue-darkest);
+}
+
+.pagina-inicio section {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.25rem;
+    align-content: start;
+}
+
+.pagina-inicio section h2 {
+    grid-column: 1 / -1;
+}
+
+.tarjeta-producto {
+    background: var(--bg-card);
+    border: 1px solid #e2e8f0;
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    min-height: 180px;
+    box-shadow: var(--shadow-card);
+}
+
+.tarjeta-producto h3 {
+    font-size: 1.05rem;
+    color: var(--blue-dark);
+}
+
+/* =========================================
+   PIE DE PÁGINA
+   ========================================= */
+.main-footer {
+    background-color: var(--blue-darkest);
+    color: #94a3b8;
+    padding: 2rem 1.5rem;
+    margin-top: 3rem;
+    border-top: 1px solid #1e293b;
+}
+
+.footer-container {
+    max-width: 1140px;
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.footer-brand {
+    color: #ffffff;
+    font-size: 1rem;
+}
+
+.footer-nav {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    font-size: 0.9rem;
+}
+
+.footer-nav a {
+    color: var(--blue-accent);
+}
+
+.footer-nav a:hover {
+    text-decoration: underline;
+    color: #ffffff;
+}
+
+.copyright {
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+@media (max-width: 800px) {
+    .main-header {
+        padding: 1rem;
+    }
+
+    .header-container {
+        justify-content: center;
+    }
+
+    .pagina-inicio {
+        grid-template-columns: 1fr;
+        padding: 0 1rem;
+    }
+}
