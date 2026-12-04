@@ -1,136 +1,13 @@
 /* =========================================
-   VARIABLES Y PALETA DE COLORES (AZULES)
+   ESTILOS SOLO DE LA PÁGINA DE LOGIN
+   (necesita ../estilos.css cargado antes)
    ========================================= */
-:root {
-    --blue-darkest: #0a192f;      /* Azul marino profundo (Header/Footer) */
-    --blue-dark: #112240;         /* Azul pizarra oscuro */
-    --blue-primary: #0066ff;      /* Azul eléctrico vibrante (Botón principal) */
-    --blue-primary-hover: #0052cc;
-    --blue-accent: #38bdf8;       /* Azul cian brillante (Detalles y brillos) */
-    --blue-light: #e0f2fe;        /* Azul hielo muy claro (Fondos suaves/badges) */
-    --blue-border: #bae6fd;       /* Borde azul clarito */
-    
-    --bg-page: #f0f6fc;           /* Fondo general azulado muy sutil */
-    --bg-card: #ffffff;           /* Blanco puro para tarjetas */
-    
-    --text-main: #0f172a;         /* Texto principal casi negro azulado */
-    --text-muted: #475569;        /* Texto secundario gris azulado */
-    --text-light: #f8fafc;        /* Texto claro sobre fondos oscuros */
-    
-    --shadow-card: 0 10px 25px -5px rgba(10, 25, 47, 0.08), 0 8px 10px -6px rgba(10, 25, 47, 0.04);
-    --radius-lg: 14px;
-    --radius-md: 8px;
-}
 
-/* =========================================
-   RESET Y ESTILOS BASE
-   ========================================= */
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: var(--bg-page);
-    color: var(--text-main);
-    line-height: 1.6;
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-}
-
-a {
-    text-decoration: none;
-    transition: all 0.2s ease;
-}
-
-/* =========================================
-   CABECERA (HEADER)
-   ========================================= */
-.main-header {
-    background: linear-gradient(135deg, var(--blue-darkest) 0%, var(--blue-dark) 100%);
-    color: var(--text-light);
-    padding: 1.25rem 2rem;
-    border-bottom: 3px solid var(--blue-primary);
-    box-shadow: 0 4px 12px rgba(10, 25, 47, 0.15);
-}
-
-.header-container {
-    max-width: 1140px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1rem;
-}
-
-.brand h1 {
-    font-size: 1.6rem;
-    font-weight: 800;
-    letter-spacing: -0.5px;
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-}
-
-.logo-icon {
-    color: var(--blue-accent);
-}
-
-.logo-highlight {
-    color: var(--blue-accent);
-}
-
-.tagline {
-    font-size: 0.85rem;
-    color: #94a3b8;
-    margin-top: 0.1rem;
-}
-
-.main-nav {
-    display: flex;
-    gap: 1.5rem;
-    align-items: center;
-    flex-wrap: wrap;
-}
-
-.main-nav a {
-    color: #cbd5e1;
-    font-weight: 500;
-    font-size: 0.95rem;
-    padding: 0.4rem 0.6rem;
-    border-radius: 6px;
-}
-
-.main-nav a:hover {
-    color: #ffffff;
-    background-color: rgba(56, 189, 248, 0.15);
-}
-
-.main-nav a.nav-offer {
-    background-color: rgba(0, 102, 255, 0.25);
-    color: var(--blue-accent);
-    border: 1px solid rgba(56, 189, 248, 0.4);
-    font-weight: 600;
-}
-
-.main-nav a.nav-offer:hover {
-    background-color: var(--blue-primary);
-    color: #ffffff;
-}
-
-/* =========================================
-   CONTENEDOR PRINCIPAL Y GRID DE ACCESO
-   ========================================= */
 .main-content {
     max-width: 1080px;
     width: 100%;
     margin: 2.5rem auto;
     padding: 0 1.5rem;
-    flex: 1;
 }
 
 .auth-grid {
@@ -165,9 +42,7 @@ a {
     margin-bottom: 1.75rem;
 }
 
-/* =========================================
-   FORMULARIO DE LOGIN
-   ========================================= */
+/* ---------- Formulario ---------- */
 .login-form fieldset {
     border: none;
     padding: 0;
@@ -256,9 +131,7 @@ a {
     text-decoration: underline;
 }
 
-/* =========================================
-   BOTONES
-   ========================================= */
+/* ---------- Botones ---------- */
 .btn {
     display: inline-block;
     width: 100%;
@@ -266,6 +139,7 @@ a {
     padding: 0.9rem 1.5rem;
     font-size: 0.95rem;
     font-weight: 700;
+    font-family: inherit;
     letter-spacing: 0.03em;
     border-radius: var(--radius-md);
     cursor: pointer;
@@ -289,9 +163,19 @@ a {
     transform: translateY(0);
 }
 
-/* =========================================
-   TARJETA DE REGISTRO (DERECHA)
-   ========================================= */
+.btn-secondary {
+    background-color: #ffffff;
+    color: var(--blue-primary);
+    border: 2px solid var(--blue-primary);
+}
+
+.btn-secondary:hover {
+    background-color: var(--blue-primary);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 102, 255, 0.2);
+}
+
+/* ---------- Tarjeta de registro ---------- */
 .register-card {
     background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
     border: 1px solid var(--blue-border);
@@ -326,21 +210,7 @@ a {
     margin-top: 2px;
 }
 
-.btn-secondary {
-    background-color: #ffffff;
-    color: var(--blue-primary);
-    border: 2px solid var(--blue-primary);
-}
-
-.btn-secondary:hover {
-    background-color: var(--blue-primary);
-    color: #ffffff;
-    box-shadow: 0 4px 12px rgba(0, 102, 255, 0.2);
-}
-
-/* =========================================
-   BANNER DE CONFIANZA
-   ========================================= */
+/* ---------- Banner de confianza ---------- */
 .trust-banner {
     margin-top: 2.5rem;
     background-color: var(--bg-card);
@@ -386,56 +256,7 @@ a {
     line-height: 1.3;
 }
 
-/* =========================================
-   PIE DE PÁGINA (FOOTER)
-   ========================================= */
-.main-footer {
-    background-color: var(--blue-darkest);
-    color: #94a3b8;
-    padding: 2rem 1.5rem;
-    margin-top: 3rem;
-    border-top: 1px solid #1e293b;
-}
-
-.footer-container {
-    max-width: 1140px;
-    margin: 0 auto;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-}
-
-.footer-brand {
-    color: #ffffff;
-    font-size: 1rem;
-}
-
-.footer-nav {
-    display: flex;
-    justify-content: center;
-    gap: 0.75rem;
-    flex-wrap: wrap;
-    font-size: 0.9rem;
-}
-
-.footer-nav a {
-    color: var(--blue-accent);
-}
-
-.footer-nav a:hover {
-    text-decoration: underline;
-    color: #ffffff;
-}
-
-.copyright {
-    font-size: 0.8rem;
-    color: #64748b;
-}
-
-/* =========================================
-   DISEÑO RESPONSIVE (MÓVILES Y TABLETS)
-   ========================================= */
+/* ---------- Responsive ---------- */
 @media (max-width: 850px) {
     .auth-grid {
         grid-template-columns: 1fr;
@@ -447,16 +268,6 @@ a {
 }
 
 @media (max-width: 520px) {
-    .header-container {
-        flex-direction: column;
-        text-align: center;
-    }
-
-    .main-nav {
-        justify-content: center;
-        gap: 0.5rem;
-    }
-
     .card {
         padding: 1.75rem 1.25rem;
     }

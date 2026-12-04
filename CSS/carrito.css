@@ -1,0 +1,188 @@
+/* =========================================
+   ESTILOS SOLO DE LA PÁGINA DEL CARRITO
+   (necesita ../estilos.css cargado antes)
+   ========================================= */
+
+.contenedor {
+    width: 90%;
+    max-width: 1100px;
+    margin: 2.5rem auto;
+}
+
+.contenedor h1 {
+    margin-bottom: 1.5rem;
+    text-align: center;
+    color: var(--blue-darkest);
+    font-weight: 800;
+}
+
+/* Productos a la izquierda, resumen a la derecha */
+.carrito {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+/* ---------- Productos ---------- */
+.productos,
+.resumen {
+    background-color: var(--bg-card);
+    border: 1px solid #e2e8f0;
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-card);
+}
+
+.producto {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.producto img {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+}
+
+.info-producto {
+    flex: 1;
+}
+
+.info-producto h3 {
+    margin-bottom: 0.4rem;
+    color: var(--blue-darkest);
+}
+
+.precio {
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+}
+
+#subtotal {
+    font-size: 1.2rem;
+    white-space: nowrap;
+    color: var(--blue-darkest);
+}
+
+/* ---------- Cantidad ---------- */
+.cantidad {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.cantidad button {
+    width: 34px;
+    height: 34px;
+    border: 1.5px solid var(--blue-border);
+    background-color: #ffffff;
+    color: var(--blue-primary);
+    border-radius: 50%;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.cantidad button:hover {
+    background-color: var(--blue-primary);
+    border-color: var(--blue-primary);
+    color: #ffffff;
+}
+
+.cantidad span {
+    min-width: 22px;
+    text-align: center;
+    font-weight: 700;
+}
+
+/* ---------- Eliminar ---------- */
+.eliminar {
+    background: none;
+    border: none;
+    color: #dc2626;
+    cursor: pointer;
+    text-decoration: underline;
+    font-size: 0.9rem;
+    font-family: inherit;
+}
+
+.eliminar:hover {
+    color: #991b1b;
+}
+
+/* ---------- Carrito vacío ---------- */
+.vacio {
+    text-align: center;
+    padding: 2.5rem 0.5rem;
+    color: var(--text-muted);
+}
+
+.vacio h3 {
+    margin-bottom: 0.5rem;
+    color: var(--blue-darkest);
+}
+
+/* ---------- Resumen del pedido ---------- */
+.resumen h2 {
+    margin-bottom: 1.25rem;
+    font-size: 1.3rem;
+    color: var(--blue-darkest);
+}
+
+.linea {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.linea.total {
+    font-weight: 800;
+    font-size: 1.2rem;
+    border-bottom: none;
+    margin-top: 0.25rem;
+    color: var(--blue-darkest);
+}
+
+.comprar {
+    width: 100%;
+    margin-top: 1.25rem;
+    padding: 0.9rem;
+    background: linear-gradient(135deg, var(--blue-primary) 0%, #004ecc 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 0.95rem;
+    font-weight: 700;
+    font-family: inherit;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 102, 255, 0.35);
+    transition: all 0.2s ease;
+}
+
+.comprar:hover {
+    background: linear-gradient(135deg, #0052cc 0%, #003d99 100%);
+    transform: translateY(-1px);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 800px) {
+    .carrito {
+        grid-template-columns: 1fr;
+    }
+
+    .producto {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .cantidad {
+        justify-content: center;
+    }
+}

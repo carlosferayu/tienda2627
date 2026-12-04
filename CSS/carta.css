@@ -1,0 +1,188 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500&display=swap');
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #131313;
+}
+
+.contenedorCartas {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, 320px);
+    gap: 1.25rem;
+    width: 100%;
+}
+
+.contenedorCartas .carta {
+    position: relative;
+    width: 320px;
+    height: 450px;
+    background: #232323;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.contenedorCartas .carta:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #38bdf8;
+    clip-path: circle(150px at 80% 20%);
+    transition: 0.5s ease-in-out;
+}
+
+.contenedorCartas .carta:hover:before {
+    clip-path: circle(300px at 80% -20%);
+}
+
+.contenedorCartas .carta:after {
+    content: 'PcDescomponentes';
+    transform: rotate(-6deg);
+    position: absolute;
+    top: 60%;
+    left: -2%;
+    font-size: 31;
+    font-weight: 800;
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.04);
+}
+
+.contenedorCartas .carta .imagenProd {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 100;
+    width: 100%;
+    height: 220px;
+    transition: 0.5s;
+}
+
+.contenedorCartas .carta:hover .imagenProd {
+    top: 0%;
+    transform: translateY(0%);
+}
+
+.contenedorCartas .carta .imagenProd img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-5deg);
+    width: 250px;
+}
+
+.contenedorCartas .carta .descripcionProd {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100px;
+    text-align: center;
+    transition: 1s;
+    z-index: 10;
+}
+
+.contenedorCartas .carta:hover .descripcionProd {
+    height: 210px;
+}
+
+.contenedorCartas .carta .descripcionProd h2 {
+    position: relative;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #fff;
+}
+
+.contenedorCartas .carta .descripcionProd .precio,
+.contenedorCartas .carta .descripcionProd .stock {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 8px 20px;
+    transition: 0.5s;
+    opacity: 0;
+    visibility: hidden;
+}
+
+.contenedorCartas .carta:hover .descripcionProd .precio {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0.5s;
+}
+
+.contenedorCartas .carta:hover .descripcionProd .stock {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0.6s;
+}
+
+.contenedorCartas .carta .descripcionProd .precio h3,
+.contenedorCartas .carta .descripcionProd .stock h3 {
+    color: #fff;
+    font-weight: 300;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-right: 5px;
+}
+
+.contenedorCartas .carta .descripcionProd .precio span {
+    padding: 0px 4px;
+    height: 26px;
+    text-align: center;
+    line-height: 26px;
+    font-size: 14px;
+    display: inline-block;
+    color: #111;
+    background: #fff;
+    margin: 0 5px;
+    transition: 0.5s;
+    color: #111;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.contenedorCartas .carta .descripcionProd .precio span:hover {
+    background: #38bdf8;
+}
+
+.contenedorCartas .carta .descripcionProd .stock span {
+    padding: 0px 4px;
+    background: #fff;
+    border-radius: 4px;
+    margin: 0 5px;
+    cursor: pointer;
+}
+
+.contenedorCartas .carta .descripcionProd .stock span:hover {
+    background: #38bdf8;
+}
+
+.contenedorCartas .carta .descripcionProd a {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #fff;
+    border-radius: 4px;
+    margin-top: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    color: #111;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: 0.5s;
+}
+
+.contenedorCartas .carta:hover .descripcionProd a {
+    opacity: 1;
+    transform: translateY(0px);
+    transition-delay: 0.75s;
+}

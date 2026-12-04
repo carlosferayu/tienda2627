@@ -4,70 +4,82 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PC Descomponentes | Iniciar sesión</title>
-
-    <!-- Icono en la pestaña (SVG con rayo azul) -->
-    <link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%230a192f"/><path d="M36 8L16 36h14l-2 20 20-28H34l2-20z" fill="%2338bdf8"/></svg>'>
-    <!-- Si prefieres usar un archivo propio, descomenta la siguiente línea y borra la de arriba: -->
-    <!-- <link rel="icon" type="image/png" href="favicon.png"> -->
-
-    <!-- Fuente moderna Inter desde Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="../CSS/estilos.css">
+    <link rel="stylesheet" href="../CSS/formulario.css">
 </head>
 <body>
 
+    <!-- CABECERA -->
     <header class="main-header">
         <div class="header-container">
-            <div class="brand">
-                <h1><span class="logo-icon">⚡</span> PC <span class="logo-highlight">DESCOMPONENTES</span></h1>
-                <p class="tagline">Tu tienda de tecnología y componentes informáticos</p>
-            </div>
+            <a href="index.html" class="logo" aria-label="PC Descomponentes - Inicio">
+                <img src="../IMG/logo-pcdescomponentes.png" alt="PC Descomponentes" width="138" height="44">
+            </a>
 
-            <nav class="main-nav">
+            <nav class="nav-principal" aria-label="Navegación principal">
                 <a href="index.html">Inicio</a>
-                <a href="componentes.html">Componentes</a>
-                <a href="ordenadores.html">Ordenadores</a>
-                <a href="ofertas.html" class="nav-offer">Ofertas</a>
-                <a href="contacto.html">Contacto</a>
+                <a href="#">Nosotros</a>
+                <a href="#">Contacto</a>
             </nav>
+
+            <div class="acciones">
+                <a href="formulario.html" class="btn-sesion">Iniciar sesión</a>
+                <a href="carrito.html" class="btn-carrito" aria-label="Carrito de compras">
+                    <img src="../IMG/carrito-de-compras.png" alt="" width="24" height="24">
+                    <span class="carrito-contador" id="contadorCarrito">0</span>
+                </a>
+            </div>
         </div>
     </header>
 
+    <!-- CATEGORÍAS DE PRODUCTOS -->
+    <nav class="categorias" aria-label="Categorías de productos">
+        <ul>
+            <li>
+                <a href="#">Componentes</a>
+                <ul>
+                    <li><a href="#">Procesadores</a></li>
+                    <li><a href="#">Tarjetas gráficas</a></li>
+                    <li><a href="#">Placas base</a></li>
+                    <li><a href="#">Memoria RAM</a></li>
+                    <li><a href="#">Almacenamiento</a></li>
+                </ul>
+            </li>
+            <li><a href="#">Ordenadores y portátiles</a></li>
+            <li><a href="#">Periféricos</a></li>
+            <li><a href="#">Monitores</a></li>
+            <li><a href="#">Gaming</a></li>
+            <li><a href="#">Configurador PC</a></li>
+            <li><a href="#" class="oferta">Ofertas</a></li>
+        </ul>
+    </nav>
+
     <main class="main-content">
         <div class="auth-grid">
-            
-            <!-- Columna Izquierda: Formulario de Login -->
+
+            <!-- Columna izquierda: formulario de login -->
             <section class="card login-card">
                 <div class="card-header">
                     <h2>¡Bienvenido de nuevo!</h2>
                     <p>Accede a tu cuenta para disfrutar de todas las ventajas de PC Descomponentes.</p>
                 </div>
 
-                <form action="envio.html" method="POST" class="login-form">
+                <!-- TODO: cuando tengas backend, pon aquí action y method="POST" y quita el onsubmit -->
+                <form class="login-form" onsubmit="event.preventDefault(); alert('Demostración: aún no hay servidor de login.');">
                     <fieldset>
                         <legend>Iniciar sesión</legend>
 
                         <div class="form-group">
                             <label for="correo">Correo electrónico</label>
-                            <input
-                                type="email"
-                                id="correo"
-                                name="correo"
-                                placeholder="ejemplo@correo.com"
-                                required
-                                autofocus>
+                            <input type="email" id="correo" name="correo" placeholder="ejemplo@correo.com" required autofocus>
                         </div>
 
                         <div class="form-group">
                             <label for="contrasena">Contraseña</label>
-                            <input
-                                type="password"
-                                id="contrasena"
-                                name="contrasena"
-                                placeholder="Introduce tu contraseña"
-                                required>
+                            <input type="password" id="contrasena" name="contrasena" placeholder="Introduce tu contraseña" required>
                         </div>
 
                         <div class="form-options">
@@ -75,7 +87,7 @@
                                 <input type="checkbox" id="recordar" name="recordar">
                                 <span>Mantener mi sesión iniciada</span>
                             </label>
-                            <a href="recuperar.html" class="forgot-link">¿Has olvidado tu contraseña?</a>
+                            <a href="#" class="forgot-link">¿Has olvidado tu contraseña?</a>
                         </div>
 
                         <button type="submit" class="btn btn-primary">INICIAR SESIÓN</button>
@@ -83,7 +95,7 @@
                 </form>
             </section>
 
-            <!-- Columna Derecha: Registro y Beneficios -->
+            <!-- Columna derecha: registro y beneficios -->
             <section class="card register-card">
                 <div class="card-header">
                     <h3>¿Todavía no tienes una cuenta?</h3>
@@ -99,45 +111,34 @@
                 </ul>
 
                 <div class="register-action">
-                    <a href="registro.html" class="btn btn-secondary">CREAR UNA CUENTA</a>
+                    <a href="#" class="btn btn-secondary">CREAR UNA CUENTA</a>
                 </div>
             </section>
 
         </div>
 
-        <!-- Barra de Confianza -->
+        <!-- Barra de confianza -->
         <section class="trust-banner">
             <h3>Compra con total confianza</h3>
             <div class="trust-grid">
-                <div class="trust-item">
-                    <span class="trust-icon">🔒</span>
-                    <p>Pago 100% seguro y protegido</p>
-                </div>
-                <div class="trust-item">
-                    <span class="trust-icon">🚚</span>
-                    <p>Envíos rápidos en 24/48h</p>
-                </div>
-                <div class="trust-item">
-                    <span class="trust-icon">🛠️</span>
-                    <p>Asesoramiento especializado</p>
-                </div>
-                <div class="trust-item">
-                    <span class="trust-icon">💻</span>
-                    <p>Los mejores componentes al mejor precio</p>
-                </div>
+                <div class="trust-item"><span class="trust-icon">🔒</span><p>Pago 100% seguro y protegido</p></div>
+                <div class="trust-item"><span class="trust-icon">🚚</span><p>Envíos rápidos en 24/48h</p></div>
+                <div class="trust-item"><span class="trust-icon">🛠️</span><p>Asesoramiento especializado</p></div>
+                <div class="trust-item"><span class="trust-icon">💻</span><p>Los mejores componentes al mejor precio</p></div>
             </div>
         </section>
     </main>
 
+    <!-- PIE DE PÁGINA -->
     <footer class="main-footer">
         <div class="footer-container">
             <p class="footer-brand"><strong>PC DESCOMPONENTES</strong> — Tu tecnología, tus reglas.</p>
-            <nav class="footer-nav">
-                <a href="privacidad.html">Política de privacidad</a>
+            <nav class="footer-nav" aria-label="Enlaces legales">
+                <a href="#">Política de privacidad</a>
                 <span>•</span>
-                <a href="condiciones.html">Condiciones de uso</a>
+                <a href="#">Condiciones de uso</a>
                 <span>•</span>
-                <a href="contacto.html">Ayuda y contacto</a>
+                <a href="#">Ayuda y contacto</a>
             </nav>
             <p class="copyright">&copy; 2026 PC Descomponentes. Todos los derechos reservados.</p>
         </div>
