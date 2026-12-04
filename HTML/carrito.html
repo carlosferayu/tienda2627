@@ -7,26 +7,28 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../estilos.css">
-    <link rel="stylesheet" href="carrito.css">
+    <link rel="stylesheet" href="../CSS/estilos.css">
+    <link rel="stylesheet" href="../CSS/carrito.css">
 </head>
 <body>
 
     <!-- CABECERA -->
     <header class="main-header">
         <div class="header-container">
-            <a href="../index.html" class="logo">PC<span>DESCOMPONENTES</span></a>
+            <a href="index.html" class="logo" aria-label="PC Descomponentes - Inicio">
+                <img src="../IMG/logo-pcdescomponentes.png" alt="PC Descomponentes" width="138" height="44">
+            </a>
 
             <nav class="nav-principal" aria-label="Navegación principal">
-                <a href="../index.html">Inicio</a>
+                <a href="index.html">Inicio</a>
                 <a href="#">Nosotros</a>
                 <a href="#">Contacto</a>
             </nav>
 
             <div class="acciones">
-                <a href="../Formulario/formulario.html" class="btn-sesion">Iniciar sesión</a>
+                <a href="formulario.html" class="btn-sesion">Iniciar sesión</a>
                 <a href="carrito.html" class="btn-carrito" aria-label="Carrito de compras">
-                    <img src="../imagenes/carrito-de-compras.png" alt="" width="24" height="24">
+                    <img src="../IMG/carrito-de-compras.png" alt="" width="24" height="24">
                     <span class="carrito-contador" id="contadorCarrito">1</span>
                 </a>
             </div>

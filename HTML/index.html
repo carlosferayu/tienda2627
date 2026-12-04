@@ -7,14 +7,26 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="../CSS/estilos.css">
+    <link rel="stylesheet" href="../CSS/bienvenida.css">
 </head>
 <body>
- 
+        <!-- RECUADRO DE BIENVENIDA -->
+    <div id="modalBienvenida" class="modal-bienvenida" role="dialog" aria-modal="true" aria-labelledby="tituloBienvenida">
+        <div class="modal-contenido">
+            <button type="button" class="modal-cerrar-x" id="cerrarXBienvenida" aria-label="Cerrar mensaje">&times;</button>
+            <h2 id="tituloBienvenida">¡Bienvenido a PCdescomponentes!</h2>
+            <p>Explora nuestros componentes, configurador de PCs y ofertas exclusivas.</p>
+            <button type="button" class="btn-bienvenida" id="btnEntrarBienvenida">Empezar a navegar</button>
+        </div>
+    </div>
+
     <!-- CABECERA -->
     <header class="main-header">
         <div class="header-container">
-            <a href="index.html" class="logo">PC<span>DESCOMPONENTES</span></a>
+            <a href="index.html" class="logo" aria-label="PC Descomponentes - Inicio">
+                <img src="../IMG/logo-pcdescomponentes.png" alt="PC Descomponentes" width="138" height="44">
+            </a>
  
             <nav class="nav-principal" aria-label="Navegación principal">
                 <a href="index.html">Inicio</a>
@@ -23,9 +35,9 @@
             </nav>
  
             <div class="acciones">
-                <a href="../Formulario/formulario.html" class="btn-sesion">Iniciar sesión</a>
-                <a href="../Carrito/carrito.html" class="btn-carrito" aria-label="Carrito de compras">
-                    <img src="../imagenes/carrito-de-compras.png" alt="" width="24" height="24">
+                <a href="formulario.html" class="btn-sesion">Iniciar sesión</a>
+                <a href="carrito.html" class="btn-carrito" aria-label="Carrito de compras">
+                    <img src="../IMG/carrito-de-compras.png" alt="" width="24" height="24">
                     <span class="carrito-contador" id="contadorCarrito">0</span>
                 </a>
             </div>
@@ -84,7 +96,7 @@
             <p class="copyright">&copy; 2026 PC Descomponentes. Todos los derechos reservados.</p>
         </div>
     </footer>
- 
+
+    <script src="../JS/bienvenida.js"></script>
 </body>
 </html>
- 

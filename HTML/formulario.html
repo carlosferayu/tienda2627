@@ -7,26 +7,28 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../estilos.css">
-    <link rel="stylesheet" href="formulario.css">
+    <link rel="stylesheet" href="../CSS/estilos.css">
+    <link rel="stylesheet" href="../CSS/formulario.css">
 </head>
 <body>
 
     <!-- CABECERA -->
     <header class="main-header">
         <div class="header-container">
-            <a href="../index.html" class="logo">PC<span>DESCOMPONENTES</span></a>
+            <a href="index.html" class="logo" aria-label="PC Descomponentes - Inicio">
+                <img src="../IMG/logo-pcdescomponentes.png" alt="PC Descomponentes" width="138" height="44">
+            </a>
 
             <nav class="nav-principal" aria-label="Navegación principal">
-                <a href="../index.html">Inicio</a>
+                <a href="index.html">Inicio</a>
                 <a href="#">Nosotros</a>
                 <a href="#">Contacto</a>
             </nav>
 
             <div class="acciones">
                 <a href="formulario.html" class="btn-sesion">Iniciar sesión</a>
-                <a href="../Carrito/carrito.html" class="btn-carrito" aria-label="Carrito de compras">
-                    <img src="../imagenes/carrito-de-compras.png" alt="" width="24" height="24">
+                <a href="carrito.html" class="btn-carrito" aria-label="Carrito de compras">
+                    <img src="../IMG/carrito-de-compras.png" alt="" width="24" height="24">
                     <span class="carrito-contador" id="contadorCarrito">0</span>
                 </a>
             </div>
@@ -65,7 +67,8 @@
                     <p>Accede a tu cuenta para disfrutar de todas las ventajas de PC Descomponentes.</p>
                 </div>
 
-                <form action="envio.html" method="POST" class="login-form">
+                <!-- TODO: cuando tengas backend, pon aquí action y method="POST" y quita el onsubmit -->
+                <form class="login-form" onsubmit="event.preventDefault(); alert('Demostración: aún no hay servidor de login.');">
                     <fieldset>
                         <legend>Iniciar sesión</legend>
 
@@ -84,7 +87,7 @@
                                 <input type="checkbox" id="recordar" name="recordar">
                                 <span>Mantener mi sesión iniciada</span>
                             </label>
-                            <a href="recuperar.html" class="forgot-link">¿Has olvidado tu contraseña?</a>
+                            <a href="#" class="forgot-link">¿Has olvidado tu contraseña?</a>
                         </div>
 
                         <button type="submit" class="btn btn-primary">INICIAR SESIÓN</button>
@@ -108,7 +111,7 @@
                 </ul>
 
                 <div class="register-action">
-                    <a href="registro.html" class="btn btn-secondary">CREAR UNA CUENTA</a>
+                    <a href="#" class="btn btn-secondary">CREAR UNA CUENTA</a>
                 </div>
             </section>
 
