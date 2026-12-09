@@ -258,6 +258,26 @@ button:focus-visible {
 .categorias li ul a:hover {
     background: rgba(56, 189, 248, 0.12);
 }
+/* =========================================
+   Zona de Filtros - Sidebar
+   ========================================= */
+   .filtros-sidebar {
+    background-color: #1e293b;
+    color: #f8fafc;
+    padding: 20px;
+    border-radius: 10px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    max-width: 280px;
+    width: 100%;
+}
+
+.filtros-sidebar h3 {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #0284c7;
+    padding-bottom: 8px;
+    color: #38bdf8;
+}
 
 /* =========================================
    PORTADA (index.html)

@@ -69,10 +69,46 @@
  
     <!-- CONTENIDO -->
     <main class="pagina-inicio">
+        <div class="main-layout">
         <aside>
-            <h2>Filtros</h2>
+            <div class="filtros-sidebar">
+                <h3>Filtrar Búsqueda</h3>
+                <div class="filtro-grupo">
+                    <h4>Marca</h4>
+                    <ul class="filtro-opciones">
+                        <li><label><input type="checkbox" name="marca" value="asus"> ASUS</label></li>
+                        <li><label><input type="checkbox" name="marca" value="msi"> MSI</label></li>
+                        <li><label><input type="checkbox" name="marca" value="gigabyte"> Gigabyte</label></li>
+                        <li><label><input type="checkbox" name="marca" value="corsair"> Corsair</label></li>
+                    </ul>
+                </div>
+                <div class="filtro-grupo filtro-precio">
+                    <h4>Precio Máximo</h4>
+                    <input type="range" id="rangoPrecio" min="0" max="2000" step="50" value="1000">
+                    <div class="precio-valores">
+                        <span>0€</span>
+                        <span id="precioActual">1000€</span>
+                    </div>
+                </div>
+                <div class="filtro-grupo">
+                    <h4>Disponibilidad</h4>
+                    <ul class="filtro-opciones">
+                        <li><label><input type="checkbox" name="stock" value="inStock"> En Stock</label></li>
+                        <li><label><input type="checkbox" name="stock" value="oferta"> Solo en Oferta</label></li>
+                    </ul>
+                </div>
+                <button type="button" class="btn-limpiar-filtros">Limpiar Filtros</button>
+            </div>
         </aside>
- 
+
+        <section>
+            <div class="card"><h3>Card 1</h3></div>
+            <div class="card"><h3>Card 2</h3></div>
+            <div class="card"><h3>Card 3</h3></div>
+            <div class="card"><h3>Card 4</h3></div>
+        </section>
+    </div>
+
         <section>
 			<div class="contenedorCartas">
 				<!-- Carta producto - By Samuel Perez -->
@@ -164,5 +200,6 @@
     </footer>
 
     <script src="../JS/bienvenida.js"></script>
+    <script src="../JS/filtros.js"></script>
 </body>
 </html>
