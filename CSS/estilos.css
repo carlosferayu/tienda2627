@@ -261,7 +261,7 @@ button:focus-visible {
 /* =========================================
    Zona de Filtros - Sidebar
    ========================================= */
-   .filtros-sidebar {
+.filtros-sidebar {
     background-color: #1e293b;
     color: #f8fafc;
     padding: 20px;
@@ -277,6 +277,17 @@ button:focus-visible {
     border-bottom: 2px solid #0284c7;
     padding-bottom: 8px;
     color: #38bdf8;
+}
+.filtro-opciones {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+}
+.filtro-opciones li label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
 }
 
 /* =========================================

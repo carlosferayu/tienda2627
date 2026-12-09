@@ -30,7 +30,10 @@ if (rangoPrecio && precioActual) {
 btnLimpiar?.addEventListener('click', () => {
     if (!rangoPrecio || !precioActual) return;
 
-    rangoPrecio.value = '1000'; // o '2000' para mostrar hasta el máximo
+    rangoPrecio.value = '10000';
     precioActual.textContent = `${rangoPrecio.value}€`;
+    document.querySelectorAll('.filtros-sidebar input[type="checkbox"]').forEach((cb) => {
+        cb.checked = false;
+    });
     filtrarPorPrecio();
 });
