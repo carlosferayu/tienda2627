@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 HTML
 <!DOCTYPE html>
 <html lang="es">
@@ -94,9 +95,7 @@ HTML
             }
         }
     </style>
-=======
     <link rel="stylesheet" href="index.css">
->>>>>>> 56fc36b1df6d6530503b7692b12eaefcc1bee459
 </head>
 
 <body>
@@ -153,8 +152,43 @@ HTML
 
     <!-- CONTENIDO LATERAL -->
     <aside>
-        <h2>Aside</h2>
-    </aside>
+    <div class="filtros-sidebar">
+        <h3>Filtrar Búsqueda</h3>
+
+        <!-- Grupo: Marcas -->
+        <div class="filtro-grupo">
+            <h4>Marca</h4>
+            <ul class="filtro-opciones">
+                <li><label><input type="checkbox" name="marca" value="asus"> ASUS</label></li>
+                <li><label><input type="checkbox" name="marca" value="msi"> MSI</label></li>
+                <li><label><input type="checkbox" name="marca" value="gigabyte"> Gigabyte</label></li>
+                <li><label><input type="checkbox" name="marca" value="corsair"> Corsair</label></li>
+            </ul>
+        </div>
+
+        <!-- Grupo: Precio -->
+        <div class="filtro-grupo filtro-precio">
+            <h4>Precio Máximo</h4>
+            <input type="range" id="rangoPrecio" min="0" max="2000" step="50" value="1000">
+            <div class="precio-valores">
+                <span>0€</span>
+                <span id="precioActual">1000€</span>
+            </div>
+        </div>
+
+        <!-- Grupo: Disponibilidad -->
+        <div class="filtro-grupo">
+            <h4>Disponibilidad</h4>
+            <ul class="filtro-opciones">
+                <li><label><input type="checkbox" name="stock" value="inStock"> En Stock</label></li>
+                <li><label><input type="checkbox" name="stock" value="oferta"> Solo en Oferta</label></li>
+            </ul>
+        </div>
+
+        <!-- Botón acción -->
+        <button type="button" class="btn-limpiar-filtros">Limpiar Filtros</button>
+    </div>
+</aside>
 
     <!-- CONTENIDO PRINCIPAL -->
     <section>
@@ -285,3 +319,14 @@ HTML
 
 </body>
 </html>
+=======
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta http-equiv="refresh" content="0; url=HTML/index.html" />
+		<link rel="canonical" href="HTML/index.html" />
+		<title></title>
+	</head>
+	<body></body>
+</html>
+
