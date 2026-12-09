@@ -1,154 +1,213 @@
-
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sobre nosotros | PC Descomponentes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../CSS/estilos.css">
+    <link rel="stylesheet" href="../CSS/nosotros.css">
 </head>
-
 <body>
 
-    <header>
-        <h1>PC DESCOMPONENTES</h1>
-        <p>Tu tecnología, tus reglas.</p>
+    <!-- CABECERA: misma estructura que index.html -->
+    <header class="main-header">
+        <div class="header-container">
+            <a href="index.html" class="logo" aria-label="PC Descomponentes - Inicio">
+                <img src="../IMG/logo-pcdescomponentes.png" alt="PC Descomponentes" width="138" height="44">
+            </a>
 
-        <nav>
-            <a href="index.html">Inicio</a>
-            <a href="nosotros.html">Nosotros</a>
-            <a href="contacto.html">Contacto</a>
-        </nav>
+            <nav class="nav-principal" aria-label="Navegación principal">
+                <a href="index.html">Inicio</a>
+                <a href="nosotros.html" aria-current="page">Nosotros</a>
+                <a href="contacto.html">Contacto</a>
+            </nav>
+
+            <div class="acciones">
+                <a href="formulario.html" class="btn-sesion">Iniciar sesión</a>
+                <a href="carrito.html" class="btn-carrito" aria-label="Carrito de compras">
+                    <img src="../IMG/carrito-de-compras.png" alt="" width="24" height="24">
+                    <span class="carrito-contador" id="contadorCarrito">0</span>
+                </a>
+            </div>
+        </div>
     </header>
 
-    <main>
+    <!-- CATEGORÍAS: misma estructura que index.html -->
+    <nav class="categorias" aria-label="Categorías de productos">
+        <ul>
+            <li>
+                <a href="#">Componentes</a>
+                <ul>
+                    <li><a href="#">Procesadores</a></li>
+                    <li><a href="#">Tarjetas gráficas</a></li>
+                    <li><a href="#">Placas base</a></li>
+                    <li><a href="#">Memoria RAM</a></li>
+                    <li><a href="#">Almacenamiento</a></li>
+                </ul>
+            </li>
+            <li><a href="#">Ordenadores y portátiles</a></li>
+            <li><a href="#">Periféricos</a></li>
+            <li><a href="#">Monitores</a></li>
+            <li><a href="#">Gaming</a></li>
+            <li><a href="#">Configurador PC</a></li>
+            <li><a href="#" class="oferta">Ofertas</a></li>
+        </ul>
+    </nav>
 
-        <section>
-            <h2>¿Quiénes somos?</h2>
-
-            <p>
-                En <strong>PC Descomponentes</strong> somos una tienda especializada
-                en tecnología e informática. Nacemos con el objetivo de acercar
-                los mejores componentes informáticos a todo tipo de usuarios,
-                desde principiantes hasta los entusiastas más exigentes.
-            </p>
-
-            <p>
-                Nos apasiona la tecnología y creemos que cada persona debería
-                tener la posibilidad de construir, mejorar y personalizar
-                su propio equipo informático.
-            </p>
-        </section>
-
-        <section>
-            <h2>Nuestra misión</h2>
-
-            <p>
-                Queremos ofrecer una experiencia de compra sencilla,
-                segura y accesible, poniendo a disposición de nuestros
-                clientes una amplia variedad de componentes y productos
-                informáticos a precios competitivos.
-            </p>
-
-            <p>
-                Nuestro objetivo es ayudarte a encontrar exactamente
-                lo que necesitas para sacar el máximo partido a tu equipo.
-            </p>
-        </section>
-
-        <section>
-            <h2>¿Qué puedes encontrar en nuestra tienda?</h2>
-
-            <article>
-                <h3>Procesadores y tarjetas gráficas</h3>
+    <!-- CONTENIDO DE NOSOTROS -->
+    <main class="pagina-nosotros">
+        <section class="nosotros-hero">
+            <div class="hero-contenido">
+                <span class="etiqueta-seccion">PC DESCOMPONENTES</span>
+                <h1>La tecnología empieza con <span>una buena elección.</span></h1>
                 <p>
-                    Componentes fundamentales para conseguir el rendimiento
-                    que necesitas, tanto para trabajar como para jugar.
+                    Somos una tienda especializada en informática que quiere acercar
+                    el mundo de los componentes y la tecnología a todo el mundo.
+                    Tanto si estás montando tu primer ordenador como si buscas
+                    llevar tu equipo al siguiente nivel, estamos aquí para ayudarte.
                 </p>
-            </article>
+                <a href="index.html" class="btn-nosotros">Explorar productos</a>
+            </div>
+            <div class="hero-decoracion" aria-hidden="true">
+                <div class="circulo-hero circulo-grande"></div>
+                <div class="circulo-hero circulo-pequeno"></div>
+                <div class="hero-chip">
+                    <span>PC</span>
+                    <strong>DESCOMPONENTES</strong>
+                    <small>Tu tecnología, tus reglas.</small>
+                </div>
+            </div>
+        </section>
 
-            <article>
-                <h3>Memoria RAM y almacenamiento</h3>
+        <section class="nosotros-intro">
+            <div class="intro-titulo">
+                <span class="etiqueta-seccion">QUIÉNES SOMOS</span>
+                <h2>Una tienda creada para los amantes de la tecnología</h2>
+            </div>
+            <div class="intro-texto">
                 <p>
-                    Soluciones para mejorar la velocidad, capacidad
-                    y rendimiento de tu ordenador.
+                    En <strong>PC Descomponentes</strong> somos una tienda especializada
+                    en tecnología e informática. Nacemos con el objetivo de acercar
+                    los mejores componentes informáticos a todo tipo de usuarios,
+                    desde principiantes hasta los entusiastas más exigentes.
                 </p>
-            </article>
-
-            <article>
-                <h3>Ordenadores y periféricos</h3>
                 <p>
-                    Equipos completos, monitores, teclados, ratones
-                    y accesorios para completar tu espacio de trabajo o gaming.
+                    Nos apasiona la tecnología y creemos que cada persona debería
+                    tener la posibilidad de construir, mejorar y personalizar su
+                    propio equipo informático.
                 </p>
-            </article>
+            </div>
+        </section>
 
-            <article>
-                <h3>Configurador de PC</h3>
+        <section class="nosotros-mision">
+            <div class="mision-icono" aria-hidden="true">⌁</div>
+            <div>
+                <span class="etiqueta-seccion">NUESTRA MISIÓN</span>
+                <h2>Hacer que elegir tecnología sea sencillo.</h2>
                 <p>
-                    Personaliza tu ordenador seleccionando los componentes
-                    que mejor se adapten a tus necesidades y presupuesto.
+                    Queremos ofrecer una experiencia de compra sencilla, segura y
+                    accesible, poniendo a tu disposición una amplia variedad de
+                    componentes y productos informáticos a precios competitivos.
+                    Nuestro objetivo es ayudarte a encontrar exactamente lo que
+                    necesitas para sacar el máximo partido a tu equipo.
                 </p>
-            </article>
+            </div>
         </section>
 
-        <section>
-            <h2>Nuestros valores</h2>
+        <section class="nosotros-catalogo">
+            <div class="seccion-cabecera">
+                <span class="etiqueta-seccion">QUÉ OFRECEMOS</span>
+                <h2>Todo lo que necesitas para tu setup</h2>
+                <p>Encuentra los componentes y accesorios que harán realidad tu próximo proyecto.</p>
+            </div>
 
-            <article>
-                <h3>Calidad</h3>
-                <p>Trabajamos para ofrecer productos que cumplan tus expectativas.</p>
-            </article>
+            <div class="tarjetas-oferta">
+                <article class="tarjeta-oferta">
+                    <span class="tarjeta-numero">01</span>
+                    <div class="tarjeta-icono" aria-hidden="true">▦</div>
+                    <h3>Procesadores y gráficas</h3>
+                    <p>Componentes fundamentales para conseguir el rendimiento que necesitas, tanto para trabajar como para jugar.</p>
+                </article>
 
-            <article>
-                <h3>Confianza</h3>
-                <p>Queremos que comprar tecnología sea una experiencia segura y sencilla.</p>
-            </article>
+                <article class="tarjeta-oferta">
+                    <span class="tarjeta-numero">02</span>
+                    <div class="tarjeta-icono" aria-hidden="true">▤</div>
+                    <h3>Memoria y almacenamiento</h3>
+                    <p>Soluciones para mejorar la velocidad, la capacidad y el rendimiento de tu ordenador.</p>
+                </article>
 
-            <article>
-                <h3>Innovación</h3>
-                <p>Estamos atentos a las novedades del mundo tecnológico.</p>
-            </article>
+                <article class="tarjeta-oferta">
+                    <span class="tarjeta-numero">03</span>
+                    <div class="tarjeta-icono" aria-hidden="true">⌨</div>
+                    <h3>Ordenadores y periféricos</h3>
+                    <p>Equipos completos, monitores, teclados, ratones y accesorios para tu espacio de trabajo o gaming.</p>
+                </article>
 
-            <article>
-                <h3>Compromiso</h3>
-                <p>La satisfacción de nuestros clientes es nuestra prioridad.</p>
-            </article>
+                <article class="tarjeta-oferta">
+                    <span class="tarjeta-numero">04</span>
+                    <div class="tarjeta-icono" aria-hidden="true">⚙</div>
+                    <h3>Configurador de PC</h3>
+                    <p>Personaliza tu ordenador seleccionando los componentes que mejor se adapten a tus necesidades y presupuesto.</p>
+                </article>
+            </div>
         </section>
 
-        <section>
-            <h2>¿Por qué elegir PC Descomponentes?</h2>
+        <section class="nosotros-valores">
+            <div class="seccion-cabecera">
+                <span class="etiqueta-seccion">NUESTROS VALORES</span>
+                <h2>Lo que nos mueve</h2>
+            </div>
+            <div class="valores-grid">
+                <article class="valor">
+                    <span>✦</span>
+                    <h3>Calidad</h3>
+                    <p>Trabajamos para ofrecer productos que cumplan tus expectativas.</p>
+                </article>
+                <article class="valor">
+                    <span>✓</span>
+                    <h3>Confianza</h3>
+                    <p>Queremos que comprar tecnología sea una experiencia segura y sencilla.</p>
+                </article>
+                <article class="valor">
+                    <span>↗</span>
+                    <h3>Innovación</h3>
+                    <p>Estamos atentos a las novedades del mundo tecnológico.</p>
+                </article>
+                <article class="valor">
+                    <span>♡</span>
+                    <h3>Compromiso</h3>
+                    <p>La satisfacción de nuestros clientes es nuestra prioridad.</p>
+                </article>
+            </div>
+        </section>
 
+        <section class="nosotros-cta">
+            <span class="etiqueta-seccion">EMPIEZA TU PRÓXIMO PROYECTO</span>
+            <h2>La informática no debería tener límites.</h2>
             <p>
-                Porque creemos que la informática no debería tener límites.
-                Tanto si estás montando tu primer ordenador como si buscas
-                actualizar tu equipo profesional o gaming, queremos acompañarte
-                en el proceso.
+                Explora nuestro catálogo y encuentra los componentes perfectos
+                para construir, mejorar o personalizar tu ordenador.
             </p>
-
-            <p>
-                En PC Descomponentes encontrarás tecnología,
-                variedad y pasión por la informática.
-            </p>
+            <a href="index.html" class="btn-nosotros btn-claro">Descubrir productos</a>
         </section>
-
-        <section>
-            <h2>¡Forma parte de nuestra comunidad!</h2>
-
-            <p>
-                Explora nuestro catálogo y encuentra los componentes
-                perfectos para tu próximo proyecto.
-            </p>
-
-            <a href="index.html">Descubrir productos</a>
-        </section>
-
     </main>
 
-    <footer>
-        <p>PC DESCOMPONENTES — Tu tecnología, tus reglas.</p>
-        <p>© 2026 PC Descomponentes. Todos los derechos reservados.</p>
+    <!-- PIE DE PÁGINA: misma estructura que index.html -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <p class="footer-brand"><strong>PC DESCOMPONENTES</strong> — Tu tecnología, tus reglas.</p>
+            <nav class="footer-nav" aria-label="Enlaces legales">
+                <a href="#">Política de privacidad</a>
+                <span>•</span>
+                <a href="#">Condiciones de uso</a>
+                <span>•</span>
+                <a href="contacto.html">Ayuda y contacto</a>
+            </nav>
+            <p class="copyright">&copy; 2026 PC Descomponentes. Todos los derechos reservados.</p>
+        </div>
     </footer>
 
 </body>
