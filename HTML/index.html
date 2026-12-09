@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC Descomponentes | Inicio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/estilos.css">
+    <link rel="stylesheet" href="../CSS/bienvenida.css">
+    <link rel="stylesheet" href="../CSS/carta.css">
+</head>
+<body>
+        <!-- RECUADRO DE BIENVENIDA -->
+    <div id="modalBienvenida" class="modal-bienvenida" role="dialog" aria-modal="true" aria-labelledby="tituloBienvenida">
+        <div class="modal-contenido">
+            <button type="button" class="modal-cerrar-x" id="cerrarXBienvenida" aria-label="Cerrar mensaje">&times;</button>
+            <h2 id="tituloBienvenida">¡Bienvenido a PCdescomponentes!</h2>
+            <p>Explora nuestros componentes, configurador de PCs y ofertas exclusivas.</p>
+            <button type="button" class="btn-bienvenida" id="btnEntrarBienvenida">Empezar a navegar</button>
+        </div>
+    </div>
+
+    <!-- CABECERA -->
+    <header class="main-header">
+        <div class="header-container">
+            <a href="index.html" class="logo" aria-label="PC Descomponentes - Inicio">
+                <img src="../IMG/logo-pcdescomponentes.png" alt="PC Descomponentes" width="138" height="44">
+            </a>
+ 
+            <nav class="nav-principal" aria-label="Navegación principal">
+                <a href="index.html">Inicio</a>
+                <a href="/HTML/nosotros.html">Nosotros</a>
+                <a href="#">Contacto</a>
+            </nav>
+ 
+            <div class="acciones">
+                <a href="../PHP/formulario.php" class="btn-sesion">Iniciar sesión</a>
+                <a href="carrito.html" class="btn-carrito" aria-label="Carrito de compras">
+                    <img src="../IMG/carrito-de-compras.png" alt="" width="24" height="24">
+                    <span class="carrito-contador" id="contadorCarrito">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+ 
+    <!-- CATEGORÍAS DE PRODUCTOS -->
+    <nav class="categorias" aria-label="Categorías de productos">
+        <ul>
+            <li>
+                <a href="#">Componentes</a>
+                <ul>
+                    <li><a href="#">Procesadores</a></li>
+                    <li><a href="#">Tarjetas gráficas</a></li>
+                    <li><a href="#">Placas base</a></li>
+                    <li><a href="#">Memoria RAM</a></li>
+                    <li><a href="#">Almacenamiento</a></li>
+                </ul>
+            </li>
+            <li><a href="#">Ordenadores y portátiles</a></li>
+            <li><a href="#">Periféricos</a></li>
+            <li><a href="#">Monitores</a></li>
+            <li><a href="#">Gaming</a></li>
+            <li><a href="#">Configurador PC</a></li>
+            <li><a href="#" class="oferta">Ofertas</a></li>
+        </ul>
+    </nav>
+ 
+    <!-- CONTENIDO -->
+    <main class="pagina-inicio">
+        <aside>
+            <h2>Filtros</h2>
+        </aside>
+ 
+        <section>
+			<div class="contenedorCartas">
+				<!-- Carta producto - By Samuel Perez -->
+				<div class="carta">
+					<div class="imagenProd">
+						<img src="../IMG/producto1.webp" alt="Producto1" />
+					</div>
+					<div class="descripcionProd">
+						<h2>NovaWork Studio i5</h2>
+						<div class="precio">
+							<h3>Precio:</h3>
+							<span>609€</span>
+						</div>
+						<div class="stock">
+							<h3>Cantidad:</h3>
+							<span>23 unidades</span>
+						</div>
+						<a href="carrito.html">Añadir al carrito</a>
+					</div>
+				</div>
+                <div class="carta">
+					<div class="imagenProd">
+						<img src="../IMG/producto2.webp" alt="Producto2" />
+					</div>
+					<div class="descripcionProd">
+						<h2>Aether Mini S1</h2>
+						<div class="precio">
+							<h3>Precio:</h3>
+							<span>777.77€</span>
+						</div>
+						<div class="stock">
+							<h3>Cantidad:</h3>
+							<span>3 unidades</span>
+						</div>
+						<a href="carrito.html">Añadir al carrito</a>
+					</div>
+				</div>
+                <div class="carta">
+					<div class="imagenProd">
+						<img src="../IMG/producto3.webp" alt="Producto3" />
+					</div>
+					<div class="descripcionProd">
+						<h2>TitanCore Workstation Z9</h2>
+						<div class="precio">
+							<h3>Precio:</h3>
+							<span>69.69€</span>
+						</div>
+						<div class="stock">
+							<h3>Cantidad:</h3>
+							<span>5 unidades</span>
+						</div>
+						<a href="carrito.html">Añadir al carrito</a>
+					</div>
+				</div>
+                <div class="carta">
+					<div class="imagenProd">
+						<img src="../IMG/producto4.png" alt="Producto4" />
+					</div>
+					<div class="descripcionProd">
+						<h2>Vortex Gaming Pro X7</h2>
+						<div class="precio">
+							<h3>Precio:</h3>
+							<span>33.33€</span>
+						</div>
+						<div class="stock">
+							<h3>Cantidad:</h3>
+							<span>33 unidades</span>
+						</div>
+						<a href="carrito.html">Añadir al carrito</a>
+					</div>
+				</div>
+			</div>
+		</section>
+    </main>
+ 
+    <!-- PIE DE PÁGINA -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <p class="footer-brand"><strong>PC DESCOMPONENTES</strong> — Tu tecnología, tus reglas.</p>
+            <nav class="footer-nav" aria-label="Enlaces legales">
+                <a href="#">Política de privacidad</a>
+                <span>•</span>
+                <a href="#">Condiciones de uso</a>
+                <span>•</span>
+                <a href="#">Ayuda y contacto</a>
+            </nav>
+            <p class="copyright">&copy; 2026 PC Descomponentes. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="../JS/bienvenida.js"></script>
+</body>
+</html>

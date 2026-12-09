@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC Descomponentes | Mi carrito</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/estilos.css">
+    <link rel="stylesheet" href="../CSS/carrito.css">
+</head>
+<body>
+
+    <!-- CABECERA -->
+    <header class="main-header">
+        <div class="header-container">
+            <a href="index.html" class="logo" aria-label="PC Descomponentes - Inicio">
+                <img src="../IMG/logo-pcdescomponentes.png" alt="PC Descomponentes" width="138" height="44">
+            </a>
+
+            <nav class="nav-principal" aria-label="Navegación principal">
+                <a href="index.html">Inicio</a>
+                <a href="#">Nosotros</a>
+                <a href="#">Contacto</a>
+            </nav>
+
+            <div class="acciones">
+                <a href="../PHP/formulario.php" class="btn-sesion">Iniciar sesión</a>
+                <a href="carrito.html" class="btn-carrito" aria-label="Carrito de compras">
+                    <img src="../IMG/carrito-de-compras.png" alt="" width="24" height="24">
+                    <span class="carrito-contador" id="contadorCarrito">1</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- CATEGORÍAS DE PRODUCTOS -->
+    <nav class="categorias" aria-label="Categorías de productos">
+        <ul>
+            <li>
+                <a href="#">Componentes</a>
+                <ul>
+                    <li><a href="#">Procesadores</a></li>
+                    <li><a href="#">Tarjetas gráficas</a></li>
+                    <li><a href="#">Placas base</a></li>
+                    <li><a href="#">Memoria RAM</a></li>
+                    <li><a href="#">Almacenamiento</a></li>
+                </ul>
+            </li>
+            <li><a href="#">Ordenadores y portátiles</a></li>
+            <li><a href="#">Periféricos</a></li>
+            <li><a href="#">Monitores</a></li>
+            <li><a href="#">Gaming</a></li>
+            <li><a href="#">Configurador PC</a></li>
+            <li><a href="#" class="oferta">Ofertas</a></li>
+        </ul>
+    </nav>
+
+    <!-- CARRITO DE COMPRA -->
+    <main class="contenedor">
+
+        <h1>Mi carrito de compra</h1>
+
+        <section class="carrito">
+
+            <!-- Producto añadido -->
+            <div class="productos" id="productos">
+
+                <div class="producto" id="producto">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"
+                        alt="Zapatillas deportivas rojas"
+                    >
+
+                    <div class="info-producto">
+                        <h3>Zapatillas deportivas</h3>
+
+                        <p class="precio">Precio: 59,99 €</p>
+
+                        <div class="cantidad">
+                            <button type="button" onclick="cambiarCantidad(-1)" aria-label="Quitar una unidad">-</button>
+                            <span id="cantidad">1</span>
+                            <button type="button" onclick="cambiarCantidad(1)" aria-label="Añadir una unidad">+</button>
+                        </div>
+
+                        <button type="button" class="eliminar" onclick="eliminarProducto()">
+                            Eliminar producto
+                        </button>
+                    </div>
+
+                    <strong id="subtotal">59,99 €</strong>
+
+                </div>
+
+            </div>
+
+            <!-- Resumen del pedido -->
+            <div class="resumen" id="resumen">
+
+                <h2>Resumen del pedido</h2>
+
+                <div class="linea">
+                    <span>Productos</span>
+                    <span id="totalProductos">59,99 €</span>
+                </div>
+
+                <div class="linea">
+                    <span>Envío</span>
+                    <span>4,99 €</span>
+                </div>
+
+                <div class="linea total">
+                    <span>Total</span>
+                    <span id="total">64,98 €</span>
+                </div>
+
+                <button type="button" class="comprar" onclick="finalizarCompra()">
+                    Finalizar compra
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <p class="footer-brand"><strong>PC DESCOMPONENTES</strong> — Tu tecnología, tus reglas.</p>
+            <nav class="footer-nav" aria-label="Enlaces legales">
+                <a href="#">Política de privacidad</a>
+                <span>•</span>
+                <a href="#">Condiciones de uso</a>
+                <span>•</span>
+                <a href="#">Ayuda y contacto</a>
+            </nav>
+            <p class="copyright">&copy; 2026 PC Descomponentes. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        let cantidad = 1;
+        const precio = 59.99;
+        const envio = 4.99;
+
+        function actualizarCarrito() {
+            const subtotal = precio * cantidad;
+            const total = subtotal + envio;
+
+            document.getElementById("cantidad").textContent = cantidad;
+            document.getElementById("subtotal").textContent = subtotal.toFixed(2) + " €";
+            document.getElementById("totalProductos").textContent = subtotal.toFixed(2) + " €";
+            document.getElementById("total").textContent = total.toFixed(2) + " €";
+
+            // Contador del carrito en la cabecera
+            document.getElementById("contadorCarrito").textContent = cantidad;
+        }
+
+        function cambiarCantidad(valor) {
+            cantidad += valor;
+
+            if (cantidad < 1) {
+                cantidad = 1;
+            }
+
+            actualizarCarrito();
+        }
+
+        function eliminarProducto() {
+            document.getElementById("productos").innerHTML =
+                '<div class="vacio"><h3>Tu carrito está vacío</h3><p>Añade productos para continuar comprando.</p></div>';
+
+            document.getElementById("resumen").style.display = "none";
+            document.getElementById("contadorCarrito").textContent = 0;
+        }
+
+        function finalizarCompra() {
+            alert("¡Gracias por tu compra! Esta es una demostración.");
+        }
+    </script>
+
+</body>
+</html>
