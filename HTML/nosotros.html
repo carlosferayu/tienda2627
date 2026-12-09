@@ -6,20 +6,40 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sobre nosotros | PC Descomponentes</title>
+    <link rel="stylesheet" href="../CSS/nosotros.css">
     <link rel="stylesheet" href="../CSS/estilos.css">
 </head>
 
 <body>
 
-    <header>
-        <h1>PC DESCOMPONENTES</h1>
-        <p>Tu tecnología, tus reglas.</p>
+    <!-- CABECERA -->
+    <header class="main-header">
+        <div class="header-container">
+            <a href="index.html" class="logo" aria-label="PC Descomponentes - Inicio">
+                <img src="../IMG/logo-pcdescomponentes.png" alt="PC Descomponentes" width="138" height="44">
+            </a>
+ 
+            <nav class="nav-principal" aria-label="Navegación principal">
+                <a href="index.html">Inicio</a>
+                <a href="nosotros.html">Nosotros</a>
 
-        <nav>
-            <a href="index.html">Inicio</a>
-            <a href="nosotros.html">Nosotros</a>
-            <a href="contacto.html">Contacto</a>
-        </nav>
+                <a href="#">Nosotros</a>
+                <a href="contacto.html">Contacto</a>
+
+                <a href="/HTML/nosotros.html">Nosotros</a>
+
+                <a href="#">Contacto</a>
+
+            </nav>
+ 
+            <div class="acciones">
+                <a href="formulario.html" class="btn-sesion">Iniciar sesión</a>
+                <a href="carrito.html" class="btn-carrito" aria-label="Carrito de compras">
+                    <img src="../IMG/carrito-de-compras.png" alt="" width="24" height="24">
+                    <span class="carrito-contador" id="contadorCarrito">0</span>
+                </a>
+            </div>
+        </div>
     </header>
 
     <main>
@@ -146,9 +166,19 @@
 
     </main>
 
-    <footer>
-        <p>PC DESCOMPONENTES — Tu tecnología, tus reglas.</p>
-        <p>© 2026 PC Descomponentes. Todos los derechos reservados.</p>
+    <!-- PIE DE PÁGINA -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <p class="footer-brand"><strong>PC DESCOMPONENTES</strong> — Tu tecnología, tus reglas.</p>
+            <nav class="footer-nav" aria-label="Enlaces legales">
+                <a href="#">Política de privacidad</a>
+                <span>•</span>
+                <a href="#">Condiciones de uso</a>
+                <span>•</span>
+                <a href="#">Ayuda y contacto</a>
+            </nav>
+            <p class="copyright">&copy; 2026 PC Descomponentes. Todos los derechos reservados.</p>
+        </div>
     </footer>
 
 </body>
