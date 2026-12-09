@@ -1,0 +1,38 @@
+[
+    {
+        "nombre": "NovaWork Studio i5",
+        "precio": 609,
+        "cantidad": 23,
+        "CPU": "Intel i5 14401E",
+        "GPU": "Intel Arc",
+        "RAM": ["DDR5","16GB"],
+        "Almacenamiento": ["M.2 NVME T400 SSD", "2TB"]
+    },
+    {
+        "nombre": "Aether Mini S1",
+        "precio": 777.77,
+        "cantidad": 3,
+        "CPU": "Intel i7 14401E",
+        "GPU": "Intel Arc",
+        "RAM": ["DDR5","16GB"],
+        "Almacenamiento": ["M.2 NVME T400 SSD", "2TB"]
+    },
+    {
+        "nombre": "TitanCore Workstation Z9",
+        "precio": 69.69,
+        "cantidad": 5,
+        "CPU": "Intel i7 14401E",
+        "GPU": "Intel Arc",
+        "RAM": ["DDR2","8GB"],
+        "Almacenamiento": ["M.2 NVME T400 SSD", "2TB"]
+    },
+    {
+        "nombre": "Vortex Gaming Pro X7",
+        "precio": 33.33,
+        "cantidad": 33,
+        "CPU": "Intel Pentium",
+        "GPU": "Intel Arc",
+        "RAM": ["DDR2","8GB"],
+        "Almacenamiento": ["M.2 NVME T400 SSD", "1TB"]
+    }                
+]
