@@ -73,19 +73,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <!-- CABECERA -->
     <header class="main-header">
         <div class="header-container">
-            <a href="index.html" class="logo" aria-label="PC Descomponentes - Inicio">
+            <a href="../HTML/index.html" class="logo" aria-label="PC Descomponentes - Inicio">
                 <img src="../IMG/logo-pcdescomponentes.png" alt="PC Descomponentes" width="138" height="44">
             </a>
 
             <nav class="nav-principal" aria-label="Navegación principal">
-                <a href="index.html">Inicio</a>
-                <a href="#">Nosotros</a>
+                <a href="../HTML/index.html">Inicio</a>
+                <a href="../HTML/nosotros.html">Nosotros</a>
                 <a href="#">Contacto</a>
             </nav>
 
             <div class="acciones">
-                <a href="formulario.html" class="btn-sesion">Iniciar sesión</a>
-                <a href="carrito.html" class="btn-carrito" aria-label="Carrito de compras">
+                <a href="formulario.php" class="btn-sesion">Iniciar sesión</a>
+                <a href="../HTML/carrito.html" class="btn-carrito" aria-label="Carrito de compras">
                     <img src="../IMG/carrito-de-compras.png" alt="" width="24" height="24">
                     <span class="carrito-contador" id="contadorCarrito">0</span>
                 </a>
@@ -228,6 +228,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
     </footer>
 
+    <script src="../JS/carrito.js"></script>
     <script>
         const formLogin = document.getElementById('formLogin');
         const inputCorreo = document.getElementById('correo');
