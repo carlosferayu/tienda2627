@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
-<head class="barra">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PC Descomponentes | Inicio</title>
@@ -32,18 +32,11 @@
             <nav class="nav-principal" aria-label="Navegación principal">
                 <a href="index.html">Inicio</a>
                 <a href="nosotros.html">Nosotros</a>
-
-                <a href="#">Nosotros</a>
-                <a href="contacto.html">Contacto</a>
-
-                <a href="/HTML/nosotros.html">Nosotros</a>
-
                 <a href="#">Contacto</a>
-
             </nav>
  
             <div class="acciones">
-                <a href="formulario.html" class="btn-sesion">Iniciar sesión</a>
+                <a href="../PHP/formulario.php" class="btn-sesion">Iniciar sesión</a>
                 <a href="carrito.html" class="btn-carrito" aria-label="Carrito de compras">
                     <img src="../IMG/carrito-de-compras.png" alt="" width="24" height="24">
                     <span class="carrito-contador" id="contadorCarrito">0</span>
@@ -76,46 +69,10 @@
  
     <!-- CONTENIDO -->
     <main class="pagina-inicio">
-        <div class="main-layout">
         <aside>
-            <div class="filtros-sidebar">
-                <h3>Filtrar Búsqueda</h3>
-                <div class="filtro-grupo">
-                    <h4>Marca</h4>
-                    <ul class="filtro-opciones">
-                        <li><label><input type="checkbox" name="marca" value="asus"> ASUS</label></li>
-                        <li><label><input type="checkbox" name="marca" value="msi"> MSI</label></li>
-                        <li><label><input type="checkbox" name="marca" value="gigabyte"> Gigabyte</label></li>
-                        <li><label><input type="checkbox" name="marca" value="corsair"> Corsair</label></li>
-                    </ul>
-                </div>
-                <div class="filtro-grupo filtro-precio">
-                    <h4>Precio Máximo</h4>
-                    <input type="range" id="rangoPrecio" min="0" max="2000" step="50" value="1000">
-                    <div class="precio-valores">
-                        <span>0€</span>
-                        <span id="precioActual">1000€</span>
-                    </div>
-                </div>
-                <div class="filtro-grupo">
-                    <h4>Disponibilidad</h4>
-                    <ul class="filtro-opciones">
-                        <li><label><input type="checkbox" name="stock" value="inStock"> En Stock</label></li>
-                        <li><label><input type="checkbox" name="stock" value="oferta"> Solo en Oferta</label></li>
-                    </ul>
-                </div>
-                <button type="button" class="btn-limpiar-filtros">Limpiar Filtros</button>
-            </div>
+            <h2>Filtros</h2>
         </aside>
-
-        <section>
-            <div class="card"><h3>Card 1</h3></div>
-            <div class="card"><h3>Card 2</h3></div>
-            <div class="card"><h3>Card 3</h3></div>
-            <div class="card"><h3>Card 4</h3></div>
-        </section>
-    </div>
-
+ 
         <section>
 			<div class="contenedorCartas">
 				<!-- Carta producto - By Samuel Perez -->
@@ -133,7 +90,7 @@
 							<h3>Cantidad:</h3>
 							<span>23 unidades</span>
 						</div>
-						<a href="#" class="btn-añadir" data-id="p1" data-nombre="NovaWork Studio i5" data-precio="609" data-imagen="../IMG/producto1.webp" data-stock="23">Añadir al carrito</a>
+						<a href="#" class="btn-añadir" data-id="p1" data-nombre="NovaWork Studio i5" data-precio="609" data-imagen="../IMG/producto1.webp" data-stock="23" data-max="5">Añadir al carrito</a>
 					</div>
 				</div>
                 <div class="carta">
@@ -150,7 +107,7 @@
 							<h3>Cantidad:</h3>
 							<span>3 unidades</span>
 						</div>
-						<a href="#" class="btn-añadir" data-id="p2" data-nombre="Aether Mini S1" data-precio="777.77" data-imagen="../IMG/producto2.webp" data-stock="3">Añadir al carrito</a>
+						<a href="#" class="btn-añadir" data-id="p2" data-nombre="Aether Mini S1" data-precio="777.77" data-imagen="../IMG/producto2.webp" data-stock="3" data-max="3">Añadir al carrito</a>
 					</div>
 				</div>
                 <div class="carta">
@@ -167,7 +124,7 @@
 							<h3>Cantidad:</h3>
 							<span>5 unidades</span>
 						</div>
-						<a href="#" class="btn-añadir" data-id="p3" data-nombre="TitanCore Workstation Z9" data-precio="69.69" data-imagen="../IMG/producto3.webp" data-stock="5">Añadir al carrito</a>
+						<a href="#" class="btn-añadir" data-id="p3" data-nombre="TitanCore Workstation Z9" data-precio="69.69" data-imagen="../IMG/producto3.webp" data-stock="5" data-max="5">Añadir al carrito</a>
 					</div>
 				</div>
                 <div class="carta">
@@ -184,41 +141,7 @@
 							<h3>Cantidad:</h3>
 							<span>33 unidades</span>
 						</div>
-						<a href="#" class="btn-añadir" data-id="p4" data-nombre="Vortex Gaming Pro X7" data-precio="33.33" data-imagen="../IMG/producto4.png" data-stock="33">Añadir al carrito</a>
-					</div>
-				</div>
-                <div class="carta">
-					<div class="imagenProd">
-						<img src="../IMG/producto4.png" alt="Producto4" />
-					</div>
-					<div class="descripcionProd">
-						<h2>Vortex Gaming Pro X7 Pro</h2>
-						<div class="precio">
-							<h3>Precio:</h3>
-							<span>333.33€</span>
-						</div>
-						<div class="stock">
-							<h3>Cantidad:</h3>
-							<span>333 unidades</span>
-						</div>
-						<a href="#" class="btn-añadir" data-id="p4" data-nombre="Vortex Gaming Pro X7" data-precio="33.33" data-imagen="../IMG/producto4.png" data-stock="33">Añadir al carrito</a>
-					</div>
-				</div>
-                <div class="carta">
-					<div class="imagenProd">
-						<img src="../IMG/producto4.png" alt="Producto4" />
-					</div>
-					<div class="descripcionProd">
-						<h2>Vortex Gaming Pro X7 Pro Max Premium</h2>
-						<div class="precio">
-							<h3>Precio:</h3>
-							<span>3333.33€</span>
-						</div>
-						<div class="stock">
-							<h3>Cantidad:</h3>
-							<span>3 unidades</span>
-						</div>
-						<a href="#" class="btn-añadir" data-id="p4" data-nombre="Vortex Gaming Pro X7" data-precio="33.33" data-imagen="../IMG/producto4.png" data-stock="33">Añadir al carrito</a>
+						<a href="#" class="btn-añadir" data-id="p4" data-nombre="Vortex Gaming Pro X7" data-precio="33.33" data-imagen="../IMG/producto4.png" data-stock="33" data-max="10">Añadir al carrito</a>
 					</div>
 				</div>
 			</div>
@@ -241,10 +164,6 @@
     </footer>
 
     <script src="../JS/bienvenida.js"></script>
-<<<<<<< HEAD
-    <script src="../JS/filtros.js"></script>
-=======
     <script src="../JS/carrito.js"></script>
->>>>>>> 250634c2e1a8481816aa0ed0ba3c7be494ae8485
 </body>
 </html>
