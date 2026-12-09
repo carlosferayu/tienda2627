@@ -16,7 +16,7 @@ body {
 .contenedorCartas {
     position: relative;
     display: grid;
-    grid-template-columns: repeat(3, 320px);
+    grid-template-columns: repeat(2, 320px);
     gap: 1.25rem;
     width: 100%;
 }

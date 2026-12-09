@@ -8,7 +8,6 @@
     align-items: center;
     z-index: 9999;
     padding: 16px;
-    transition: background-color 0.25s ease;
 }
 
 .modal-bienvenida.activo {
@@ -16,7 +15,7 @@
 }
 
 .modal-contenido {
-    background-color: #3aa2e7;
+    background-color: #ffffff;
     color: #222222;
     max-width: 440px;
     width: 100%;
@@ -49,12 +48,10 @@
     line-height: 1;
     cursor: pointer;
     color: #6b7280;
-    transition: color 0.2s ease, transform 0.2s ease;
 }
 
 .modal-cerrar-x:hover {
     color: #111827;
-    transform: scale(1.1);
 }
 
 .btn-bienvenida {
@@ -66,21 +63,10 @@
     font-size: 1rem;
     font-weight: 600;
     cursor: pointer;
-    transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
 }
 
 .btn-bienvenida:hover {
-
-    background-color: #e05500;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(255, 96, 0, 0.3);
-}
-
-.btn-bienvenida:active {
-    transform: translateY(0);
-    box-shadow: none;
     background-color: var(--blue-primary-hover, #0052cc);
-
 }
 
 @keyframes aparecerModal {

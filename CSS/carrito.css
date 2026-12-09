@@ -1,19 +1,38 @@
 /* =========================================
-   ESTILOS SOLO DE LA PÁGINA DEL CARRITO
-   (necesita ../estilos.css cargado antes)
+   ESTILOS DE LA PÁGINA DEL CARRITO + MODAL DE PAGO
+   (necesita ../CSS/estilos.css cargado antes)
    ========================================= */
 
 .contenedor {
     width: 90%;
-    max-width: 1100px;
+    max-width: 1140px;
     margin: 2.5rem auto;
 }
 
-.contenedor h1 {
+.carrito-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
     margin-bottom: 1.5rem;
-    text-align: center;
+}
+
+.carrito-header h1 {
     color: var(--blue-darkest);
     font-weight: 800;
+    font-size: 1.85rem;
+}
+
+.seguir-comprando {
+    color: var(--blue-primary);
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.seguir-comprando:hover {
+    text-decoration: underline;
+    color: var(--blue-primary-hover);
 }
 
 /* Productos a la izquierda, resumen a la derecha */
@@ -24,7 +43,7 @@
     align-items: start;
 }
 
-/* ---------- Productos ---------- */
+/* ---------- Contenedores ---------- */
 .productos,
 .resumen {
     background-color: var(--bg-card);
@@ -34,16 +53,32 @@
     box-shadow: var(--shadow-card);
 }
 
+.productos {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
 .producto {
     display: flex;
     align-items: center;
     gap: 1.25rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.producto:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
 }
 
 .producto img {
-    width: 140px;
-    height: 140px;
-    object-fit: cover;
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    background: #f8fafc;
+    padding: 0.5rem;
+    border: 1px solid #e2e8f0;
     border-radius: var(--radius-md);
 }
 
@@ -52,32 +87,41 @@
 }
 
 .info-producto h3 {
-    margin-bottom: 0.4rem;
+    margin-bottom: 0.3rem;
     color: var(--blue-darkest);
+    font-size: 1.1rem;
 }
 
 .precio {
     color: var(--text-muted);
+    font-size: 0.92rem;
     margin-bottom: 0.75rem;
 }
 
-#subtotal {
+.subtotal-item {
     font-size: 1.2rem;
     white-space: nowrap;
     color: var(--blue-darkest);
 }
 
-/* ---------- Cantidad ---------- */
+/* ---------- Cantidad y límite ---------- */
+.cantidad-wrapper {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 0.65rem;
+}
+
 .cantidad {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-    margin-bottom: 0.75rem;
+    gap: 0.65rem;
 }
 
 .cantidad button {
-    width: 34px;
-    height: 34px;
+    width: 32px;
+    height: 32px;
     border: 1.5px solid var(--blue-border);
     background-color: #ffffff;
     color: var(--blue-primary);
@@ -86,18 +130,43 @@
     font-weight: 700;
     cursor: pointer;
     transition: all 0.2s ease;
+    display: grid;
+    place-items: center;
 }
 
-.cantidad button:hover {
+.cantidad button:hover:not(:disabled) {
     background-color: var(--blue-primary);
     border-color: var(--blue-primary);
     color: #ffffff;
 }
 
+.cantidad button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    border-color: #cbd5e1;
+    color: #94a3b8;
+}
+
 .cantidad span {
-    min-width: 22px;
+    min-width: 24px;
     text-align: center;
     font-weight: 700;
+    font-size: 1rem;
+}
+
+.limite-badge {
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background-color: #f1f5f9;
+    color: var(--text-muted);
+}
+
+.limite-badge.limite-alcanzado {
+    background-color: #fef3c7;
+    color: #b45309;
+    border: 1px solid #fde68a;
 }
 
 /* ---------- Eliminar ---------- */
@@ -107,8 +176,9 @@
     color: #dc2626;
     cursor: pointer;
     text-decoration: underline;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     font-family: inherit;
+    font-weight: 500;
 }
 
 .eliminar:hover {
@@ -118,18 +188,38 @@
 /* ---------- Carrito vacío ---------- */
 .vacio {
     text-align: center;
-    padding: 2.5rem 0.5rem;
+    padding: 3rem 1rem;
     color: var(--text-muted);
 }
 
 .vacio h3 {
     margin-bottom: 0.5rem;
     color: var(--blue-darkest);
+    font-size: 1.3rem;
+}
+
+.btn-volver {
+    display: inline-block;
+    margin-top: 1.25rem;
+    padding: 0.7rem 1.4rem;
+    background: var(--blue-primary);
+    color: #ffffff;
+    font-weight: 600;
+    border-radius: var(--radius-md);
+}
+
+.btn-volver:hover {
+    background: var(--blue-primary-hover);
 }
 
 /* ---------- Resumen del pedido ---------- */
+.resumen {
+    position: sticky;
+    top: 1.5rem;
+}
+
 .resumen h2 {
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.1rem;
     font-size: 1.3rem;
     color: var(--blue-darkest);
 }
@@ -139,28 +229,44 @@
     justify-content: space-between;
     padding: 0.65rem 0;
     border-bottom: 1px solid #e2e8f0;
+    font-size: 0.95rem;
+}
+
+.envio-aviso {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    background: #f8fafc;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-md);
+    margin-top: 0.75rem;
+}
+
+.envio-aviso.gratis {
+    color: #15803d;
+    background: #f0fdf4;
+    font-weight: 600;
 }
 
 .linea.total {
     font-weight: 800;
     font-size: 1.2rem;
     border-bottom: none;
-    margin-top: 0.25rem;
+    margin-top: 0.5rem;
     color: var(--blue-darkest);
 }
 
 .comprar {
     width: 100%;
-    margin-top: 1.25rem;
-    padding: 0.9rem;
+    margin-top: 1.1rem;
+    padding: 0.95rem;
     background: linear-gradient(135deg, var(--blue-primary) 0%, #004ecc 100%);
     color: #ffffff;
     border: none;
     border-radius: var(--radius-md);
-    font-size: 0.95rem;
+    font-size: 0.98rem;
     font-weight: 700;
     font-family: inherit;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.02em;
     cursor: pointer;
     box-shadow: 0 4px 14px rgba(0, 102, 255, 0.35);
     transition: all 0.2s ease;
@@ -169,6 +275,221 @@
 .comprar:hover {
     background: linear-gradient(135deg, #0052cc 0%, #003d99 100%);
     transform: translateY(-1px);
+}
+
+/* =========================================
+   MODAL DE PAGO (Integrado al finalizar compra)
+   ========================================= */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 25, 47, 0.65);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.modal-overlay.activo {
+    display: flex;
+    animation: fadeInModal 0.2s ease-out;
+}
+
+@keyframes fadeInModal {
+    from { opacity: 0; transform: scale(0.97); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.modal {
+    width: 100%;
+    max-width: 450px;
+    background: #FFFFFF;
+    box-shadow: 0px 25px 50px -12px rgba(0, 0, 0, 0.35);
+    border-radius: 26px;
+    overflow: hidden;
+}
+
+.modal-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 22px 0 22px;
+}
+
+.modal-top h2 {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #1B1B1B;
+}
+
+.modal-close {
+    background: #F2F2F2;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 1.25rem;
+    line-height: 1;
+    color: #363636;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: background 0.2s ease;
+}
+
+.modal-close:hover {
+    background: #e2e2e2;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 20px;
+}
+
+.payment--options {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.payment--options button {
+    height: 55px;
+    background: #F2F2F2;
+    border-radius: 11px;
+    padding: 0 8px;
+    border: 1.5px solid transparent;
+    outline: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.payment--options button:hover {
+    background: #eaeaea;
+    border-color: #d4d4d4;
+    transform: translateY(-1px);
+}
+
+.payment--options button svg {
+    height: 18px;
+    width: auto;
+}
+
+.payment--options button:last-child svg {
+    height: 22px;
+}
+
+.separator {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 10px;
+    color: #8B8E98;
+}
+
+.separator > p {
+    word-break: keep-all;
+    display: block;
+    text-align: center;
+    font-weight: 600;
+    font-size: 11px;
+    margin: auto;
+}
+
+.separator .line {
+    display: inline-block;
+    width: 100%;
+    height: 1px;
+    border: 0;
+    background-color: #e8e8e8;
+    margin: auto;
+}
+
+.credit-card-info--form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.input_container {
+    width: 100%;
+    height: fit-content;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.split {
+    display: grid;
+    grid-template-columns: 4fr 2fr;
+    gap: 12px;
+}
+
+.split input {
+    width: 100%;
+}
+
+.input_label {
+    font-size: 11px;
+    color: #8B8E98;
+    font-weight: 600;
+}
+
+.input_field {
+    width: 100%;
+    height: 42px;
+    padding: 0 14px;
+    border-radius: 9px;
+    outline: none;
+    background-color: #F2F2F2;
+    border: 1px solid transparent;
+    font-family: inherit;
+    font-size: 0.92rem;
+    transition: all 0.3s cubic-bezier(0.15, 0.83, 0.66, 1);
+}
+
+.input_field:focus {
+    border: 1px solid transparent;
+    box-shadow: 0px 0px 0px 2px #242424;
+    background-color: #ffffff;
+}
+
+.purchase--btn {
+    height: 55px;
+    border-radius: 11px;
+    border: 0;
+    outline: none;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    background: linear-gradient(180deg, #363636 0%, #1B1B1B 50%, #000000 100%);
+    box-shadow: 0px 0px 0px 0px #FFFFFF, 0px 0px 0px 0px #000000;
+    transition: all 0.3s cubic-bezier(0.15, 0.83, 0.66, 1);
+}
+
+.purchase--btn:hover {
+    box-shadow: 0px 0px 0px 2px #FFFFFF, 0px 0px 0px 4px #0000003a;
+}
+
+/* Reset input number styles */
+.input_field::-webkit-outer-spin-button,
+.input_field::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.input_field[type=number] {
+    -moz-appearance: textfield;
 }
 
 /* ---------- Responsive ---------- */
@@ -182,7 +503,7 @@
         text-align: center;
     }
 
-    .cantidad {
+    .cantidad-wrapper {
         justify-content: center;
     }
 }
