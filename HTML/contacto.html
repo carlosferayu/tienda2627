@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC Descomponentes | Contacto</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/estilos.css">
+    <link rel="stylesheet" href="../CSS/contacto.css">
+</head>
+<body>
+    <!-- CABECERA -->
+    <header class="main-header">
+        <div class="header-container">
+            <a href="index.html" class="logo" aria-label="PC Descomponentes - Inicio">
+                <img src="../IMG/logo-pcdescomponentes.png" alt="PC Descomponentes" width="138" height="44">
+            </a>
+
+            <nav class="nav-principal" aria-label="Navegación principal">
+                <a href="index.html">Inicio</a>
+                <a href="nosotros.html">Nosotros</a>
+                <a href="contacto.html" aria-current="page">Contacto</a>
+            </nav>
+
+            <div class="acciones">
+                <a href="../PHP/formulario.php" class="btn-sesion">Iniciar sesión</a>
+                <a href="carrito.html" class="btn-carrito" aria-label="Carrito de compras">
+                    <img src="../IMG/carrito-de-compras.png" alt="" width="24" height="24">
+                    <span class="carrito-contador" id="contadorCarrito">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- CATEGORÍAS DE PRODUCTOS -->
+    <nav class="categorias" aria-label="Categorías de productos">
+        <ul>
+            <li>
+                <a href="#">Componentes</a>
+                <ul>
+                    <li><a href="#">Procesadores</a></li>
+                    <li><a href="#">Tarjetas gráficas</a></li>
+                    <li><a href="#">Placas base</a></li>
+                    <li><a href="#">Memoria RAM</a></li>
+                    <li><a href="#">Almacenamiento</a></li>
+                </ul>
+            </li>
+            <li><a href="#">Ordenadores y portátiles</a></li>
+            <li><a href="#">Periféricos</a></li>
+            <li><a href="#">Monitores</a></li>
+            <li><a href="#">Gaming</a></li>
+            <li><a href="#">Configurador PC</a></li>
+            <li><a href="#" class="oferta">Ofertas</a></li>
+        </ul>
+    </nav>
+
+    <!-- CONTENIDO DE CONTACTO -->
+    <main class="pagina-contacto">
+        <aside class="info-proyecto">
+            <span class="etiqueta-curso">Proyecto DAW 2</span>
+            <h2>Sobre el proyecto</h2>
+            <p>
+                Somos un grupo de alumnos de <strong>2.º de Desarrollo de Aplicaciones Web (DAW 2)</strong>
+                y estamos desarrollando <strong>PC Descomponentes</strong> como proyecto de clase para poner
+                en práctica diseño web, maquetación, lógica de tienda y desarrollo backend.
+            </p>
+            <p>
+                Si tienes sugerencias, detectas algún fallo o quieres comentarnos algo sobre la web,
+                puedes escribirnos directamente o usar el formulario.
+            </p>
+
+            <div class="lista-correos">
+                <h3>Correos del equipo</h3>
+                <ul>
+                    <li>
+                        <span>Samuel Pérez</span>
+                        <a href="mailto:samuel.perez.daw2@educa.jcyl.es">samuel.perez.daw2@educa.jcyl.es</a>
+                    </li>
+                    <li>
+                        <span>Lucía Martín</span>
+                        <a href="mailto:lucia.martin.daw2@educa.jcyl.es">lucia.martin.daw2@educa.jcyl.es</a>
+                    </li>
+                    <li>
+                        <span>Diego Navarro</span>
+                        <a href="mailto:diego.navarro.daw2@educa.jcyl.es">diego.navarro.daw2@educa.jcyl.es</a>
+                    </li>
+                    <li>
+                        <span>Elena Velasco</span>
+                        <a href="mailto:elena.velasco.daw2@educa.jcyl.es">elena.velasco.daw2@educa.jcyl.es</a>
+                    </li>
+                </ul>
+            </div>
+        </aside>
+
+        <section class="panel-formulario" aria-labelledby="titulo-contacto">
+            <div class="encabezado-seccion">
+                <h1 id="titulo-contacto">Contacto</h1>
+                <p>Envíanos un mensaje sobre el proyecto o consulta cualquier duda con el equipo.</p>
+            </div>
+
+            <form class="form-contacto" action="#" method="post">
+                <div class="fila-campos">
+                    <div class="campo">
+                        <label for="nombre">Nombre</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="correo">Correo electrónico</label>
+                        <input type="email" id="correo" name="correo" placeholder="nombre.apellido@educa.jcyl.es" required>
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label for="destinatario">Enviar a</label>
+                    <select id="destinatario" name="destinatario">
+                        <option value="samuel">samuel.perez.daw2@educa.jcyl.es</option>
+                        <option value="lucia">lucia.martin.daw2@educa.jcyl.es</option>
+                        <option value="diego">diego.navarro.daw2@educa.jcyl.es</option>
+                        <option value="elena">elena.velasco.daw2@educa.jcyl.es</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="asunto">Asunto</label>
+                    <input type="text" id="asunto" name="asunto" placeholder="Ej. Feedback sobre catálogo o diseño" required>
+                </div>
+
+                <div class="campo">
+                    <label for="mensaje">Mensaje</label>
+                    <textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribe aquí tu mensaje..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn-enviar">Enviar mensaje</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <p class="footer-brand"><strong>PC DESCOMPONENTES</strong> — Tu tecnología, tus reglas.</p>
+            <nav class="footer-nav" aria-label="Enlaces legales">
+                <a href="#">Política de privacidad</a>
+                <span>•</span>
+                <a href="#">Condiciones de uso</a>
+                <span>•</span>
+                <a href="contacto.html">Ayuda y contacto</a>
+            </nav>
+            <p class="copyright">&copy; 2026 PC Descomponentes. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>
