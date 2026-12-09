@@ -70,7 +70,7 @@
 }
 
 .btn-bienvenida:hover {
-<<<<<<< HEAD:bienvenida/bienvenida.css
+
     background-color: #e05500;
     transform: translateY(-1px);
     box-shadow: 0 4px 12px rgba(255, 96, 0, 0.3);
@@ -79,9 +79,8 @@
 .btn-bienvenida:active {
     transform: translateY(0);
     box-shadow: none;
-=======
     background-color: var(--blue-primary-hover, #0052cc);
->>>>>>> f54c3470b1ab74326b7765697e85f3489a90d650:CSS/bienvenida.css
+
 }
 
 @keyframes aparecerModal {
