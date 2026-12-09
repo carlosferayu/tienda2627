@@ -1,50 +1,3 @@
-<?php
-session_start();
-
-$errores = [];
-$loginCorrecto = false;
-$correoPrevio = '';
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $correoPrevio = trim($_POST['correo'] ?? '');
-    $contrasena   = $_POST['contrasena'] ?? '';
-    $recordar     = isset($_POST['recordar']);
-
-    // Validar correo
-    if ($correoPrevio === '') {
-        $errores['correo'] = 'Introduce tu correo electrónico.';
-    } elseif (!filter_var($correoPrevio, FILTER_VALIDATE_EMAIL)) {
-        $errores['correo'] = 'El formato del correo electrónico no es válido.';
-    }
-
-    // Validar contraseña
-    if ($contrasena === '') {
-        $errores['contrasena'] = 'Introduce tu contraseña.';
-    } elseif (strlen($contrasena) < 6) {
-        $errores['contrasena'] = 'La contraseña debe tener al menos 6 caracteres.';
-    }
-
-    // Si pasa la validación de formato, verificar credenciales en BD (ejemplo ilustrativo)
-    if (empty($errores)) {
-        // Aquí consultarías con PDO usando password_verify($contrasena, $hashBD)
-        $_SESSION['usuario_correo'] = $correoPrevio;
-        $_SESSION['autenticado'] = true;
-
-        if ($recordar) {
-            setcookie('pc_descomp_correo', $correoPrevio, [
-                'expires'  => time() + 60 * 60 * 24 * 30,
-                'path'     => '/',
-                'httponly' => true,
-                'samesite' => 'Lax',
-            ]);
-        }
-
-        $loginCorrecto = true;
-    }
-} elseif (!empty($_COOKIE['pc_descomp_correo'])) {
-    $correoPrevio = $_COOKIE['pc_descomp_correo'];
-}
-?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -56,17 +9,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../CSS/estilos.css">
     <link rel="stylesheet" href="../CSS/formulario.css">
-    <style>
-        .error-texto {
-            display: block;
-            color: #dc2626;
-            font-size: 0.85rem;
-            margin-top: 0.35rem;
-        }
-        .campo-invalido {
-            border-color: #dc2626 !important;
-        }
-    </style>
 </head>
 <body>
 
@@ -125,50 +67,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <p>Accede a tu cuenta para disfrutar de todas las ventajas de PC Descomponentes.</p>
                 </div>
 
-                <form class="login-form" id="formLogin" action="" method="post" novalidate>
+                <!-- TODO: cuando tengas backend, pon aquí action y method="POST" y quita el onsubmit -->
+                <form class="login-form" onsubmit="event.preventDefault(); alert('Demostración: aún no hay servidor de login.');">
                     <fieldset>
                         <legend>Iniciar sesión</legend>
 
                         <div class="form-group">
                             <label for="correo">Correo electrónico</label>
-                            <input
-                                type="email"
-                                id="correo"
-                                name="correo"
-                                placeholder="ejemplo@correo.com"
-                                value="<?= htmlspecialchars($correoPrevio, ENT_QUOTES, 'UTF-8') ?>"
-                                class="<?= isset($errores['correo']) ? 'campo-invalido' : '' ?>"
-                                required
-                                autofocus
-                            >
-                            <span class="error-texto" id="errorCorreo">
-                                <?= htmlspecialchars($errores['correo'] ?? '', ENT_QUOTES, 'UTF-8') ?>
-                            </span>
+                            <input type="email" id="correo" name="correo" placeholder="ejemplo@correo.com" required autofocus>
                         </div>
 
                         <div class="form-group">
                             <label for="contrasena">Contraseña</label>
-                            <input
-                                type="password"
-                                id="contrasena"
-                                name="contrasena"
-                                placeholder="Introduce tu contraseña"
-                                class="<?= isset($errores['contrasena']) ? 'campo-invalido' : '' ?>"
-                                required
-                            >
-                            <span class="error-texto" id="errorContrasena">
-                                <?= htmlspecialchars($errores['contrasena'] ?? '', ENT_QUOTES, 'UTF-8') ?>
-                            </span>
+                            <input type="password" id="contrasena" name="contrasena" placeholder="Introduce tu contraseña" required>
                         </div>
 
                         <div class="form-options">
                             <label class="checkbox-label" for="recordar">
-                                <input
-                                    type="checkbox"
-                                    id="recordar"
-                                    name="recordar"
-                                    <?= isset($_POST['recordar']) ? 'checked' : '' ?>
-                                >
+                                <input type="checkbox" id="recordar" name="recordar">
                                 <span>Mantener mi sesión iniciada</span>
                             </label>
                             <a href="#" class="forgot-link">¿Has olvidado tu contraseña?</a>
@@ -228,57 +144,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
     </footer>
 
-    <script>
-        const formLogin = document.getElementById('formLogin');
-        const inputCorreo = document.getElementById('correo');
-        const inputContrasena = document.getElementById('contrasena');
-        const errorCorreo = document.getElementById('errorCorreo');
-        const errorContrasena = document.getElementById('errorContrasena');
-
-        function marcarError(input, spanError, mensaje) {
-            spanError.textContent = mensaje;
-            input.classList.toggle('campo-invalido', Boolean(mensaje));
-        }
-
-        formLogin.addEventListener('submit', (evento) => {
-            let valido = true;
-
-            const correo = inputCorreo.value.trim();
-            const patronEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-            if (correo === '') {
-                marcarError(inputCorreo, errorCorreo, 'Introduce tu correo electrónico.');
-                valido = false;
-            } else if (!patronEmail.test(correo)) {
-                marcarError(inputCorreo, errorCorreo, 'Introduce un correo válido (ej. usuario@dominio.com).');
-                valido = false;
-            } else {
-                marcarError(inputCorreo, errorCorreo, '');
-            }
-
-            const contrasena = inputContrasena.value;
-            if (contrasena === '') {
-                marcarError(inputContrasena, errorContrasena, 'Introduce tu contraseña.');
-                valido = false;
-            } else if (contrasena.length < 6) {
-                marcarError(inputContrasena, errorContrasena, 'La contraseña debe tener al menos 6 caracteres.');
-                valido = false;
-            } else {
-                marcarError(inputContrasena, errorContrasena, '');
-            }
-
-            if (!valido) {
-                evento.preventDefault();
-                console.warn('Envío detenido en JS: hay campos inválidos.');
-            }
-        });
-
-        <?php if ($loginCorrecto): ?>
-        document.addEventListener('DOMContentLoaded', () => {
-            alert('Sesión validada para <?= htmlspecialchars($_SESSION['usuario_correo'] ?? '', ENT_QUOTES, 'UTF-8') ?>.');
-            // Aquí puedes disparar otra acción en JS, como redirigir a index.html o actualizar el header
-        });
-        <?php endif; ?>
-    </script>
 </body>
 </html>
