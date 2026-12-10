@@ -1,3 +1,11 @@
+/* =====================================================================
+   nosotros.css  ->  HTML/nosotros.html («Sobre nosotros»)
+   Tema oscuro propio de la página Nosotros. Se carga DESPUÉS de
+   estilos.css, así que sus reglas mandan sobre las comunes.
+   PENDIENTE (DDAV-44 «Mismo header y footer en nosotros»): estas reglas
+   genéricas (header, nav, footer, body...) hacen que la cabecera y el pie
+   de esta página no se vean como en el resto de la web.
+   ===================================================================== */
 
 /* CONFIGURACIÓN GENERAL */
 * {
@@ -135,6 +143,22 @@ footer {
 
 footer p {
     margin: 5px;
+}
+
+/* ANCHO DE CABECERA Y PIE (DDAV-44)
+   A propósito, en esta página la cabecera y el pie NO ocupan todo el
+   ancho. Para igualarlos al resto de la web hay que cambiar este width
+   (en estilos.css valen width: 100%). Se usan las mismas clases que en
+   estilos.css porque un selector de clase gana a «header» o «footer». */
+.main-header {
+    width: 80%;
+    margin: 0 auto;
+}
+
+.main-footer {
+    width: 80%;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 /* DISEÑO RESPONSIVE */

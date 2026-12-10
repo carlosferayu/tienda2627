@@ -8,22 +8,17 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="../CSS/nosotros.css">
-
     <link rel="stylesheet" href="../CSS/estilos.css">
     <link rel="stylesheet" href="../CSS/nosotros.css">
 </head>
 <body>
 
-
-    <!-- CABECERA: misma estructura que index.html -->
-
-    <!-- CABECERA -->
-
+    <!-- MENÚ SUPERIOR (aquí sin categorías): se queda fijo arriba al hacer scroll (pantallas grandes) -->
+    <div class="barra-superior">
     <header class="main-header">
         <div class="header-container">
-            <a href="index.html" class="logo" aria-label="PC Descomponentes - Inicio">
-                <img src="../IMG/logo-pcdescomponentes.png" alt="PC Descomponentes" width="138" height="44">
+            <a href="#top" class="logo" aria-label="PC Descomponentes - Ir al principio de la página">
+                <img src="../IMG/Logos/logo-pcdescomponentes.png" alt="PC Descomponentes" width="138" height="44">
             </a>
 
 
@@ -33,39 +28,17 @@
                 <a href="contacto.html">Contacto</a>
             </nav>
 
-            </nav>
- 
             <div class="acciones">
                 <a href="formulario.html" class="btn-sesion">Iniciar sesión</a>
                 <a href="carrito.html" class="btn-carrito" aria-label="Carrito de compras">
-                    <img src="../IMG/carrito-de-compras.png" alt="" width="24" height="24">
+                    <img src="../IMG/Logos/carrito-de-compras.png" alt="" width="24" height="24">
                     <span class="carrito-contador" id="contadorCarrito">0</span>
                 </a>
             </div>
         </div>
     </header>
+    </div>
 
-    <!-- CATEGORÍAS: misma estructura que index.html -->
-    <nav class="categorias" aria-label="Categorías de productos">
-        <ul>
-            <li>
-                <a href="#">Componentes</a>
-                <ul>
-                    <li><a href="#">Procesadores</a></li>
-                    <li><a href="#">Tarjetas gráficas</a></li>
-                    <li><a href="#">Placas base</a></li>
-                    <li><a href="#">Memoria RAM</a></li>
-                    <li><a href="#">Almacenamiento</a></li>
-                </ul>
-            </li>
-            <li><a href="#">Ordenadores y portátiles</a></li>
-            <li><a href="#">Periféricos</a></li>
-            <li><a href="#">Monitores</a></li>
-            <li><a href="#">Gaming</a></li>
-            <li><a href="#">Configurador PC</a></li>
-            <li><a href="#" class="oferta">Ofertas</a></li>
-        </ul>
-    </nav>
 
     <!-- CONTENIDO DE NOSOTROS -->
     <main class="pagina-nosotros">
@@ -206,23 +179,28 @@
     </main>
 
 
-    <!-- PIE DE PÁGINA: misma estructura que index.html -->
-    <!-- PIE DE PÁGINA -->
+    <!-- PIE DE PÁGINA: misma estructura que index.html (su aspecto aquí lo cambia
+         CSS/nosotros.css; ver la tarea DDAV-44) -->
 
     <footer class="main-footer">
         <div class="footer-container">
-            <p class="footer-brand"><strong>PC DESCOMPONENTES</strong> — Tu tecnología, tus reglas.</p>
+            <p class="footer-brand"><a href="../MiniJuego/pingpong.html" class="footer-marca"><strong>PC DESCOMPONENTES</strong></a> — Tu tecnología, tus reglas.</p>
             <nav class="footer-nav" aria-label="Enlaces legales">
-                <a href="#">Política de privacidad</a>
+                <a href="legal.html#privacidad">Política de privacidad</a>
                 <span>•</span>
-                <a href="#">Condiciones de uso</a>
+                <a href="legal.html#condiciones">Condiciones de uso</a>
                 <span>•</span>
                 <a href="contacto.html">Ayuda y contacto</a>
-                <a href="#">Ayuda y contacto</a>
             </nav>
             <p class="copyright">&copy; 2026 PC Descomponentes. Todos los derechos reservados.</p>
         </div>
     </footer>
+
+    <!-- Scripts (el orden importa): carrito.js (contador del carrito y avisos)
+         -> sesion.js («Mi cuenta» en la cabecera) -> menu.js (logo y menú fijo) -->
+    <script src="../JS/carrito.js"></script>
+    <script src="../JS/sesion.js"></script>
+    <script src="../JS/menu.js"></script>
 
 </body>
 </html>

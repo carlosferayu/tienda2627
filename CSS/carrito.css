@@ -1,7 +1,9 @@
-/* =========================================
-   ESTILOS DE LA PÁGINA DEL CARRITO + MODAL DE PAGO
-   (necesita ../CSS/estilos.css cargado antes)
-   ========================================= */
+/* =====================================================================
+   carrito.css  ->  HTML/carrito.html
+   Página del carrito: lista de productos con sus cantidades, resumen del
+   pedido (subtotal, envío y total) y modal de pago simulado.
+   Necesita estilos.css cargado antes (usa sus variables de color).
+   ===================================================================== */
 
 .contenedor {
     width: 90%;
@@ -481,7 +483,7 @@
     box-shadow: 0px 0px 0px 2px #FFFFFF, 0px 0px 0px 4px #0000003a;
 }
 
-/* Reset input number styles */
+/* Quita las flechas de los campos numéricos (Chrome/Safari y Firefox) */
 .input_field::-webkit-outer-spin-button,
 .input_field::-webkit-inner-spin-button {
     -webkit-appearance: none;

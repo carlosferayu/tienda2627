@@ -1,4 +1,11 @@
-/* Recuadro de bienvenida (Modal) */
+/* =====================================================================
+   bienvenida.css  ->  HTML/index.html (portada)
+   Recuadro (modal) de bienvenida que sale la primera vez que se entra en
+   la tienda en cada sesión. Lo abre y cierra JS/bienvenida.js añadiendo
+   o quitando la clase «activo».
+   ===================================================================== */
+
+/* Fondo oscuro que cubre toda la pantalla (oculto hasta tener «.activo») */
 .modal-bienvenida {
     display: none;
     position: fixed;
@@ -14,6 +21,7 @@
     display: flex;
 }
 
+/* Caja blanca central con una pequeña animación de entrada */
 .modal-contenido {
     background-color: #ffffff;
     color: #222222;
@@ -38,6 +46,7 @@
     color: #4b5563;
 }
 
+/* Botón «×» de la esquina */
 .modal-cerrar-x {
     position: absolute;
     top: 10px;
@@ -54,6 +63,7 @@
     color: #111827;
 }
 
+/* Botón «Empezar a navegar» (usa las variables de estilos.css si están) */
 .btn-bienvenida {
     background-color: var(--blue-primary, #0066ff);
     color: #ffffff;
@@ -69,6 +79,7 @@
     background-color: var(--blue-primary-hover, #0052cc);
 }
 
+/* Animación: la caja baja un poco y aparece */
 @keyframes aparecerModal {
     from {
         opacity: 0;

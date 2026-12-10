@@ -1,4 +1,14 @@
+/* =====================================================================
+   carta.css  ->  HTML/index.html (portada)
+   Cartas de producto del catálogo: círculo azul de fondo, foto que sube
+   al pasar el ratón y panel inferior con precio, stock y botones.
+   OJO: las reglas «*» y «body» de este archivo se aplican a TODA la
+   portada (letra Poppins y fondo negro #131313), no solo a las cartas.
+   ===================================================================== */
+
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500&display=swap');
+
+/* ---------- Base de la portada ---------- */
 * {
     margin: 0;
     padding: 0;
@@ -13,23 +23,45 @@ body {
     background: #131313;
 }
 
+/* ---------- Rejilla de cartas ---------- */
 .contenedorCartas {
     position: relative;
     display: grid;
-    grid-template-columns: repeat(2, 320px);
+    /* Filas de 3 cartas de hasta 320px (se estrechan un poco, hasta 300px,
+       en pantallas de unos 1280px para que sigan cabiendo 3) */
+    grid-template-columns: repeat(3, minmax(0, 320px));
+    justify-content: start; /* pegadas al panel de filtros, sin hueco entre ambos */
     gap: 1.25rem;
     width: 100%;
 }
 
+/* Si no caben 3 cartas de al menos 300px (por debajo, los dos botones de la
+   carta no caben en una línea): tantas de 320px como quepan (2 o 1) */
+@media (max-width: 1249px) {
+    .contenedorCartas {
+        grid-template-columns: repeat(auto-fill, 320px);
+    }
+}
+
+/* En móvil las cartas van debajo de los filtros: centradas */
+@media (max-width: 800px) {
+    .contenedorCartas {
+        justify-content: center;
+    }
+}
+
+/* ---------- Carta ---------- */
 .contenedorCartas .carta {
     position: relative;
-    width: 320px;
+    isolation: isolate; /* los z-index de dentro de la carta no se salen de ella (no tapan el menú fijo) */
+    width: 100%; /* ocupa su columna de la rejilla (máximo 320px) */
     height: 450px;
     background: #232323;
     border-radius: 20px;
     overflow: hidden;
 }
 
+/* Círculo azul de fondo: crece al pasar el ratón (se recorta con clip-path) */
 .contenedorCartas .carta:before {
     content: '';
     position: absolute;
@@ -46,18 +78,20 @@ body {
     clip-path: circle(300px at 80% -20%);
 }
 
+/* Marca de agua «PcDescomponentes», casi transparente */
 .contenedorCartas .carta:after {
     content: 'PcDescomponentes';
     transform: rotate(-6deg);
     position: absolute;
     top: 60%;
     left: -2%;
-    font-size: 31;
+    font-size: 31; /* OJO: sin unidad (px, rem...) el navegador ignora este valor */
     font-weight: 800;
     font-style: italic;
     color: rgba(255, 255, 255, 0.04);
 }
 
+/* ---------- Foto del producto: centrada; al pasar el ratón sube arriba ---------- */
 .contenedorCartas .carta .imagenProd {
     position: absolute;
     top: 50%;
@@ -78,9 +112,16 @@ body {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%) rotate(-5deg);
-    width: 250px;
+    /* Como máximo 250x250 px sin deformar: las fotos cuadradas quedan a 250 px y las
+       verticales (p. ej. producto6) no tapan el nombre del producto */
+    width: auto;
+    max-width: 250px;
+    max-height: 250px;
 }
 
+/* ---------- Panel inferior ----------
+   Siempre se ve el nombre. Al pasar el ratón el panel crece y aparecen,
+   escalonados con transition-delay, el precio, el stock y los botones. */
 .contenedorCartas .carta .descripcionProd {
     position: absolute;
     bottom: 0;
@@ -135,6 +176,7 @@ body {
     margin-right: 5px;
 }
 
+/* «Píldoras» blancas con el precio y las unidades */
 .contenedorCartas .carta .descripcionProd .precio span {
     padding: 0px 4px;
     height: 26px;
@@ -167,6 +209,8 @@ body {
     background: #38bdf8;
 }
 
+/* ---------- Botones de la carta («Añadir al carrito» y «Más info») ----------
+   Ocultos y desplazados hacia abajo; suben al pasar el ratón por la carta. */
 .contenedorCartas .carta .descripcionProd a {
     display: inline-block;
     padding: 10px 20px;
@@ -185,4 +229,19 @@ body {
     opacity: 1;
     transform: translateY(0px);
     transition-delay: 0.75s;
+}
+
+/* Botón «Más info»: secundario (solo contorno) para no competir con «Añadir al carrito» */
+.contenedorCartas .carta .descripcionProd a.btn-mas-info {
+    margin-left: 6px;
+    color: #fff;
+    background: transparent;
+    box-shadow: inset 0 0 0 2px #fff; /* contorno sin cambiar el tamaño del botón */
+}
+
+.contenedorCartas .carta .descripcionProd a.btn-mas-info:hover {
+    color: #111;
+    background: #38bdf8;
+    box-shadow: inset 0 0 0 2px #38bdf8;
+    transition-delay: 0s; /* sin el retraso de la animación de entrada de la carta */
 }

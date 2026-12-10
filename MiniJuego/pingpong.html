@@ -8,12 +8,20 @@
 	<body>
 		<div style="text-align: center">
 			<canvas id="gameCanvas" width="800" height="600"></canvas>
+			<p><a href="../HTML/index.html">&larr; Volver a PC Descomponentes</a></p>
 		</div>
+		<!-- =================================================================
+		     MINIJUEGO (easter egg): se abre al pulsar «PC DESCOMPONENTES» en el pie.
+		     Ping-pong contra el ordenador: el jugador mueve la pala izquierda con
+		     el ratón (o el dedo); gana quien llegue antes a 10 puntos.
+		     ================================================================= -->
 		<script>
+			// Todo el juego vive dentro de esta función: sus variables no se mezclan con nada más
 			function PongGame(canvas) {
 				const FRAMES_PER_SECOND = 60;
 				const FRAME_RATE_ADJUST = 30 / FRAMES_PER_SECOND;
 
+				// Reglas y tamaños (en píxeles del canvas)
 				const WINNING_SCORE = 10;
 				const PADDLE_THICKNESS = 10;
 				const PADDLE_HEIGHT = 100;
@@ -23,6 +31,7 @@
 
 				var canvasContext = canvas.getContext("2d");
 
+				// Estado de la partida: posición y velocidad de la bola, marcador y palas
 				var ballX = 100,
 					ballY = 100;
 				var ballSpeedX = 10 * FRAME_RATE_ADJUST,
@@ -38,6 +47,7 @@
 				var totalFramesRendered = 0;
 				var avgFrameRate = 0;
 
+				// Bucle principal: 60 veces por segundo se mueve todo y se vuelve a dibujar
 				setInterval(function () {
 					moveEverything();
 					drawEverything();
@@ -57,14 +67,28 @@
 					);
 				}, 1000 / FRAMES_PER_SECOND);
 
+				// Clic: reinicia tras ganar. Mover el ratón: mueve la pala del jugador
 				canvas.addEventListener("mousedown", handleMouseClick);
 				canvas.addEventListener("mousemove", handleMouseMove);
 
+				// Control táctil (móviles y tabletas): arrastrar mueve la pala
+				canvas.addEventListener("touchstart", handleMouseClick, { passive: true });
+				canvas.addEventListener(
+					"touchmove",
+					function (evt) {
+						evt.preventDefault(); // que la página no haga scroll mientras se juega
+						handleMouseMove(evt.touches[0]);
+					},
+					{ passive: false },
+				);
+
 				function calculateMousePos(evt) {
+					// getBoundingClientRect ya es relativo a la ventana, así que no se
+					// resta el scroll (antes la pala se desplazaba al hacer scroll).
+					// Se escala por si el canvas se muestra a otro tamaño.
 					var rect = canvas.getBoundingClientRect();
-					var root = document.documentElement;
-					var mouseX = evt.clientX - rect.left - root.scrollLeft;
-					var mouseY = evt.clientY - rect.top - root.scrollTop;
+					var mouseX = ((evt.clientX - rect.left) * canvas.width) / rect.width;
+					var mouseY = ((evt.clientY - rect.top) * canvas.height) / rect.height;
 					return {
 						x: mouseX,
 						y: mouseY,
@@ -112,6 +136,7 @@
 					}
 				}
 
+				// Física: mueve la bola y la pala del ordenador, rebotes y puntos
 				function moveEverything() {
 					if (showingWinScreen) {
 						return;
@@ -129,6 +154,7 @@
 						// hit the left paddle
 						ballSpeedX = -ballSpeedX;
 
+						// Cuanto más lejos del centro de la pala golpea, más inclinado sale el rebote
 						var deltaY = ballY - (paddle1Y + PADDLE_HEIGHT / 2);
 						ballSpeedY = deltaY * 0.35 * FRAME_RATE_ADJUST;
 					} else if (ballX < 0) {
@@ -169,6 +195,7 @@
 					}
 				}
 
+				// Dibujo: fondo, red, palas, bola y marcador (o la pantalla de victoria)
 				function drawEverything() {
 					// next line blanks out the screen with black
 					colorRect(0, 0, canvas.width, canvas.height, "black");
@@ -222,6 +249,7 @@
 					);
 				}
 
+				// Funciones auxiliares para dibujar círculos y rectángulos de un color
 				function colorCircle(centerX, centerY, radius, drawColor) {
 					canvasContext.fillStyle = drawColor;
 					canvasContext.beginPath();
@@ -242,9 +270,10 @@
 				}
 			}
 
+			// Cuando la página ha cargado, empieza la partida
 			window.onload = function () {
-				canvas = document.getElementById("gameCanvas");
-				pong = new PongGame(canvas);
+				const canvas = document.getElementById("gameCanvas");
+				new PongGame(canvas);
 			};
 		</script>
 	</body>

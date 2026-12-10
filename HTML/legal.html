@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC Descomponentes | Privacidad y condiciones de uso</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/estilos.css">
+    <link rel="stylesheet" href="../CSS/formulario.css">
+</head>
+<body>
+
+    <!-- MENÚ SUPERIOR (cabecera + categorías): se queda fijo arriba al hacer scroll (pantallas grandes) -->
+    <div class="barra-superior">
+    <header class="main-header">
+        <div class="header-container">
+            <a href="#top" class="logo" aria-label="PC Descomponentes - Ir al principio de la página">
+                <img src="../IMG/Logos/logo-pcdescomponentes.png" alt="PC Descomponentes" width="138" height="44">
+            </a>
+
+            <nav class="nav-principal" aria-label="Navegación principal">
+                <a href="index.html">Inicio</a>
+                <a href="nosotros.html">Nosotros</a>
+                <a href="contacto.html">Contacto</a>
+            </nav>
+
+            <div class="acciones">
+                <a href="formulario.html" class="btn-sesion">Iniciar sesión</a>
+                <a href="carrito.html" class="btn-carrito" aria-label="Carrito de compras">
+                    <img src="../IMG/Logos/carrito-de-compras.png" alt="" width="24" height="24">
+                    <span class="carrito-contador" id="contadorCarrito">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- CATEGORÍAS DE PRODUCTOS -->
+    <nav class="categorias" aria-label="Categorías de productos">
+        <ul>
+            <li>
+                <a href="index.html?categoria=componentes">Componentes</a>
+                <ul>
+                    <li><a href="index.html?categoria=procesadores">Procesadores</a></li>
+                    <li><a href="index.html?categoria=tarjetas-graficas">Tarjetas gráficas</a></li>
+                    <li><a href="index.html?categoria=placas-base">Placas base</a></li>
+                    <li><a href="index.html?categoria=memoria-ram">Memoria RAM</a></li>
+                    <li><a href="index.html?categoria=almacenamiento">Almacenamiento</a></li>
+                </ul>
+            </li>
+            <li><a href="index.html?categoria=ordenadores">Ordenadores y portátiles</a></li>
+            <li><a href="index.html?categoria=perifericos">Periféricos</a></li>
+            <li><a href="index.html?categoria=monitores">Monitores</a></li>
+            <li><a href="index.html?categoria=gaming">Gaming</a></li>
+            <li><a href="index.html?categoria=configurador">Configurador PC</a></li>
+            <li><a href="index.html?categoria=ofertas" class="oferta">Ofertas</a></li>
+        </ul>
+    </nav>
+    </div>
+
+
+    <!-- TEXTOS LEGALES: reutiliza las tarjetas de formulario.css. Los id «privacidad»
+         y «condiciones» son los destinos de los enlaces del pie (legal.html#...) -->
+    <main class="main-content">
+        <div class="auth-grid">
+
+            <section class="card" id="privacidad" aria-labelledby="tituloPrivacidad">
+                <div class="card-header">
+                    <h2 id="tituloPrivacidad">Política de privacidad</h2>
+                    <p>PC Descomponentes es un proyecto académico de 2.º de Desarrollo de Aplicaciones Web (DAW 2). No es una tienda real.</p>
+                </div>
+                <ul class="benefits-list">
+                    <li><span class="check-icon">✓</span> Al crear una cuenta solo guardamos tu nombre, tu correo y tu contraseña cifrada, y únicamente para que puedas iniciar sesión.</li>
+                    <li><span class="check-icon">✓</span> El carrito y la sesión se recuerdan en tu propio navegador (localStorage y sessionStorage). Puedes borrarlos vaciando el carrito, cerrando sesión o borrando los datos del sitio.</li>
+                    <li><span class="check-icon">✓</span> Los datos de pago no se envían ni se guardan en ningún sitio: la pasarela de pago es una simulación.</li>
+                    <li><span class="check-icon">✓</span> El formulario de contacto abre tu programa de correo. No almacenamos los mensajes en la web.</li>
+                    <li><span class="check-icon">✓</span> <span>No vendemos ni cedemos datos a terceros. Para consultar o borrar tus datos, <a href="contacto.html" class="forgot-link">escríbenos</a>.</span></li>
+                </ul>
+            </section>
+
+            <section class="card register-card" id="condiciones" aria-labelledby="tituloCondiciones">
+                <div class="card-header">
+                    <h2 id="tituloCondiciones">Condiciones de uso</h2>
+                    <p>Al navegar por esta web aceptas estas condiciones. Última actualización: diciembre de 2026.</p>
+                </div>
+                <ul class="benefits-list">
+                    <li><span class="check-icon">✓</span> Los productos, precios y existencias son de ejemplo y pueden cambiar sin previo aviso.</li>
+                    <li><span class="check-icon">✓</span> Cada pedido admite como máximo 15 unidades en total, y cada producto tiene su propio límite por cliente.</li>
+                    <li><span class="check-icon">✓</span> El envío estándar cuesta 4,99 € y es gratis en pedidos a partir de 100 €. Todos los precios incluyen IVA.</li>
+                    <li><span class="check-icon">✓</span> Los pagos son simulados: no introduzcas los datos de una tarjeta real.</li>
+                    <li><span class="check-icon">✓</span> Los textos, imágenes y código de la web tienen fines exclusivamente educativos.</li>
+                </ul>
+                <div class="register-action">
+                    <a href="index.html" class="btn btn-secondary">VOLVER A LA TIENDA</a>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <p class="footer-brand"><a href="../MiniJuego/pingpong.html" class="footer-marca"><strong>PC DESCOMPONENTES</strong></a> — Tu tecnología, tus reglas.</p>
+            <nav class="footer-nav" aria-label="Enlaces legales">
+                <a href="legal.html#privacidad" aria-current="page">Política de privacidad</a>
+                <span>•</span>
+                <a href="legal.html#condiciones" aria-current="page">Condiciones de uso</a>
+                <span>•</span>
+                <a href="contacto.html">Ayuda y contacto</a>
+            </nav>
+            <p class="copyright">&copy; 2026 PC Descomponentes. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts (el orden importa): carrito.js (contador del carrito y avisos)
+         -> sesion.js («Mi cuenta» en la cabecera) -> menu.js (logo y menú fijo) -->
+    <script src="../JS/carrito.js"></script>
+    <script src="../JS/sesion.js"></script>
+    <script src="../JS/menu.js"></script>
+</body>
+</html>

@@ -1,6 +1,9 @@
-/* =========================================
-   PÁGINA DE CONTACTO (contacto.html)
-   ========================================= */
+/* =====================================================================
+   contacto.css  ->  HTML/contacto.html
+   Página de contacto en dos columnas: tarjeta lateral con información del
+   proyecto y correos del equipo, y panel principal con el formulario.
+   Necesita estilos.css cargado antes (usa sus variables de color).
+   ===================================================================== */
 
 /* Asegura el selector universal si en estilos.css estaba escrito como "-" */
 *,

@@ -1,7 +1,10 @@
-/* =========================================
-   ESTILOS SOLO DE LA PÁGINA DE LOGIN
-   (necesita ../estilos.css cargado antes)
-   ========================================= */
+/* =====================================================================
+   formulario.css  ->  HTML/formulario.html y PHP/formulario.php (login y
+   registro). También lo reutiliza HTML/legal.html para sus tarjetas.
+   Tarjetas blancas en dos columnas, campos del formulario, botones y
+   banda de «Compra con total confianza».
+   Necesita estilos.css cargado antes (usa sus variables de color).
+   ===================================================================== */
 
 .main-content {
     max-width: 1080px;

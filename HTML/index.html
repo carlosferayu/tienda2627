@@ -22,11 +22,12 @@
         </div>
     </div>
 
-    <!-- CABECERA -->
+    <!-- MENÚ SUPERIOR (cabecera + categorías): se queda fijo arriba al hacer scroll (pantallas grandes) -->
+    <div class="barra-superior">
     <header class="main-header">
         <div class="header-container">
-            <a href="index.html" class="logo" aria-label="PC Descomponentes - Inicio">
-                <img src="../IMG/logo-pcdescomponentes.png" alt="PC Descomponentes" width="138" height="44">
+            <a href="#top" class="logo" aria-label="PC Descomponentes - Ir al principio de la página">
+                <img src="../IMG/Logos/logo-pcdescomponentes.png" alt="PC Descomponentes" width="138" height="44">
             </a>
  
             <nav class="nav-principal" aria-label="Navegación principal">
@@ -37,77 +38,103 @@
             </nav>
  
             <div class="acciones">
-                <a href="../PHP/formulario.php" class="btn-sesion">Iniciar sesión</a>
+                <a href="formulario.html" class="btn-sesion">Iniciar sesión</a>
                 <a href="carrito.html" class="btn-carrito" aria-label="Carrito de compras">
-                    <img src="../IMG/carrito-de-compras.png" alt="" width="24" height="24">
+                    <img src="../IMG/Logos/carrito-de-compras.png" alt="" width="24" height="24">
                     <span class="carrito-contador" id="contadorCarrito">0</span>
                 </a>
             </div>
         </div>
     </header>
- 
+
     <!-- CATEGORÍAS DE PRODUCTOS -->
     <nav class="categorias" aria-label="Categorías de productos">
         <ul>
             <li>
-                <a href="#">Componentes</a>
+                <a href="index.html?categoria=componentes">Componentes</a>
                 <ul>
-                    <li><a href="#">Procesadores</a></li>
-                    <li><a href="#">Tarjetas gráficas</a></li>
-                    <li><a href="#">Placas base</a></li>
-                    <li><a href="#">Memoria RAM</a></li>
-                    <li><a href="#">Almacenamiento</a></li>
+                    <li><a href="index.html?categoria=procesadores">Procesadores</a></li>
+                    <li><a href="index.html?categoria=tarjetas-graficas">Tarjetas gráficas</a></li>
+                    <li><a href="index.html?categoria=placas-base">Placas base</a></li>
+                    <li><a href="index.html?categoria=memoria-ram">Memoria RAM</a></li>
+                    <li><a href="index.html?categoria=almacenamiento">Almacenamiento</a></li>
                 </ul>
             </li>
-            <li><a href="#">Ordenadores y portátiles</a></li>
-            <li><a href="#">Periféricos</a></li>
-            <li><a href="#">Monitores</a></li>
-            <li><a href="#">Gaming</a></li>
-            <li><a href="#">Configurador PC</a></li>
-            <li><a href="#" class="oferta">Ofertas</a></li>
+            <li><a href="index.html?categoria=ordenadores">Ordenadores y portátiles</a></li>
+            <li><a href="index.html?categoria=perifericos">Periféricos</a></li>
+            <li><a href="index.html?categoria=monitores">Monitores</a></li>
+            <li><a href="index.html?categoria=gaming">Gaming</a></li>
+            <li><a href="index.html?categoria=configurador">Configurador PC</a></li>
+            <li><a href="index.html?categoria=ofertas" class="oferta">Ofertas</a></li>
         </ul>
     </nav>
+    </div>
  
-    <!-- CONTENIDO -->
+ 
+    <!-- CONTENIDO: panel de filtros (JS/filtros.js) + catálogo -->
     <main class="pagina-inicio">
-    <div class="main-layout">
-        <aside>
+        <aside aria-label="Filtros del catálogo">
             <div class="filtros-sidebar">
                 <h3>Filtrar Búsqueda</h3>
+                <p id="categoriaActiva" class="filtro-categoria" hidden>Categoría: <strong id="nombreCategoria"></strong></p>
+                <div class="filtro-grupo">
+                    <h4><label for="buscarProducto">Buscar</label></h4>
+                    <input type="search" id="buscarProducto" class="filtro-buscar" placeholder="Nombre o marca…" autocomplete="off">
+                </div>
+                <div class="filtro-grupo">
+                    <h4><label for="ordenarPor">Ordenar por</label></h4>
+                    <select id="ordenarPor" class="filtro-select">
+                        <option value="destacados">Destacados</option>
+                        <option value="precio-asc">Precio: de menor a mayor</option>
+                        <option value="precio-desc">Precio: de mayor a menor</option>
+                        <option value="nombre">Nombre (A-Z)</option>
+                    </select>
+                </div>
                 <div class="filtro-grupo">
                     <h4>Marca</h4>
                     <ul class="filtro-opciones">
-                        <li><label><input type="checkbox" name="marca" value="asus"> ASUS</label></li>
-                        <li><label><input type="checkbox" name="marca" value="msi"> MSI</label></li>
-                        <li><label><input type="checkbox" name="marca" value="gigabyte"> Gigabyte</label></li>
-                        <li><label><input type="checkbox" name="marca" value="corsair"> Corsair</label></li>
+                        <li><label><input type="checkbox" name="marca" value="asus"> ASUS <span class="filtro-contador" data-marca="asus"></span></label></li>
+                        <li><label><input type="checkbox" name="marca" value="msi"> MSI <span class="filtro-contador" data-marca="msi"></span></label></li>
+                        <li><label><input type="checkbox" name="marca" value="gigabyte"> Gigabyte <span class="filtro-contador" data-marca="gigabyte"></span></label></li>
+                        <li><label><input type="checkbox" name="marca" value="corsair"> Corsair <span class="filtro-contador" data-marca="corsair"></span></label></li>
+                        <li><label><input type="checkbox" name="marca" value="pccom"> PcCom <span class="filtro-contador" data-marca="pccom"></span></label></li>
                     </ul>
                 </div>
                 <div class="filtro-grupo filtro-precio">
-                    <h4>Precio Máximo</h4>
-                    <input type="range" id="rangoPrecio" min="0" max="10000" step="100" value="10000">
+                    <h4><label for="rangoPrecio">Precio máximo</label></h4>
+                    <input type="range" id="rangoPrecio" min="0" max="1200" step="10" value="1200">
                     <div class="precio-valores">
                         <span>0€</span>
-                        <span id="precioActual">10000€</span>
+                        <span id="precioActual">1200€</span>
                     </div>
                 </div>
                 <div class="filtro-grupo">
                     <h4>Disponibilidad</h4>
                     <ul class="filtro-opciones">
-                        <li><label><input type="checkbox" name="stock" value="inStock"> En Stock</label></li>
-                        <li><label><input type="checkbox" name="stock" value="oferta"> Solo en Oferta</label></li>
+                        <li><label><input type="checkbox" name="stock" value="inStock"> En stock</label></li>
+                        <li><label><input type="checkbox" name="stock" value="oferta"> Solo en oferta</label></li>
                     </ul>
                 </div>
-                <button type="button" class="btn-limpiar-filtros">Limpiar Filtros</button>
+                <p class="filtro-resultados" id="contadorResultados" aria-live="polite"></p>
+                <button type="button" class="btn-limpiar-filtros">Limpiar filtros</button>
             </div>
         </aside>
  
-        <section>
+        <section aria-label="Catálogo de productos">
 			<div class="contenedorCartas">
 				<!-- Carta producto - By Samuel Perez -->
-				<div class="carta">
+				<!-- Cada carta lleva sus datos en atributos data-* que leen los scripts:
+				     - en la carta: data-marca, data-oferta y data-categorias (filtros.js)
+				     - en «Añadir al carrito»: id, nombre, precio, imagen, stock y límite por
+				       cliente (carrito.js). Deben coincidir con ../ordenadores.json. -->
+				<!-- DDAV-34: «Más info» (y la foto de cada carta) llevan a la ficha común de artículos,
+				     producto.html?id=<id>. Esa página la está haciendo otro compañero: si la llama de otra
+				     forma, hay que cambiar aquí los enlaces. Sus datos están en ../ordenadores.json (mismo id). -->
+				<div class="carta" data-id="p1" data-marca="asus" data-oferta="false" data-categorias="ordenadores">
 					<div class="imagenProd">
-						<img src="../IMG/producto1.webp" alt="Producto1" />
+						<a href="producto.html?id=p1" title="Ver la ficha de NovaWork Studio i5">
+							<img src="../IMG/Productos/PCs/producto1.webp" alt="NovaWork Studio i5" />
+						</a>
 					</div>
 					<div class="descripcionProd">
 						<h2>NovaWork Studio i5</h2>
@@ -119,12 +146,15 @@
 							<h3>Cantidad:</h3>
 							<span>23 unidades</span>
 						</div>
-						<a href="#" class="btn-añadir" data-id="p1" data-nombre="NovaWork Studio i5" data-precio="609" data-imagen="../IMG/producto1.webp" data-stock="23" data-max="5">Añadir al carrito</a>
+						<a href="producto.html?id=p1" class="btn-añadir" data-id="p1" data-nombre="NovaWork Studio i5" data-precio="609" data-imagen="../IMG/Productos/PCs/producto1.webp" data-stock="23" data-max="5">Añadir al carrito</a>
+						<a href="producto.html?id=p1" class="btn-mas-info">Más info</a>
 					</div>
 				</div>
-                <div class="carta">
+				<div class="carta" data-id="p2" data-marca="msi" data-oferta="false" data-categorias="ordenadores">
 					<div class="imagenProd">
-						<img src="../IMG/producto2.webp" alt="Producto2" />
+						<a href="producto.html?id=p2" title="Ver la ficha de Aether Mini S1">
+							<img src="../IMG/Productos/PCs/producto2.webp" alt="Aether Mini S1" />
+						</a>
 					</div>
 					<div class="descripcionProd">
 						<h2>Aether Mini S1</h2>
@@ -136,41 +166,100 @@
 							<h3>Cantidad:</h3>
 							<span>3 unidades</span>
 						</div>
-						<a href="#" class="btn-añadir" data-id="p2" data-nombre="Aether Mini S1" data-precio="777.77" data-imagen="../IMG/producto2.webp" data-stock="3" data-max="3">Añadir al carrito</a>
+						<a href="producto.html?id=p2" class="btn-añadir" data-id="p2" data-nombre="Aether Mini S1" data-precio="777.77" data-imagen="../IMG/Productos/PCs/producto2.webp" data-stock="3" data-max="3">Añadir al carrito</a>
+						<a href="producto.html?id=p2" class="btn-mas-info">Más info</a>
 					</div>
 				</div>
-                <div class="carta">
+				<div class="carta" data-id="p3" data-marca="gigabyte" data-oferta="true" data-categorias="ordenadores">
 					<div class="imagenProd">
-						<img src="../IMG/producto3.webp" alt="Producto3" />
+						<a href="producto.html?id=p3" title="Ver la ficha de TitanCore Workstation Z9">
+							<img src="../IMG/Productos/PCs/producto3.webp" alt="TitanCore Workstation Z9" />
+						</a>
 					</div>
 					<div class="descripcionProd">
 						<h2>TitanCore Workstation Z9</h2>
 						<div class="precio">
-							<h3>Precio:</h3>
+							<h3>Oferta:</h3>
 							<span>69.69€</span>
 						</div>
 						<div class="stock">
 							<h3>Cantidad:</h3>
 							<span>5 unidades</span>
 						</div>
-						<a href="#" class="btn-añadir" data-id="p3" data-nombre="TitanCore Workstation Z9" data-precio="69.69" data-imagen="../IMG/producto3.webp" data-stock="5" data-max="5">Añadir al carrito</a>
+						<a href="producto.html?id=p3" class="btn-añadir" data-id="p3" data-nombre="TitanCore Workstation Z9" data-precio="69.69" data-imagen="../IMG/Productos/PCs/producto3.webp" data-stock="5" data-max="5">Añadir al carrito</a>
+						<a href="producto.html?id=p3" class="btn-mas-info">Más info</a>
 					</div>
 				</div>
-                <div class="carta">
+				<div class="carta" data-id="p4" data-marca="corsair" data-oferta="true" data-categorias="ordenadores gaming">
 					<div class="imagenProd">
-						<img src="../IMG/producto4.png" alt="Producto4" />
+						<a href="producto.html?id=p4" title="Ver la ficha de Vortex Gaming Pro X7">
+							<img src="../IMG/Productos/PCs/producto4.png" alt="Vortex Gaming Pro X7" />
+						</a>
 					</div>
 					<div class="descripcionProd">
 						<h2>Vortex Gaming Pro X7</h2>
 						<div class="precio">
-							<h3>Precio:</h3>
+							<h3>Oferta:</h3>
 							<span>33.33€</span>
 						</div>
 						<div class="stock">
 							<h3>Cantidad:</h3>
 							<span>33 unidades</span>
 						</div>
-						<a href="#" class="btn-añadir" data-id="p4" data-nombre="Vortex Gaming Pro X7" data-precio="33.33" data-imagen="../IMG/producto4.png" data-stock="33" data-max="10">Añadir al carrito</a>
+						<a href="producto.html?id=p4" class="btn-añadir" data-id="p4" data-nombre="Vortex Gaming Pro X7" data-precio="33.33" data-imagen="../IMG/Productos/PCs/producto4.png" data-stock="33" data-max="10">Añadir al carrito</a>
+						<a href="producto.html?id=p4" class="btn-mas-info">Más info</a>
+					</div>
+				</div>
+				<!-- PcCom Lite AMD Ryzen 5 5500 / 16GB / 500GB SSD / RTX 3050 (modelo real de PcComponentes) -->
+				<div class="carta" data-id="p5" data-marca="pccom" data-oferta="false" data-categorias="ordenadores gaming">
+					<div class="imagenProd">
+						<a href="producto.html?id=p5" title="Ver la ficha de PcCom Lite RTX 3050">
+							<img src="../IMG/Productos/PCs/producto5.webp" alt="PcCom Lite RTX 3050" />
+						</a>
+					</div>
+					<div class="descripcionProd">
+						<h2>PcCom Lite RTX 3050</h2>
+						<div class="precio">
+							<h3>Precio:</h3>
+							<span>849€</span>
+						</div>
+						<div class="stock">
+							<h3>Cantidad:</h3>
+							<span>12 unidades</span>
+						</div>
+						<a href="producto.html?id=p5" class="btn-añadir" data-id="p5" data-nombre="PcCom Lite RTX 3050" data-precio="849" data-imagen="../IMG/Productos/PCs/producto5.webp" data-stock="12" data-max="3">Añadir al carrito</a>
+						<a href="producto.html?id=p5" class="btn-mas-info">Más info</a>
+					</div>
+				</div>
+				<!-- PcCom Lite V2 AMD Ryzen 5 5500 / 16GB / 1TB SSD / RTX 4060 (modelo real de PcComponentes) -->
+				<div class="carta" data-id="p6" data-marca="pccom" data-oferta="false" data-categorias="ordenadores gaming">
+					<div class="imagenProd">
+						<a href="producto.html?id=p6" title="Ver la ficha de PcCom Lite V2 RTX 4060">
+							<img src="../IMG/Productos/PCs/producto6.webp" alt="PcCom Lite V2 RTX 4060" />
+						</a>
+					</div>
+					<div class="descripcionProd">
+						<h2>PcCom Lite V2 RTX 4060</h2>
+						<div class="precio">
+							<h3>Precio:</h3>
+							<span>1159€</span>
+						</div>
+						<div class="stock">
+							<h3>Cantidad:</h3>
+							<span>8 unidades</span>
+						</div>
+						<a href="producto.html?id=p6" class="btn-añadir" data-id="p6" data-nombre="PcCom Lite V2 RTX 4060" data-precio="1159" data-imagen="../IMG/Productos/PCs/producto6.webp" data-stock="8" data-max="3">Añadir al carrito</a>
+						<a href="producto.html?id=p6" class="btn-mas-info">Más info</a>
+					</div>
+				</div>
+				<!-- Se muestra cuando ningún producto cumple los filtros -->
+				<div class="carta" id="sinResultados" hidden>
+					<div class="descripcionProd">
+						<h2>Sin resultados</h2>
+						<div class="stock">
+							<h3>Prueba con otros filtros</h3>
+						</div>
+						<a href="index.html" id="btnVerTodo">Ver todo el catálogo</a>
 					</div>
 				</div>
 			</div>
@@ -180,11 +269,11 @@
     <!-- PIE DE PÁGINA -->
     <footer class="main-footer">
         <div class="footer-container">
-            <p class="footer-brand"><strong>PC DESCOMPONENTES</strong> — Tu tecnología, tus reglas.</p>
+            <p class="footer-brand"><a href="../MiniJuego/pingpong.html" class="footer-marca"><strong>PC DESCOMPONENTES</strong></a> — Tu tecnología, tus reglas.</p>
             <nav class="footer-nav" aria-label="Enlaces legales">
-                <a href="../MiniJuego/pingpong.html">Política de privacidad</a>
+                <a href="legal.html#privacidad">Política de privacidad</a>
                 <span>•</span>
-                <a href="#">Condiciones de uso</a>
+                <a href="legal.html#condiciones">Condiciones de uso</a>
                 <span>•</span>
                 <a href="contacto.html">Ayuda y contacto</a>
             </nav>
@@ -192,9 +281,13 @@
         </div>
     </footer>
 
+    <!-- Scripts: bienvenida.js (aviso de bienvenida) y filtros.js (catálogo) solo los
+         usa la portada; el resto los cargan todas las páginas -->
     <script src="../JS/bienvenida.js"></script>
     <script src="../JS/filtros.js"></script>
     <script src="../JS/carrito.js"></script>
+    <script src="../JS/sesion.js"></script>
+    <script src="../JS/menu.js"></script>
 
 
 </body>

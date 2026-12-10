@@ -11,11 +11,12 @@
     <link rel="stylesheet" href="../CSS/contacto.css">
 </head>
 <body>
-    <!-- CABECERA -->
+    <!-- MENÚ SUPERIOR (aquí sin categorías): se queda fijo arriba al hacer scroll (pantallas grandes) -->
+    <div class="barra-superior">
     <header class="main-header">
         <div class="header-container">
-            <a href="index.html" class="logo" aria-label="PC Descomponentes - Inicio">
-                <img src="../IMG/logo-pcdescomponentes.png" alt="PC Descomponentes" width="138" height="44">
+            <a href="#top" class="logo" aria-label="PC Descomponentes - Ir al principio de la página">
+                <img src="../IMG/Logos/logo-pcdescomponentes.png" alt="PC Descomponentes" width="138" height="44">
             </a>
 
             <nav class="nav-principal" aria-label="Navegación principal">
@@ -27,36 +28,17 @@
             <div class="acciones">
                 <a href="formulario.html" class="btn-sesion">Iniciar sesión</a>
                 <a href="carrito.html" class="btn-carrito" aria-label="Carrito de compras">
-                    <img src="../IMG/carrito-de-compras.png" alt="" width="24" height="24">
+                    <img src="../IMG/Logos/carrito-de-compras.png" alt="" width="24" height="24">
                     <span class="carrito-contador" id="contadorCarrito">0</span>
                 </a>
             </div>
         </div>
     </header>
+    </div>
 
-    <!-- CATEGORÍAS DE PRODUCTOS -->
-    <nav class="categorias" aria-label="Categorías de productos">
-        <ul>
-            <li>
-                <a href="#">Componentes</a>
-                <ul>
-                    <li><a href="#">Procesadores</a></li>
-                    <li><a href="#">Tarjetas gráficas</a></li>
-                    <li><a href="#">Placas base</a></li>
-                    <li><a href="#">Memoria RAM</a></li>
-                    <li><a href="#">Almacenamiento</a></li>
-                </ul>
-            </li>
-            <li><a href="#">Ordenadores y portátiles</a></li>
-            <li><a href="#">Periféricos</a></li>
-            <li><a href="#">Monitores</a></li>
-            <li><a href="#">Gaming</a></li>
-            <li><a href="#">Configurador PC</a></li>
-            <li><a href="#" class="oferta">Ofertas</a></li>
-        </ul>
-    </nav>
 
-    <!-- CONTENIDO DE CONTACTO -->
+    <!-- CONTENIDO DE CONTACTO: a la izquierda el equipo; a la derecha el formulario,
+         que JS/contacto.js valida y envía abriendo el correo del usuario (mailto:) -->
     <main class="pagina-contacto">
         <aside class="info-proyecto">
             <span class="etiqueta-curso">Proyecto DAW 2</span>
@@ -100,37 +82,37 @@
                 <p>Envíanos un mensaje sobre el proyecto o consulta cualquier duda con el equipo.</p>
             </div>
 
-            <form class="form-contacto" action="#" method="post">
+            <form class="form-contacto" id="formContacto" action="#" method="post">
                 <div class="fila-campos">
                     <div class="campo">
                         <label for="nombre">Nombre</label>
-                        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+                        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" autocomplete="name" maxlength="60" required>
                     </div>
 
                     <div class="campo">
                         <label for="correo">Correo electrónico</label>
-                        <input type="email" id="correo" name="correo" placeholder="nombre.apellido@educa.jcyl.es" required>
+                        <input type="email" id="correo" name="correo" placeholder="nombre.apellido@educa.jcyl.es" autocomplete="email" required>
                     </div>
                 </div>
 
                 <div class="campo">
                     <label for="destinatario">Enviar a</label>
                     <select id="destinatario" name="destinatario">
-                        <option value="samuel">samuel.perez.daw2@educa.jcyl.es</option>
-                        <option value="lucia">lucia.martin.daw2@educa.jcyl.es</option>
-                        <option value="diego">diego.navarro.daw2@educa.jcyl.es</option>
-                        <option value="elena">elena.velasco.daw2@educa.jcyl.es</option>
+                        <option value="samuel.perez.daw2@educa.jcyl.es">samuel.perez.daw2@educa.jcyl.es</option>
+                        <option value="lucia.martin.daw2@educa.jcyl.es">lucia.martin.daw2@educa.jcyl.es</option>
+                        <option value="diego.navarro.daw2@educa.jcyl.es">diego.navarro.daw2@educa.jcyl.es</option>
+                        <option value="elena.velasco.daw2@educa.jcyl.es">elena.velasco.daw2@educa.jcyl.es</option>
                     </select>
                 </div>
 
                 <div class="campo">
                     <label for="asunto">Asunto</label>
-                    <input type="text" id="asunto" name="asunto" placeholder="Ej. Feedback sobre catálogo o diseño" required>
+                    <input type="text" id="asunto" name="asunto" placeholder="Ej. Feedback sobre catálogo o diseño" maxlength="120" required>
                 </div>
 
                 <div class="campo">
                     <label for="mensaje">Mensaje</label>
-                    <textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribe aquí tu mensaje..." required></textarea>
+                    <textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribe aquí tu mensaje..." maxlength="1500" required></textarea>
                 </div>
 
                 <button type="submit" class="btn-enviar">Enviar mensaje</button>
@@ -141,16 +123,23 @@
     <!-- PIE DE PÁGINA -->
     <footer class="main-footer">
         <div class="footer-container">
-            <p class="footer-brand"><strong>PC DESCOMPONENTES</strong> — Tu tecnología, tus reglas.</p>
+            <p class="footer-brand"><a href="../MiniJuego/pingpong.html" class="footer-marca"><strong>PC DESCOMPONENTES</strong></a> — Tu tecnología, tus reglas.</p>
             <nav class="footer-nav" aria-label="Enlaces legales">
-                <a href="#">Política de privacidad</a>
+                <a href="legal.html#privacidad">Política de privacidad</a>
                 <span>•</span>
-                <a href="#">Condiciones de uso</a>
+                <a href="legal.html#condiciones">Condiciones de uso</a>
                 <span>•</span>
                 <a href="contacto.html">Ayuda y contacto</a>
             </nav>
             <p class="copyright">&copy; 2026 PC Descomponentes. Todos los derechos reservados.</p>
         </div>
     </footer>
+
+    <!-- Scripts (el orden importa): carrito.js (contador del carrito y avisos)
+         -> sesion.js («Mi cuenta» en la cabecera) -> menu.js (logo y menú fijo) -> contacto.js -->
+    <script src="../JS/carrito.js"></script>
+    <script src="../JS/sesion.js"></script>
+    <script src="../JS/menu.js"></script>
+    <script src="../JS/contacto.js"></script>
 </body>
 </html>

@@ -1,38 +1,92 @@
 [
     {
+        "id": "p1",
         "nombre": "NovaWork Studio i5",
+        "marca": "ASUS",
         "precio": 609,
         "cantidad": 23,
         "CPU": "Intel i5 14401E",
         "GPU": "Intel Arc",
-        "RAM": ["DDR5","16GB"],
-        "Almacenamiento": ["M.2 NVME T400 SSD", "2TB"]
+        "RAM": ["DDR5", "16GB"],
+        "Almacenamiento": ["M.2 NVME T400 SSD", "2TB"],
+        "maxPorCliente": 5,
+        "oferta": false,
+        "categorias": ["ordenadores"],
+        "imagen": "IMG/Productos/PCs/producto1.webp"
     },
     {
+        "id": "p2",
         "nombre": "Aether Mini S1",
+        "marca": "MSI",
         "precio": 777.77,
         "cantidad": 3,
         "CPU": "Intel i7 14401E",
         "GPU": "Intel Arc",
-        "RAM": ["DDR5","16GB"],
-        "Almacenamiento": ["M.2 NVME T400 SSD", "2TB"]
+        "RAM": ["DDR5", "16GB"],
+        "Almacenamiento": ["M.2 NVME T400 SSD", "2TB"],
+        "maxPorCliente": 3,
+        "oferta": false,
+        "categorias": ["ordenadores"],
+        "imagen": "IMG/Productos/PCs/producto2.webp"
     },
     {
+        "id": "p3",
         "nombre": "TitanCore Workstation Z9",
+        "marca": "Gigabyte",
         "precio": 69.69,
         "cantidad": 5,
         "CPU": "Intel i7 14401E",
         "GPU": "Intel Arc",
-        "RAM": ["DDR2","8GB"],
-        "Almacenamiento": ["M.2 NVME T400 SSD", "2TB"]
+        "RAM": ["DDR2", "8GB"],
+        "Almacenamiento": ["M.2 NVME T400 SSD", "2TB"],
+        "maxPorCliente": 5,
+        "oferta": true,
+        "categorias": ["ordenadores"],
+        "imagen": "IMG/Productos/PCs/producto3.webp"
     },
     {
+        "id": "p4",
         "nombre": "Vortex Gaming Pro X7",
+        "marca": "Corsair",
         "precio": 33.33,
         "cantidad": 33,
         "CPU": "Intel Pentium",
         "GPU": "Intel Arc",
-        "RAM": ["DDR2","8GB"],
-        "Almacenamiento": ["M.2 NVME T400 SSD", "1TB"]
-    }                
+        "RAM": ["DDR2", "8GB"],
+        "Almacenamiento": ["M.2 NVME T400 SSD", "1TB"],
+        "maxPorCliente": 10,
+        "oferta": true,
+        "categorias": ["ordenadores", "gaming"],
+        "imagen": "IMG/Productos/PCs/producto4.png"
+    },
+    {
+        "id": "p5",
+        "nombre": "PcCom Lite RTX 3050",
+        "marca": "PcCom",
+        "precio": 849,
+        "cantidad": 12,
+        "CPU": "AMD Ryzen 5 5500",
+        "GPU": "NVIDIA GeForce RTX 3050",
+        "RAM": ["DDR4", "16GB"],
+        "Almacenamiento": ["SSD", "500GB"],
+        "maxPorCliente": 3,
+        "oferta": false,
+        "categorias": ["ordenadores", "gaming"],
+        "imagen": "IMG/Productos/PCs/producto5.webp"
+    },
+    {
+        "id": "p6",
+        "nombre": "PcCom Lite V2 RTX 4060",
+        "marca": "PcCom",
+        "precio": 1159,
+        "cantidad": 8,
+        "CPU": "AMD Ryzen 5 5500",
+        "GPU": "NVIDIA GeForce RTX 4060",
+        "RAM": ["DDR4", "16GB"],
+        "Almacenamiento": ["SSD", "1TB"],
+        "maxPorCliente": 3,
+        "oferta": false,
+        "categorias": ["ordenadores", "gaming"],
+        "imagen": "IMG/Productos/PCs/producto6.webp"
+    }
 ]
