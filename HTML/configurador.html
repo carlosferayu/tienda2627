@@ -1,0 +1,663 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurador PC | PC Descomponentes</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Estilos generales de la tienda -->
+    <link rel="stylesheet" href="../CSS/estilos.css">
+    <link rel="stylesheet" href="../CSS/configurador.css">
+</head>
+
+<body>
+
+    <!-- CABECERA Y MENÚ DE LA TIENDA -->
+    <div class="barra-superior">
+
+        <header class="main-header">
+            <div class="header-container">
+
+                <a href="index.html" class="logo" aria-label="PC Descomponentes - Inicio">
+                    <img src="../IMG/Logos/logo-pcdescomponentes.png"
+                         alt="PC Descomponentes"
+                         width="138"
+                         height="44">
+                </a>
+
+                <nav class="nav-principal" aria-label="Navegación principal">
+                    <a href="index.html">Inicio</a>
+                    <a href="nosotros.html">Nosotros</a>
+                    <a href="contacto.html">Contacto</a>
+                </nav>
+
+                <div class="acciones">
+                    <a href="formulario.html" class="btn-sesion">Iniciar sesión</a>
+
+                    <a href="carrito.html" class="btn-carrito" aria-label="Carrito de compras">
+                        <img src="../IMG/Logos/carrito-de-compras.png"
+                             alt=""
+                             width="24"
+                             height="24">
+                        <span class="carrito-contador" id="contadorCarrito">0</span>
+                    </a>
+                </div>
+
+            </div>
+        </header>
+
+        <!-- CATEGORÍAS -->
+        <nav class="categorias" aria-label="Categorías de productos">
+            <ul>
+                <li>
+                    <a href="index.html?categoria=componentes">Componentes</a>
+                    <ul>
+                        <li><a href="index.html?categoria=procesadores">Procesadores</a></li>
+                        <li><a href="index.html?categoria=tarjetas-graficas">Tarjetas gráficas</a></li>
+                        <li><a href="index.html?categoria=placas-base">Placas base</a></li>
+                        <li><a href="index.html?categoria=memoria-ram">Memoria RAM</a></li>
+                        <li><a href="index.html?categoria=almacenamiento">Almacenamiento</a></li>
+                    </ul>
+                </li>
+
+                <li><a href="index.html?categoria=ordenadores">Ordenadores y portátiles</a></li>
+                <li><a href="index.html?categoria=perifericos">Periféricos</a></li>
+                <li><a href="index.html?categoria=monitores">Monitores</a></li>
+                <li><a href="index.html?categoria=gaming">Gaming</a></li>
+                <li><a href="configurador.html" class="active">Configurador PC</a></li>
+                <li><a href="index.html?categoria=ofertas" class="oferta">Ofertas</a></li>
+            </ul>
+        </nav>
+
+    </div>
+
+    <!-- CONTENIDO DEL CONFIGURADOR -->
+    <div class="configurador-page">
+
+        <section class="hero">
+            <h1>Configurador de PC a medida</h1>
+            <p>
+                Elige las piezas de tu ordenador una a una, mira el presupuesto
+                en tiempo real y añádelo al carrito cuando esté listo.
+            </p>
+        </section>
+
+        <div class="wrap">
+
+            <main class="main">
+                <div class="tabs" id="tabs"></div>
+                <div id="content"></div>
+            </main>
+
+            <!-- RESUMEN DE LA CONFIGURACIÓN -->
+            <aside class="summary">
+                <h2>Mi configuración</h2>
+
+                <div class="sumlinks">
+                    <button type="button" onclick="resetAll()">Reiniciar</button>
+                    <button type="button" onclick="shareConfig()">Compartir</button>
+                    <button type="button" onclick="saveConfig()">Guardar</button>
+                </div>
+
+                <div class="sumlist" id="sumlist"></div>
+                <div id="warnbox"></div>
+
+                <div class="total">
+                    <span>Total</span>
+                    <span id="totalval">0,00 €</span>
+                </div>
+
+                <button class="btn-cart" id="cartBtn" onclick="addToCart()" disabled>
+                    Añadir al carrito
+                </button>
+
+                <div class="shipnote">
+                    La fecha estimada de entrega se mostrará al finalizar la compra.
+                    Montaje con garantía de 3 años.
+                </div>
+            </aside>
+
+        </div>
+
+        <div class="toast" id="toast"></div>
+
+    </div>
+
+    <!-- FOOTER DE LA TIENDA -->
+    <footer class="main-footer">
+        <div class="footer-container">
+
+            <div class="footer-brand">
+                <a href="../MiniJuego/pingpong.html">
+                    <strong>PC DESCOMPONENTES</strong>
+                </a>
+                <p>Tu tecnología, tus reglas.</p>
+            </div>
+
+            <nav class="footer-nav" aria-label="Enlaces del pie de página">
+                <a href="contacto.html">Contacto</a>
+                <a href="nosotros.html">Sobre nosotros</a>
+                <a href="aviso-legal.html">Aviso legal</a>
+                <a href="politica-privacidad.html">Política de privacidad</a>
+            </nav>
+
+            <p class="footer-copy">
+                © 2026 PC Descomponentes. Todos los derechos reservados.
+            </p>
+
+        </div>
+    </footer>
+
+    <!-- SCRIPTS GENERALES DE LA TIENDA -->
+    <script src="../JS/carrito.js"></script>
+    <script src="../JS/sesion.js"></script>
+    <script src="../JS/menu.js"></script>
+
+    <!-- FUNCIONAMIENTO DEL CONFIGURADOR -->
+    <script>
+        const DATA = {
+            base: {
+                label: "Componentes base",
+                note: "Los componentes base son los imprescindibles para un montaje funcional.",
+                groups: [
+                    {
+                        id: "cpu",
+                        name: "Procesador",
+                        req: 1,
+                        icon: "🧠",
+                        opts: [
+                            {n: "AMD Ryzen 5 5600", p: 149},
+                            {n: "AMD Ryzen 7 7800X3D", p: 369},
+                            {n: "Intel Core i5-14400F", p: 179},
+                            {n: "Intel Core i7-14700K", p: 399}
+                        ]
+                    },
+                    {
+                        id: "mobo",
+                        name: "Placa base",
+                        req: 1,
+                        icon: "🔌",
+                        opts: [
+                            {n: "MSI B550M PRO-VDH", p: 89},
+                            {n: "ASUS TUF B650-PLUS", p: 179},
+                            {n: "Gigabyte B760M DS3H", p: 109},
+                            {n: "ASRock Z790 Pro RS", p: 199}
+                        ]
+                    },
+                    {
+                        id: "ram",
+                        name: "Memoria RAM",
+                        req: 1,
+                        icon: "💾",
+                        opts: [
+                            {n: "16GB DDR4 3200MHz", p: 39},
+                            {n: "32GB DDR4 3600MHz", p: 79},
+                            {n: "32GB DDR5 6000MHz", p: 109},
+                            {n: "64GB DDR5 6000MHz", p: 219}
+                        ]
+                    },
+                    {
+                        id: "case",
+                        name: "Caja/Torre",
+                        req: 1,
+                        icon: "🖥️",
+                        opts: [
+                            {n: "Corsair 4000D Airflow", p: 99},
+                            {n: "NZXT H5 Flow", p: 89},
+                            {n: "Lian Li Lancool 216", p: 109},
+                            {n: "PcCom Essential Mesh", p: 59}
+                        ]
+                    },
+                    {
+                        id: "liquid",
+                        name: "Refrigeración líquida",
+                        req: 0,
+                        icon: "💧",
+                        opts: [
+                            {n: "Corsair H100i 240mm", p: 119},
+                            {n: "NZXT Kraken 280", p: 159}
+                        ]
+                    },
+                    {
+                        id: "aircool",
+                        name: "Refrigeración CPU",
+                        req: 0,
+                        icon: "🌀",
+                        opts: [
+                            {n: "Cooler Master Hyper 212", p: 29},
+                            {n: "Noctua NH-U12S", p: 69}
+                        ]
+                    },
+                    {
+                        id: "psu",
+                        name: "Fuente de alimentación",
+                        req: 0,
+                        icon: "⚡",
+                        opts: [
+                            {n: "Corsair RM650 Gold", p: 89},
+                            {n: "MSI MAG A750BN", p: 79}
+                        ]
+                    }
+                ]
+            },
+
+            gpu: {
+                label: "Gráfica",
+                note: "Indispensable si vas a jugar o buscas rendimiento en diseño y edición.",
+                groups: [
+                    {
+                        id: "gpu",
+                        name: "Tarjeta gráfica",
+                        req: 0,
+                        icon: "🎮",
+                        opts: [
+                            {n: "NVIDIA RTX 4060 8GB", p: 299},
+                            {n: "NVIDIA RTX 4070 Super", p: 599},
+                            {n: "AMD RX 7700 XT", p: 449},
+                            {n: "NVIDIA RTX 4090 24GB", p: 1799}
+                        ]
+                    }
+                ]
+            },
+
+            storage: {
+                label: "Almacenamiento",
+                note: "Esencial para guardar fotos, vídeos y videojuegos.",
+                groups: [
+                    {
+                        id: "disk1",
+                        name: "Disco duro",
+                        req: 0,
+                        icon: "💿",
+                        opts: [
+                            {n: "SSD NVMe 500GB", p: 39},
+                            {n: "SSD NVMe 1TB", p: 69},
+                            {n: "HDD 2TB 7200rpm", p: 49}
+                        ]
+                    },
+                    {
+                        id: "disk2",
+                        name: "Disco duro 2",
+                        req: 0,
+                        icon: "💿",
+                        opts: [
+                            {n: "SSD NVMe 1TB", p: 69},
+                            {n: "HDD 4TB 7200rpm", p: 89}
+                        ]
+                    }
+                ]
+            },
+
+            software: {
+                label: "Software",
+                note: "Añade el software necesario para tu configuración.",
+                groups: [
+                    {
+                        id: "os",
+                        name: "Sistema operativo",
+                        req: 0,
+                        icon: "🪟",
+                        opts: [
+                            {n: "Windows 11 Home", p: 109},
+                            {n: "Windows 11 Pro", p: 159}
+                        ]
+                    },
+                    {
+                        id: "office",
+                        name: "Microsoft Office / 365",
+                        req: 0,
+                        icon: "📄",
+                        opts: [
+                            {n: "Office Home & Student 2024", p: 139},
+                            {n: "Microsoft 365 Personal (1 año)", p: 69}
+                        ]
+                    }
+                ]
+            },
+
+            others: {
+                label: "Otros componentes",
+                note: "Pequeños extras que completan tu equipo.",
+                groups: [
+                    {
+                        id: "sound",
+                        name: "Tarjeta de sonido",
+                        req: 0,
+                        icon: "🔊",
+                        opts: [
+                            {n: "Creative Sound Blaster Z", p: 79}
+                        ]
+                    },
+                    {
+                        id: "reader",
+                        name: "Lector tarjetas/frontal",
+                        req: 0,
+                        icon: "🗂️",
+                        opts: [
+                            {n: "Panel frontal USB-C + SD", p: 19}
+                        ]
+                    },
+                    {
+                        id: "dvd",
+                        name: "Grabadora DVD",
+                        req: 0,
+                        icon: "💽",
+                        opts: [
+                            {n: "Grabadora DVD/CD interna", p: 25}
+                        ]
+                    },
+                    {
+                        id: "fan1",
+                        name: "Ventiladores suplementarios",
+                        req: 0,
+                        icon: "🌬️",
+                        opts: [
+                            {n: "Pack 3 ventiladores ARGB", p: 39}
+                        ]
+                    },
+                    {
+                        id: "fan2",
+                        name: "Ventiladores suplementarios 2",
+                        req: 0,
+                        icon: "🌬️",
+                        opts: [
+                            {n: "Pack 3 ventiladores ARGB", p: 39}
+                        ]
+                    },
+                    {
+                        id: "wifi",
+                        name: "Adaptador red/WiFi",
+                        req: 0,
+                        icon: "📶",
+                        opts: [
+                            {n: "Adaptador WiFi 6 PCIe", p: 29}
+                        ]
+                    }
+                ]
+            },
+
+            peripherals: {
+                label: "Periféricos",
+                note: "Todo lo que necesitas para completar tu puesto.",
+                groups: [
+                    {
+                        id: "monitor",
+                        name: "Monitor",
+                        req: 0,
+                        icon: "🖥️",
+                        opts: [
+                            {n: 'Monitor 24" 165Hz', p: 149},
+                            {n: 'Monitor 27" 4K', p: 349}
+                        ]
+                    },
+                    {
+                        id: "keyboard",
+                        name: "Teclado",
+                        req: 0,
+                        icon: "⌨️",
+                        opts: [
+                            {n: "Teclado mecánico RGB", p: 59}
+                        ]
+                    },
+                    {
+                        id: "mouse",
+                        name: "Ratón",
+                        req: 0,
+                        icon: "🖱️",
+                        opts: [
+                            {n: "Ratón gaming inalámbrico", p: 49}
+                        ]
+                    },
+                    {
+                        id: "headset",
+                        name: "Auriculares",
+                        req: 0,
+                        icon: "🎧",
+                        opts: [
+                            {n: "Auriculares gaming 7.1", p: 69}
+                        ]
+                    },
+                    {
+                        id: "speakers",
+                        name: "Altavoces",
+                        req: 0,
+                        icon: "🔈",
+                        opts: [
+                            {n: "Altavoces 2.1", p: 45}
+                        ]
+                    },
+                    {
+                        id: "mic",
+                        name: "Micrófonos",
+                        req: 0,
+                        icon: "🎙️",
+                        opts: [
+                            {n: "Micrófono USB", p: 59}
+                        ]
+                    },
+                    {
+                        id: "chair",
+                        name: "Sillas",
+                        req: 0,
+                        icon: "🪑",
+                        opts: [
+                            {n: "Silla gaming ergonómica", p: 179}
+                        ]
+                    }
+                ]
+            }
+        };
+
+        let active = "base";
+        let sel = {};
+        let cart = 0;
+
+        const fmt = v => v.toLocaleString("es-ES", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        }) + " €";
+
+        function renderTabs() {
+            document.getElementById("tabs").innerHTML =
+                Object.keys(DATA).map(k =>
+                    `<button class="tab-btn ${k === active ? "active" : ""}"
+                        onclick="setTab('${k}')">
+                        ${DATA[k].label}
+                    </button>`
+                ).join("");
+        }
+
+        function setTab(k) {
+            active = k;
+            render();
+        }
+
+        function pick(gid, idx) {
+            sel[gid] = (sel[gid] === idx) ? null : idx;
+            render();
+        }
+
+        function renderContent() {
+            const cat = DATA[active];
+            let html = `<div class="note">${cat.note}</div>`;
+
+            cat.groups.forEach(g => {
+                html += `
+                    <div class="group">
+                        <h3>
+                            ${g.name.toUpperCase()}
+                            ${g.req ? '<span class="req">*</span>' : ""}
+                        </h3>
+                        <div class="options">
+                `;
+
+                g.opts.forEach((o, i) => {
+                    const isSel = sel[g.id] === i;
+
+                    html += `
+                        <div class="opt ${isSel ? "sel" : ""}"
+                             onclick="pick('${g.id}', ${i})">
+                            <div class="icon">${g.icon}</div>
+                            <div class="name">${o.n}</div>
+                            <div class="price">${fmt(o.p)}</div>
+                            <div class="pick">
+                                ${isSel ? "✓ Seleccionado" : "Seleccionar"}
+                            </div>
+                        </div>
+                    `;
+                });
+
+                html += `
+                        </div>
+                    </div>
+                `;
+            });
+
+            document.getElementById("content").innerHTML = html;
+        }
+
+        function renderSummary() {
+            let items = [];
+            let total = 0;
+            let missing = [];
+
+            Object.keys(DATA).forEach(k => {
+                DATA[k].groups.forEach(g => {
+                    const i = sel[g.id];
+
+                    if (i != null) {
+                        const o = g.opts[i];
+
+                        items.push({
+                            g: g.name,
+                            n: o.n,
+                            p: o.p
+                        });
+
+                        total += o.p;
+                    } else if (g.req) {
+                        missing.push(g.name);
+                    }
+                });
+            });
+
+            const list = document.getElementById("sumlist");
+
+            list.innerHTML = items.length
+                ? items.map(it => `
+                    <div class="sumitem">
+                        <span class="g">${it.g}: ${it.n}</span>
+                        <span>${fmt(it.p)}</span>
+                    </div>
+                `).join("")
+                : `
+                    <div class="empty">
+                        Aún no has seleccionado ningún componente.
+                        Empieza por los componentes base.
+                    </div>
+                `;
+
+            document.getElementById("totalval").textContent = fmt(total);
+
+            const warnbox = document.getElementById("warnbox");
+            const btn = document.getElementById("cartBtn");
+
+            if (missing.length) {
+                warnbox.innerHTML = `
+                    <div class="warn">
+                        Faltan componentes obligatorios: ${missing.join(", ")}.
+                    </div>
+                `;
+
+                btn.disabled = true;
+            } else {
+                warnbox.innerHTML = "";
+                btn.disabled = false;
+            }
+        }
+
+        function render() {
+            renderTabs();
+            renderContent();
+            renderSummary();
+        }
+
+        function resetAll() {
+            sel = {};
+            render();
+            toast("Configuración reiniciada");
+        }
+
+        function saveConfig() {
+            localStorage.setItem("configuracionPC", JSON.stringify(sel));
+            toast("Configuración guardada en este navegador");
+        }
+
+        function shareConfig() {
+            const configuracion = {
+                seleccion: sel,
+                productos: []
+            };
+
+            Object.keys(DATA).forEach(k => {
+                DATA[k].groups.forEach(g => {
+                    const i = sel[g.id];
+
+                    if (i != null) {
+                        configuracion.productos.push({
+                            componente: g.name,
+                            producto: g.opts[i].n,
+                            precio: g.opts[i].p
+                        });
+                    }
+                });
+            });
+
+            const texto = JSON.stringify(configuracion);
+
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(texto)
+                    .then(() => toast("Configuración copiada"))
+                    .catch(() => toast("No se pudo copiar la configuración"));
+            } else {
+                toast("No se pudo copiar: utiliza una conexión segura");
+            }
+        }
+
+        function addToCart() {
+            cart++;
+
+            const contador = document.getElementById("contadorCarrito");
+
+            if (contador) {
+                contador.textContent = cart;
+            }
+
+            toast("Configuración añadida al carrito");
+        }
+
+        let toastTimer;
+
+        function toast(msg) {
+            const t = document.getElementById("toast");
+
+            t.textContent = msg;
+            t.classList.add("show");
+
+            clearTimeout(toastTimer);
+
+            toastTimer = setTimeout(() => {
+                t.classList.remove("show");
+            }, 2200);
+        }
+
+        render();
+    </script>
+
+</body>
+</html>

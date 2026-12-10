@@ -16,7 +16,7 @@
     <div class="barra-superior">
     <header class="main-header">
         <div class="header-container">
-            <a href="#top" class="logo" aria-label="PC Descomponentes - Ir al principio de la página">
+            <a href="index.html" class="logo" aria-label="PC Descomponentes - Ir al principio de la página">
                 <img src="../IMG/Logos/logo-pcdescomponentes.png" alt="PC Descomponentes" width="138" height="44">
             </a>
 
@@ -185,6 +185,25 @@
                     Pagar
                 </button>
             </form>
+        </div>
+    </div>
+
+    <!-- VENTANA «COMPRA REALIZADA»: se abre cuando el pago ha ido bien -->
+    <div class="modal-overlay" id="modalCompra" role="dialog" aria-modal="true" aria-labelledby="tituloCompra">
+        <div class="modal modal-compra">
+            <div class="compra-icono" aria-hidden="true">✓</div>
+            <h2 id="tituloCompra">¡Compra realizada!</h2>
+            <p class="compra-texto">Hemos recibido tu pedido correctamente. Gracias por confiar en PC Descomponentes.</p>
+
+            <dl class="compra-detalle">
+                <div><dt>Nº de pedido</dt><dd id="compraNumero"></dd></div>
+                <div><dt>Método de pago</dt><dd id="compraMetodo"></dd></div>
+                <div><dt>Unidades</dt><dd id="compraUnidades"></dd></div>
+                <div class="compra-total"><dt>Total pagado</dt><dd id="compraTotal"></dd></div>
+            </dl>
+
+            <a href="index.html" class="compra-boton" id="btnCompraVolver">Volver a la tienda</a>
+            <button type="button" class="compra-cerrar" onclick="cerrarModalCompra()">Cerrar</button>
         </div>
     </div>
 
