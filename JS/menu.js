@@ -1,6 +1,6 @@
 // =====================================================================
 //  MENÚ SUPERIOR - PC Descomponentes (lo cargan todas las páginas)
-//  - El logo sube al principio de la página en la que estés.
+//  - El logo lleva al enlace de su href (index.html).
 //  - «Inicio», «Nosotros» o «Contacto» suben arriba si ya estás en esa
 //    página (si estás en otra, simplemente te llevan a ella).
 //  - Mide el alto del menú fijo (--alto-menu) para que las anclas y el
@@ -14,8 +14,6 @@
         const sinAnimacion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         window.scrollTo({ top: 0, behavior: sinAnimacion ? "auto" : "smooth" });
     }
-
-    document.querySelectorAll(".logo").forEach((logo) => logo.addEventListener("click", subirArriba));
 
     document.querySelectorAll(".nav-principal a").forEach((enlace) => {
         enlace.addEventListener("click", (evento) => {
