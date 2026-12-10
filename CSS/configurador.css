@@ -1,0 +1,335 @@
+.configurador-page {
+            --cfg-bg: #070b16;
+            --cfg-nav: #0d1b36;
+            --cfg-nav2: #0f2142;
+            --cfg-card: #141b2e;
+            --cfg-border: #232c48;
+            --cfg-text: #e8ecf5;
+            --cfg-muted: #8b93ab;
+            --cfg-accent: #36b0f0;
+            --cfg-ok: #3ddc84;
+            --cfg-warn: #ffb020;
+
+            background: var(--cfg-bg);
+            color: var(--cfg-text);
+            font-family: 'Segoe UI', system-ui, Arial, sans-serif;
+            min-height: 100vh;
+            padding-bottom: 60px;
+        }
+
+        .configurador-page * {
+            box-sizing: border-box;
+        }
+
+        .configurador-page .hero {
+            padding: 35px 28px 15px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .configurador-page .hero h1 {
+            margin: 0 0 10px;
+            font-size: 1.8rem;
+            color: var(--cfg-text);
+        }
+
+        .configurador-page .hero p {
+            color: var(--cfg-muted);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .configurador-page .wrap {
+            display: flex;
+            gap: 22px;
+            padding: 22px 28px 30px;
+            max-width: 1300px;
+            margin: 0 auto;
+            align-items: flex-start;
+        }
+
+        .configurador-page .main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .configurador-page .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .configurador-page .tab-btn {
+            background: var(--cfg-card);
+            border: 1px solid var(--cfg-border);
+            color: var(--cfg-muted);
+            padding: 9px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: .85rem;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .configurador-page .tab-btn:hover {
+            border-color: var(--cfg-accent);
+            color: var(--cfg-text);
+        }
+
+        .configurador-page .tab-btn.active {
+            background: var(--cfg-accent);
+            color: #06101f;
+            border-color: var(--cfg-accent);
+        }
+
+        .configurador-page .note {
+            color: var(--cfg-muted);
+            font-size: .85rem;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+
+        .configurador-page .group {
+            margin-bottom: 24px;
+        }
+
+        .configurador-page .group h3 {
+            font-size: .95rem;
+            margin: 0 0 10px;
+            color: var(--cfg-text);
+        }
+
+        .configurador-page .group h3 .req {
+            color: var(--cfg-warn);
+        }
+
+        .configurador-page .options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            gap: 12px;
+        }
+
+        .configurador-page .opt {
+            background: var(--cfg-card);
+            border: 1px solid var(--cfg-border);
+            border-radius: 10px;
+            padding: 12px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .configurador-page .opt:hover {
+            border-color: var(--cfg-accent);
+            transform: translateY(-2px);
+        }
+
+        .configurador-page .opt.sel {
+            border-color: var(--cfg-accent);
+            background: #102338;
+        }
+
+        .configurador-page .opt .icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: var(--cfg-nav2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .configurador-page .opt .name {
+            font-size: .85rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+
+        .configurador-page .opt .price {
+            color: var(--cfg-accent);
+            font-weight: 700;
+            font-size: .9rem;
+        }
+
+        .configurador-page .opt .pick {
+            margin-top: 8px;
+            font-size: .75rem;
+            font-weight: 700;
+            color: var(--cfg-muted);
+        }
+
+        .configurador-page .opt.sel .pick {
+            color: var(--cfg-ok);
+        }
+
+        .configurador-page aside.summary {
+            width: 300px;
+            flex-shrink: 0;
+            background: var(--cfg-card);
+            border: 1px solid var(--cfg-border);
+            border-radius: 12px;
+            padding: 18px;
+            position: sticky;
+            top: 170px;
+        }
+
+        .configurador-page aside.summary h2 {
+            font-size: 1.05rem;
+            margin: 0 0 12px;
+            color: var(--cfg-text);
+        }
+
+        .configurador-page .sumlinks {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: .78rem;
+            color: var(--cfg-accent);
+            margin-bottom: 14px;
+        }
+
+        .configurador-page .sumlinks button {
+            background: none;
+            border: none;
+            padding: 0;
+            color: var(--cfg-accent);
+            cursor: pointer;
+            font: inherit;
+        }
+
+        .configurador-page .sumlinks button:hover {
+            text-decoration: underline;
+        }
+
+        .configurador-page .sumlist {
+            max-height: 260px;
+            overflow-y: auto;
+            margin-bottom: 12px;
+        }
+
+        .configurador-page .sumitem {
+            display: flex;
+            justify-content: space-between;
+            font-size: .8rem;
+            padding: 6px 0;
+            border-bottom: 1px dashed var(--cfg-border);
+            gap: 8px;
+        }
+
+        .configurador-page .sumitem .g {
+            color: var(--cfg-muted);
+        }
+
+        .configurador-page .empty {
+            color: var(--cfg-muted);
+            font-size: .82rem;
+            line-height: 1.5;
+            padding: 10px 0;
+        }
+
+        .configurador-page .warn {
+            background: #2a1d10;
+            border: 1px solid var(--cfg-warn);
+            color: var(--cfg-warn);
+            font-size: .78rem;
+            border-radius: 8px;
+            padding: 8px 10px;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .configurador-page .total {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin: 14px 0;
+            font-weight: 700;
+        }
+
+        .configurador-page .total span:last-child {
+            color: var(--cfg-accent);
+            font-size: 1.3rem;
+        }
+
+        .configurador-page .btn-cart {
+            width: 100%;
+            background: var(--cfg-accent);
+            color: #06101f;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            font-size: .95rem;
+            transition: .2s;
+        }
+
+        .configurador-page .btn-cart:hover:not(:disabled) {
+            background: #65c5f5;
+        }
+
+        .configurador-page .btn-cart:disabled {
+            background: #2a3350;
+            color: var(--cfg-muted);
+            cursor: not-allowed;
+        }
+
+        .configurador-page .shipnote {
+            color: var(--cfg-muted);
+            font-size: .72rem;
+            margin-top: 10px;
+            line-height: 1.4;
+        }
+
+        .configurador-page .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: var(--cfg-accent);
+            color: #06101f;
+            font-weight: 700;
+            padding: 12px 22px;
+            border-radius: 10px;
+            opacity: 0;
+            transition: .25s;
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        .configurador-page .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @media (max-width: 860px) {
+            .configurador-page .wrap {
+                flex-direction: column;
+            }
+
+            .configurador-page aside.summary {
+                width: 100%;
+                position: static;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .configurador-page .hero {
+                padding: 25px 16px 10px;
+            }
+
+            .configurador-page .hero h1 {
+                font-size: 1.45rem;
+            }
+
+            .configurador-page .wrap {
+                padding: 18px 16px 30px;
+            }
+
+            .configurador-page .options {
+                grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+            }
+        }
