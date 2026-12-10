@@ -1,9 +1,12 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Sobre nosotros | PC Descomponentes</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -11,9 +14,10 @@
     <link rel="stylesheet" href="../CSS/estilos.css">
     <link rel="stylesheet" href="../CSS/nosotros.css">
 </head>
+
 <body>
 
-    <!-- MENÚ SUPERIOR (aquí sin categorías): se queda fijo arriba al hacer scroll (pantallas grandes) -->
+    <!-- HEADER Y CATEGORÍAS: MISMA ESTRUCTURA QUE INDEX.HTML -->
     <div class="barra-superior">
     <header class="main-header">
         <div class="header-container">
@@ -21,42 +25,89 @@
                 <img src="../IMG/Logos/logo-pcdescomponentes.png" alt="PC Descomponentes" width="138" height="44">
             </a>
 
+        <!-- CABECERA -->
+        <header class="main-header">
+            <div class="header-container">
 
-            <nav class="nav-principal" aria-label="Navegación principal">
-                <a href="index.html">Inicio</a>
-                <a href="nosotros.html" aria-current="page">Nosotros</a>
-                <a href="contacto.html">Contacto</a>
-            </nav>
-
-            <div class="acciones">
-                <a href="formulario.html" class="btn-sesion">Iniciar sesión</a>
-                <a href="carrito.html" class="btn-carrito" aria-label="Carrito de compras">
-                    <img src="../IMG/Logos/carrito-de-compras.png" alt="" width="24" height="24">
-                    <span class="carrito-contador" id="contadorCarrito">0</span>
+                <a href="#top" class="logo" aria-label="PC Descomponentes - Ir al principio de la página">
+                    <img src="../IMG/Logos/logo-pcdescomponentes.png"
+                         alt="PC Descomponentes"
+                         width="138"
+                         height="44">
                 </a>
-            </div>
-        </div>
-    </header>
-    </div>
 
+                <nav class="nav-principal" aria-label="Navegación principal">
+                    <a href="index.html">Inicio</a>
+                    <a href="nosotros.html" aria-current="page">Nosotros</a>
+                    <a href="contacto.html">Contacto</a>
+                </nav>
+
+                <div class="acciones">
+                    <a href="formulario.html" class="btn-sesion">Iniciar sesión</a>
+
+                    <a href="carrito.html" class="btn-carrito" aria-label="Carrito de compras">
+                        <img src="../IMG/Logos/carrito-de-compras.png"
+                             alt=""
+                             width="24"
+                             height="24">
+                        <span class="carrito-contador" id="contadorCarrito">0</span>
+                    </a>
+                </div>
+
+            </div>
+        </header>
+
+        <!-- CATEGORÍAS DE PRODUCTOS -->
+        <nav class="categorias" aria-label="Categorías de productos">
+            <ul>
+                <li>
+                    <a href="index.html?categoria=componentes">Componentes</a>
+                    <ul>
+                        <li><a href="index.html?categoria=procesadores">Procesadores</a></li>
+                        <li><a href="index.html?categoria=tarjetas-graficas">Tarjetas gráficas</a></li>
+                        <li><a href="index.html?categoria=placas-base">Placas base</a></li>
+                        <li><a href="index.html?categoria=memoria-ram">Memoria RAM</a></li>
+                        <li><a href="index.html?categoria=almacenamiento">Almacenamiento</a></li>
+                    </ul>
+                </li>
+
+                <li><a href="index.html?categoria=ordenadores">Ordenadores y portátiles</a></li>
+                <li><a href="index.html?categoria=perifericos">Periféricos</a></li>
+                <li><a href="index.html?categoria=monitores">Monitores</a></li>
+                <li><a href="index.html?categoria=gaming">Gaming</a></li>
+                <li><a href="index.html?categoria=configurador">Configurador PC</a></li>
+                <li><a href="index.html?categoria=ofertas" class="oferta">Ofertas</a></li>
+            </ul>
+        </nav>
+
+    </div>
 
     <!-- CONTENIDO DE NOSOTROS -->
     <main class="pagina-nosotros">
+
         <section class="nosotros-hero">
             <div class="hero-contenido">
                 <span class="etiqueta-seccion">PC DESCOMPONENTES</span>
-                <h1>La tecnología empieza con <span>una buena elección.</span></h1>
+
+                <h1>
+                    La tecnología empieza con
+                    <span>una buena elección.</span>
+                </h1>
+
                 <p>
                     Somos una tienda especializada en informática que quiere acercar
                     el mundo de los componentes y la tecnología a todo el mundo.
                     Tanto si estás montando tu primer ordenador como si buscas
                     llevar tu equipo al siguiente nivel, estamos aquí para ayudarte.
                 </p>
+
                 <a href="index.html" class="btn-nosotros">Explorar productos</a>
             </div>
+
             <div class="hero-decoracion" aria-hidden="true">
                 <div class="circulo-hero circulo-grande"></div>
                 <div class="circulo-hero circulo-pequeno"></div>
+
                 <div class="hero-chip">
                     <span>PC</span>
                     <strong>DESCOMPONENTES</strong>
@@ -70,6 +121,7 @@
                 <span class="etiqueta-seccion">QUIÉNES SOMOS</span>
                 <h2>Una tienda creada para los amantes de la tecnología</h2>
             </div>
+
             <div class="intro-texto">
                 <p>
                     En <strong>PC Descomponentes</strong> somos una tienda especializada
@@ -77,6 +129,7 @@
                     los mejores componentes informáticos a todo tipo de usuarios,
                     desde principiantes hasta los entusiastas más exigentes.
                 </p>
+
                 <p>
                     Nos apasiona la tecnología y creemos que cada persona debería
                     tener la posibilidad de construir, mejorar y personalizar su
@@ -87,9 +140,12 @@
 
         <section class="nosotros-mision">
             <div class="mision-icono" aria-hidden="true">⌁</div>
+
             <div>
                 <span class="etiqueta-seccion">NUESTRA MISIÓN</span>
+
                 <h2>Hacer que elegir tecnología sea sencillo.</h2>
+
                 <p>
                     Queremos ofrecer una experiencia de compra sencilla, segura y
                     accesible, poniendo a tu disposición una amplia variedad de
@@ -103,38 +159,65 @@
         <section class="nosotros-catalogo">
             <div class="seccion-cabecera">
                 <span class="etiqueta-seccion">QUÉ OFRECEMOS</span>
+
                 <h2>Todo lo que necesitas para tu setup</h2>
-                <p>Encuentra los componentes y accesorios que harán realidad tu próximo proyecto.</p>
+
+                <p>
+                    Encuentra los componentes y accesorios que harán realidad
+                    tu próximo proyecto.
+                </p>
             </div>
 
             <div class="tarjetas-oferta">
+
                 <article class="tarjeta-oferta">
                     <span class="tarjeta-numero">01</span>
                     <div class="tarjeta-icono" aria-hidden="true">▦</div>
+
                     <h3>Procesadores y gráficas</h3>
-                    <p>Componentes fundamentales para conseguir el rendimiento que necesitas, tanto para trabajar como para jugar.</p>
+
+                    <p>
+                        Componentes fundamentales para conseguir el rendimiento
+                        que necesitas, tanto para trabajar como para jugar.
+                    </p>
                 </article>
 
                 <article class="tarjeta-oferta">
                     <span class="tarjeta-numero">02</span>
                     <div class="tarjeta-icono" aria-hidden="true">▤</div>
+
                     <h3>Memoria y almacenamiento</h3>
-                    <p>Soluciones para mejorar la velocidad, la capacidad y el rendimiento de tu ordenador.</p>
+
+                    <p>
+                        Soluciones para mejorar la velocidad, la capacidad y
+                        el rendimiento de tu ordenador.
+                    </p>
                 </article>
 
                 <article class="tarjeta-oferta">
                     <span class="tarjeta-numero">03</span>
                     <div class="tarjeta-icono" aria-hidden="true">⌨</div>
+
                     <h3>Ordenadores y periféricos</h3>
-                    <p>Equipos completos, monitores, teclados, ratones y accesorios para tu espacio de trabajo o gaming.</p>
+
+                    <p>
+                        Equipos completos, monitores, teclados, ratones y
+                        accesorios para tu espacio de trabajo o gaming.
+                    </p>
                 </article>
 
                 <article class="tarjeta-oferta">
                     <span class="tarjeta-numero">04</span>
                     <div class="tarjeta-icono" aria-hidden="true">⚙</div>
+
                     <h3>Configurador de PC</h3>
-                    <p>Personaliza tu ordenador seleccionando los componentes que mejor se adapten a tus necesidades y presupuesto.</p>
+
+                    <p>
+                        Personaliza tu ordenador seleccionando los componentes
+                        que mejor se adapten a tus necesidades y presupuesto.
+                    </p>
                 </article>
+
             </div>
         </section>
 
@@ -143,48 +226,72 @@
                 <span class="etiqueta-seccion">NUESTROS VALORES</span>
                 <h2>Lo que nos mueve</h2>
             </div>
+
             <div class="valores-grid">
+
                 <article class="valor">
                     <span>✦</span>
                     <h3>Calidad</h3>
-                    <p>Trabajamos para ofrecer productos que cumplan tus expectativas.</p>
+                    <p>
+                        Trabajamos para ofrecer productos que cumplan tus expectativas.
+                    </p>
                 </article>
+
                 <article class="valor">
                     <span>✓</span>
                     <h3>Confianza</h3>
-                    <p>Queremos que comprar tecnología sea una experiencia segura y sencilla.</p>
+                    <p>
+                        Queremos que comprar tecnología sea una experiencia segura y sencilla.
+                    </p>
                 </article>
+
                 <article class="valor">
                     <span>↗</span>
                     <h3>Innovación</h3>
-                    <p>Estamos atentos a las novedades del mundo tecnológico.</p>
+                    <p>
+                        Estamos atentos a las novedades del mundo tecnológico.
+                    </p>
                 </article>
+
                 <article class="valor">
                     <span>♡</span>
                     <h3>Compromiso</h3>
-                    <p>La satisfacción de nuestros clientes es nuestra prioridad.</p>
+                    <p>
+                        La satisfacción de nuestros clientes es nuestra prioridad.
+                    </p>
                 </article>
+
             </div>
         </section>
 
         <section class="nosotros-cta">
             <span class="etiqueta-seccion">EMPIEZA TU PRÓXIMO PROYECTO</span>
+
             <h2>La informática no debería tener límites.</h2>
+
             <p>
                 Explora nuestro catálogo y encuentra los componentes perfectos
                 para construir, mejorar o personalizar tu ordenador.
             </p>
-            <a href="index.html" class="btn-nosotros btn-claro">Descubrir productos</a>
+
+            <a href="index.html" class="btn-nosotros btn-claro">
+                Descubrir productos
+            </a>
         </section>
+
     </main>
 
-
-    <!-- PIE DE PÁGINA: misma estructura que index.html (su aspecto aquí lo cambia
-         CSS/nosotros.css; ver la tarea DDAV-44) -->
-
+    <!-- FOOTER: MISMA ESTRUCTURA QUE INDEX.HTML -->
     <footer class="main-footer">
         <div class="footer-container">
-            <p class="footer-brand"><a href="../MiniJuego/pingpong.html" class="footer-marca"><strong>PC DESCOMPONENTES</strong></a> — Tu tecnología, tus reglas.</p>
+
+            <p class="footer-brand">
+                <a href="../MiniJuego/pingpong.html" class="footer-marca">
+                    <strong>PC DESCOMPONENTES</strong>
+                </a>
+                — Tu tecnología, tus reglas.
+            </p>
+
             <nav class="footer-nav" aria-label="Enlaces legales">
                 <a href="legal.html#privacidad">Política de privacidad</a>
                 <span>•</span>
@@ -192,12 +299,15 @@
                 <span>•</span>
                 <a href="contacto.html">Ayuda y contacto</a>
             </nav>
-            <p class="copyright">&copy; 2026 PC Descomponentes. Todos los derechos reservados.</p>
+
+            <p class="copyright">
+                &copy; 2026 PC Descomponentes. Todos los derechos reservados.
+            </p>
+
         </div>
     </footer>
 
-    <!-- Scripts (el orden importa): carrito.js (contador del carrito y avisos)
-         -> sesion.js («Mi cuenta» en la cabecera) -> menu.js (logo y menú fijo) -->
+    <!-- SCRIPTS -->
     <script src="../JS/carrito.js"></script>
     <script src="../JS/sesion.js"></script>
     <script src="../JS/menu.js"></script>
