@@ -244,6 +244,32 @@ body {
     transition-delay: 0s; /* sin el retraso de la animación de entrada de la carta */
 }
 
+<<<<<<< HEAD
+/* Botón del carrito */
+.contenedorCartas .carta .descripcionProd a.btn-añadir {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    position: relative;
+    top: -5px;
+    width: 44px;
+    height: 45px;
+    padding: 0;
+    box-sizing: border-box;
+    background-color: #fff;
+    transition: background-color 0.2s ease;
+}
+
+.contenedorCartas .carta .descripcionProd a.btn-añadir img {
+    display: block;
+    width: 24px;
+    height: 24px;
+}
+
+.contenedorCartas .carta .descripcionProd a.btn-añadir:hover {
+    background-color: #38bdf8;
+=======
 /* ---------- Producto agotado ----------
    carrito.js pone la clase «agotada» en la carta, añade la capa gris con la
    etiqueta «Agotado» y cambia «Añadir al carrito» por «Avísame». */
@@ -385,4 +411,5 @@ body {
 .aviso-botones button[type="submit"] {
     background: #fbbf24;
     color: #111;
+>>>>>>> 3c257d7061dcd4e952417025a5b01e459277c17e
 }
