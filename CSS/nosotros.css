@@ -1,16 +1,12 @@
-/* =====================================================================
-   nosotros.css  ->  HTML/nosotros.html («Sobre nosotros»)
-   Tema oscuro propio de la página Nosotros. Se carga DESPUÉS de
-   estilos.css, así que sus reglas mandan sobre las comunes.
-   PENDIENTE (DDAV-44 «Mismo header y footer en nosotros»): estas reglas
-   genéricas (header, nav, footer, body...) hacen que la cabecera y el pie
-   de esta página no se vean como en el resto de la web.
-   ===================================================================== */
+/* ==========================================================
+   NOSOTROS.CSS
+   Diseño exclusivo del contenido de la página Nosotros.
+   El header, las categorías y el footer se controlan desde
+   estilos.css para que sean iguales en toda la web.
+   ========================================================== */
 
 /* CONFIGURACIÓN GENERAL */
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
 }
 
@@ -21,51 +17,15 @@ body {
     line-height: 1.7;
 }
 
-/* CABECERA */
-header {
-    background-color: #161b22;
-    text-align: center;
-    padding: 30px 20px;
-    border-bottom: 2px solid #007bff;
-}
-
-header h1 {
-    color: #00aaff;
-    font-size: 32px;
-    letter-spacing: 2px;
-}
-
-header p {
-    color: #aab4c0;
-    margin: 5px 0 20px;
-}
-
-/* NAVEGACIÓN */
-nav {
-    margin-top: 15px;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-    margin: 0 15px;
-    font-weight: bold;
-    transition: color 0.3s;
-}
-
-nav a:hover {
-    color: #00aaff;
-}
-
 /* CONTENIDO PRINCIPAL */
-main {
+main.pagina-nosotros {
     width: 85%;
     max-width: 1100px;
     margin: 40px auto;
 }
 
 /* SECCIONES */
-main section {
+.pagina-nosotros section {
     background-color: #161b22;
     padding: 35px;
     margin-bottom: 30px;
@@ -75,7 +35,7 @@ main section {
 }
 
 /* TÍTULOS */
-section h2 {
+.pagina-nosotros h2 {
     color: #00aaff;
     font-size: 26px;
     margin-bottom: 20px;
@@ -83,21 +43,21 @@ section h2 {
     padding-bottom: 10px;
 }
 
-section h3 {
+.pagina-nosotros h3 {
     color: #58a6ff;
     font-size: 19px;
     margin-bottom: 10px;
 }
 
 /* PÁRRAFOS */
-section p {
+.pagina-nosotros p {
     color: #c9d1d9;
     margin-bottom: 15px;
     text-align: justify;
 }
 
 /* ARTÍCULOS */
-section article {
+.pagina-nosotros article {
     display: inline-block;
     vertical-align: top;
     width: 47%;
@@ -110,13 +70,13 @@ section article {
     transition: transform 0.3s, border-color 0.3s;
 }
 
-section article:hover {
+.pagina-nosotros article:hover {
     transform: translateY(-5px);
     border-left-color: #00d4ff;
 }
 
-/* ENLACE FINAL */
-section a {
+/* BOTONES Y ENLACES DEL CONTENIDO */
+.pagina-nosotros a.btn-nosotros {
     display: inline-block;
     background-color: #007bff;
     color: white;
@@ -128,61 +88,27 @@ section a {
     transition: background-color 0.3s;
 }
 
-section a:hover {
+.pagina-nosotros a.btn-nosotros:hover {
     background-color: #0056b3;
-}
-
-/* PIE DE PÁGINA */
-footer {
-    background-color: #161b22;
-    text-align: center;
-    padding: 25px;
-    border-top: 2px solid #007bff;
-    color: #8b949e;
-}
-
-footer p {
-    margin: 5px;
-}
-
-/* ANCHO DE CABECERA Y PIE (DDAV-44)
-   A propósito, en esta página la cabecera y el pie NO ocupan todo el
-   ancho. Para igualarlos al resto de la web hay que cambiar este width
-   (en estilos.css valen width: 100%). Se usan las mismas clases que en
-   estilos.css porque un selector de clase gana a «header» o «footer». */
-.main-header {
-    width: 80%;
-    margin: 0 auto;
-}
-
-.main-footer {
-    width: 80%;
-    margin-left: auto;
-    margin-right: auto;
 }
 
 /* DISEÑO RESPONSIVE */
 @media screen and (max-width: 700px) {
 
-    main {
+    main.pagina-nosotros {
         width: 95%;
     }
 
-    main section {
+    .pagina-nosotros section {
         padding: 20px;
     }
 
-    section article {
+    .pagina-nosotros article {
         width: 100%;
         margin: 10px 0;
     }
 
-    nav a {
-        display: inline-block;
-        margin: 5px 8px;
-    }
-
-    header h1 {
-        font-size: 25px;
+    .pagina-nosotros h2 {
+        font-size: 22px;
     }
 }
