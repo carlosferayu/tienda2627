@@ -94,7 +94,7 @@ body {
 /* ---------- Foto del producto: centrada; al pasar el ratón sube arriba ---------- */
 .contenedorCartas .carta .imagenProd {
     position: absolute;
-    top: 50%;
+    top: 43%; /* un poco por encima del centro: abajo queda sitio para nombre + precio */
     transform: translateY(-50%);
     z-index: 100;
     width: 100%;
@@ -120,13 +120,13 @@ body {
 }
 
 /* ---------- Panel inferior ----------
-   Siempre se ve el nombre. Al pasar el ratón el panel crece y aparecen,
-   escalonados con transition-delay, el precio, el stock y los botones. */
+   Siempre se ven el nombre y el precio. Al pasar el ratón el panel crece y aparecen,
+   escalonados con transition-delay, el stock y los botones (añadir y más info). */
 .contenedorCartas .carta .descripcionProd {
     position: absolute;
     bottom: 0;
     width: 100%;
-    height: 100px;
+    height: 130px; /* nombre + precio */
     text-align: center;
     transition: 1s;
     z-index: 10;
@@ -150,14 +150,12 @@ body {
     align-items: center;
     padding: 8px 20px;
     transition: 0.5s;
-    opacity: 0;
-    visibility: hidden;
 }
 
-.contenedorCartas .carta:hover .descripcionProd .precio {
-    opacity: 1;
-    visibility: visible;
-    transition-delay: 0.5s;
+/* El precio se ve siempre; el stock solo al pasar el ratón */
+.contenedorCartas .carta .descripcionProd .stock {
+    opacity: 0;
+    visibility: hidden;
 }
 
 .contenedorCartas .carta:hover .descripcionProd .stock {
@@ -244,4 +242,147 @@ body {
     background: #38bdf8;
     box-shadow: inset 0 0 0 2px #38bdf8;
     transition-delay: 0s; /* sin el retraso de la animación de entrada de la carta */
+}
+
+/* ---------- Producto agotado ----------
+   carrito.js pone la clase «agotada» en la carta, añade la capa gris con la
+   etiqueta «Agotado» y cambia «Añadir al carrito» por «Avísame». */
+.contenedorCartas .carta .capa-agotado {
+    position: absolute;
+    inset: 0;
+    z-index: 150;                     /* por encima de la foto (100) */
+    background: rgba(100, 116, 139, 0.6); /* gris medio transparente */
+    pointer-events: none;             /* los clics pasan a la foto y a los botones */
+}
+
+.contenedorCartas .carta .capa-agotado span {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    padding: 4px 12px;
+    background: #dc2626;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-radius: 4px;
+}
+
+/* Nombre, precio y botones quedan por encima de la capa gris */
+.contenedorCartas .carta.agotada .descripcionProd {
+    z-index: 200;
+}
+
+/* Mensaje de stock en rojo */
+.contenedorCartas .carta.agotada .descripcionProd .stock h3 {
+    display: none;
+}
+
+.contenedorCartas .carta.agotada .descripcionProd .stock span {
+    color: #dc2626;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+/* Botón «Avísame» */
+.contenedorCartas .carta .descripcionProd a.agotado {
+    background: #fbbf24;
+    color: #111;
+}
+
+.contenedorCartas .carta:hover .descripcionProd a.agotado:hover {
+    background: #f59e0b;
+}
+
+/* ---------- Ventana «Avísame» (la crea carrito.js) ---------- */
+.aviso-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(10, 25, 47, 0.65);
+}
+
+.aviso-overlay.activo {
+    display: flex;
+}
+
+.aviso-modal {
+    width: 100%;
+    max-width: 400px;
+    padding: 1.75rem 1.5rem 1.5rem;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+    color: #0f172a;
+}
+
+.aviso-modal h2 {
+    margin-bottom: 0.5rem;
+    font-size: 1.3rem;
+}
+
+.aviso-modal p {
+    margin-bottom: 1rem;
+    font-size: 0.92rem;
+    color: #475569;
+}
+
+.aviso-modal label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #475569;
+}
+
+.aviso-modal input {
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.aviso-modal input:focus {
+    outline: 2px solid #38bdf8;
+    border-color: transparent;
+}
+
+.aviso-modal .aviso-error {
+    min-height: 1.2em;
+    margin: 0.4rem 0 0.8rem;
+    font-size: 0.82rem;
+    color: #dc2626;
+}
+
+.aviso-botones {
+    display: flex;
+    gap: 0.6rem;
+    justify-content: flex-end;
+}
+
+.aviso-botones button {
+    padding: 0.7rem 1.2rem;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.aviso-botones button[type="button"] {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.aviso-botones button[type="submit"] {
+    background: #fbbf24;
+    color: #111;
 }

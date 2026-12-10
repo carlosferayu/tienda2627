@@ -6,6 +6,8 @@
 //  - En carrito.html pinta el carrito y gestiona el modal de pago
 // =====================================================================
 const CLAVE = "carritoPCD";        // nombre del dato en localStorage
+const CLAVE_VENDIDAS = "stockVendidoPCD"; // { idProducto: unidades vendidas } (localStorage)
+const CLAVE_AVISOS = "avisosPCD";         // [{ id, correo, fecha }] peticiones de «Avísame» (localStorage)
 const ENVIO_BASE = 4.99;            // coste de envío (€)
 const ENVIO_GRATIS_DESDE = 100.0;   // a partir de este subtotal el envío es gratis
 const LIMITE_GLOBAL_UNIDADES = 15;  // máximo de unidades en todo el carrito
@@ -16,7 +18,7 @@ const LIMITE_GLOBAL_UNIDADES = 15;  // máximo de unidades en todo el carrito
 function leerCarrito() {
     try {
         const carrito = JSON.parse(localStorage.getItem(CLAVE));
-        return Array.isArray(carrito) ? carrito.map(actualizarRutaImagen) : [];
+        return Array.isArray(carrito) ? carrito.map(actualizarRutaImagen).map(ajustarLimites) : [];
     } catch (e) { return []; }
 }
 
@@ -26,6 +28,38 @@ function actualizarRutaImagen(item) {
     const imagen = String(item.imagen).replace(/^\.\.\/IMG\/(producto\d+\.\w+)$/, "../IMG/Productos/PCs/$1");
     return { ...item, imagen };
 }
+/* ---------- Stock ----------
+   El stock de partida de cada producto es el data-stock de su botón en index.html.
+   Cada compra suma unidades vendidas en localStorage y el stock disponible es
+   «stock de partida - vendidas». Para volver a empezar (pruebas):
+   localStorage.removeItem("stockVendidoPCD") */
+function leerVendidas() {
+    try {
+        const v = JSON.parse(localStorage.getItem(CLAVE_VENDIDAS));
+        return v && typeof v === "object" && !Array.isArray(v) ? v : {};
+    } catch (e) { return {}; }
+}
+
+function stockDisponible(id, stockBase) {
+    return Math.max(0, stockBase - (Number(leerVendidas()[id]) || 0));
+}
+
+// Resta del stock las unidades de un pedido pagado
+function descontarStock(carrito) {
+    const vendidas = leerVendidas();
+    carrito.forEach((p) => { vendidas[p.id] = (Number(vendidas[p.id]) || 0) + p.cantidad; });
+    localStorage.setItem(CLAVE_VENDIDAS, JSON.stringify(vendidas));
+}
+
+// Recalcula cuántas unidades se pueden comprar de un producto del carrito:
+// el menor entre el stock que queda y el límite por cliente. Los carritos
+// guardados antes de existir el stock (sin stockBase) se dejan como estaban.
+function ajustarLimites(item) {
+    if (item.stockBase === undefined) return item;
+    const disponible = stockDisponible(item.id, item.stockBase);
+    return { ...item, disponible, max: Math.min(disponible, item.limite) };
+}
+
 function guardarCarrito(c) { localStorage.setItem(CLAVE, JSON.stringify(c)); }
 function formatearEuro(n) { return n.toFixed(2).replace(".", ",") + " €"; }
 function obtenerTotalUnidades(c) { return (c || leerCarrito()).reduce((s, p) => s + p.cantidad, 0); }
@@ -100,6 +134,10 @@ function añadirAlCarrito(prod) {
     const carrito = leerCarrito();
     const item = carrito.find((p) => p.id === prod.id);
 
+    if (prod.stock <= 0) {
+        mostrarToast(`${prod.nombre} está agotado.`);
+        return false;
+    }
     if (obtenerTotalUnidades(carrito) >= LIMITE_GLOBAL_UNIDADES) {
         mostrarToast(`No puedes superar el límite de ${LIMITE_GLOBAL_UNIDADES} productos en total.`);
         return false;
@@ -116,6 +154,8 @@ function añadirAlCarrito(prod) {
             nombre: prod.nombre,
             precio: prod.precio,
             imagen: prod.imagen,
+            stockBase: prod.stockBase,           // stock de partida del producto
+            limite: prod.max,                    // máximo por cliente
             max: Math.min(prod.stock, prod.max), // el menor entre stock y límite por cliente
             cantidad: 1,
         });
@@ -125,6 +165,116 @@ function añadirAlCarrito(prod) {
     return true;
 }
 
+// Pinta en la tienda el stock que queda de cada producto (stock de partida - vendidas).
+// Guarda el de partida en data-stock-base y deja el disponible en data-stock,
+// que es el que lee filtros.js para el filtro «En stock».
+function aplicarStockEnTienda() {
+    document.querySelectorAll(".btn-añadir").forEach((btn) => {
+        const d = btn.dataset;
+        if (d.stockBase === undefined) d.stockBase = d.stock;
+        const disponible = stockDisponible(d.id, parseInt(d.stockBase, 10));
+        d.stock = String(disponible);
+
+        const texto = btn.closest(".descripcionProd")?.querySelector(".stock span");
+        if (texto) texto.textContent = disponible === 0 ? "Agotado" : `${disponible} ${disponible === 1 ? "unidad" : "unidades"}`;
+
+        // Agotado: capa gris con etiqueta roja sobre la carta y botón «Avísame»
+        const carta = btn.closest(".carta");
+        if (carta) {
+            carta.classList.toggle("agotada", disponible === 0);
+            carta.querySelector(".capa-agotado")?.remove();
+            if (disponible === 0) {
+                carta.insertAdjacentHTML("beforeend", '<div class="capa-agotado" aria-hidden="true"><span>Agotado</span></div>');
+            }
+        }
+        btn.classList.toggle("agotado", disponible === 0);
+        btn.textContent = disponible === 0 ? "🔔 Avísame" : "Añadir al carrito";
+    });
+}
+aplicarStockEnTienda();
+
+/* ---------- «Avísame cuando vuelva a haber stock» ----------
+   Simulado: la petición se guarda en localStorage (CLAVE_AVISOS) y no se envía ningún correo. */
+function leerAvisos() {
+    try {
+        const a = JSON.parse(localStorage.getItem(CLAVE_AVISOS));
+        return Array.isArray(a) ? a : [];
+    } catch (e) { return []; }
+}
+
+// Guarda la petición. Devuelve false si ese correo ya la había hecho para ese producto.
+function guardarAviso(id, correo) {
+    const avisos = leerAvisos();
+    if (avisos.some((a) => a.id === id && a.correo === correo)) return false;
+    avisos.push({ id, correo, fecha: new Date().toISOString() });
+    localStorage.setItem(CLAVE_AVISOS, JSON.stringify(avisos));
+    return true;
+}
+
+let productoAviso = null; // producto para el que está abierta la ventana
+
+function cerrarAviso() {
+    document.getElementById("modalAviso")?.classList.remove("activo");
+    document.body.style.overflow = "";
+    productoAviso = null;
+}
+
+function crearModalAviso() {
+    const overlay = document.createElement("div");
+    overlay.id = "modalAviso";
+    overlay.className = "aviso-overlay";
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    overlay.setAttribute("aria-labelledby", "avisoTitulo");
+    overlay.innerHTML = `
+        <form class="aviso-modal" novalidate>
+            <h2 id="avisoTitulo">Avísame cuando vuelva</h2>
+            <p id="avisoTexto"></p>
+            <label for="avisoCorreo">Correo electrónico</label>
+            <input id="avisoCorreo" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com">
+            <p class="aviso-error" id="avisoError" role="alert"></p>
+            <div class="aviso-botones">
+                <button type="button" id="avisoCancelar">Cancelar</button>
+                <button type="submit">Avisarme</button>
+            </div>
+        </form>`;
+    document.body.appendChild(overlay);
+
+    overlay.addEventListener("click", (e) => { if (e.target === overlay) cerrarAviso(); });
+    document.getElementById("avisoCancelar").addEventListener("click", cerrarAviso);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") cerrarAviso(); });
+    overlay.querySelector("form").addEventListener("submit", enviarAviso);
+    return overlay;
+}
+
+function abrirAviso(prod) {
+    const overlay = document.getElementById("modalAviso") || crearModalAviso();
+    productoAviso = prod;
+    document.getElementById("avisoTexto").textContent =
+        `${prod.nombre} está agotado. Déjanos tu correo y te avisaremos cuando vuelva a haber stock.`;
+    document.getElementById("avisoCorreo").value = "";
+    document.getElementById("avisoError").textContent = "";
+    overlay.classList.add("activo");
+    document.body.style.overflow = "hidden";
+    document.getElementById("avisoCorreo").focus();
+}
+
+function enviarAviso(e) {
+    e.preventDefault();
+    if (!productoAviso) return;
+    const correo = document.getElementById("avisoCorreo").value.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo)) {
+        document.getElementById("avisoError").textContent = "Escribe un correo electrónico válido.";
+        return;
+    }
+    const nombre = productoAviso.nombre;
+    const nuevo = guardarAviso(productoAviso.id, correo);
+    cerrarAviso();
+    mostrarToast(nuevo
+        ? `Listo: te avisaremos a ${correo} cuando ${nombre} vuelva a estar disponible.`
+        : `Ya habías pedido el aviso de ${nombre} con ese correo.`, 5000);
+}
+
 // Cada botón «Añadir al carrito» lleva los datos del producto en atributos
 // data-* (data-id, data-precio, data-stock...). Su href a la ficha solo se
 // usa si falla el JavaScript.
@@ -132,12 +282,17 @@ document.querySelectorAll(".btn-añadir").forEach((btn) => {
     btn.addEventListener("click", (e) => {
         e.preventDefault();
         const d = btn.dataset;
+        if (parseInt(d.stock, 10) <= 0) {   // agotado: el botón es «Avísame»
+            abrirAviso({ id: d.id, nombre: d.nombre });
+            return;
+        }
         const ok = añadirAlCarrito({
             id: d.id,
             nombre: d.nombre,
             precio: parseFloat(d.precio),
             imagen: d.imagen,
             stock: parseInt(d.stock, 10),
+            stockBase: parseInt(d.stockBase, 10),
             max: parseInt(d.max, 10),
         });
         if (ok) {
@@ -181,8 +336,11 @@ function renderizarCarrito() {
         const limiteGlobal = totalUnidades >= LIMITE_GLOBAL_UNIDADES;
         const bloquearMas = limiteProducto || limiteGlobal;
 
-        let textoLimite = `Límite: ${item.max} uds. por cliente`;
-        if (limiteProducto) textoLimite = `¡Has alcanzado el máximo permitido (${item.max} uds.)!`;
+        const limitadoPorStock = item.disponible !== undefined && item.disponible < item.limite;
+        let textoLimite = limitadoPorStock
+            ? `Quedan ${item.disponible} uds. en stock`
+            : `Límite: ${item.max} uds. por cliente`;
+        if (limiteProducto) textoLimite = limitadoPorStock ? `¡Has cogido todo el stock disponible (${item.max} uds.)!` : `¡Has alcanzado el máximo permitido (${item.max} uds.)!`;
         else if (limiteGlobal) textoLimite = `Límite total del carrito alcanzado (${LIMITE_GLOBAL_UNIDADES} uds.)`;
 
         const nombre = escaparHTML(item.nombre);
@@ -278,17 +436,81 @@ function generarNumeroPedido() {
     return "PCD-" + Date.now().toString().slice(-6);
 }
 
-// Tras un pago correcto: cierra el modal, vacía el carrito y confirma el pedido
-function vaciarTrasPago(mensaje) {
+// Importes del pedido (los mismos que calcula renderizarCarrito)
+function calcularImportes(carrito) {
+    const subtotal = carrito.reduce((s, p) => s + p.precio * p.cantidad, 0);
+    const envio = subtotal >= ENVIO_GRATIS_DESDE ? 0 : ENVIO_BASE;
+    return { subtotal, envio, total: subtotal + envio };
+}
+
+// Antes de cobrar comprueba que sigue habiendo stock de todo lo que hay en el carrito
+// (puede haberse vendido en otra pestaña). Si falta, ajusta el carrito y avisa.
+// Devuelve true si se puede cobrar.
+function revisarStockCarrito() {
+    const avisos = [];
+    const ajustado = [];
+    leerCarrito().forEach((item) => {
+        if (item.cantidad <= item.max) { ajustado.push(item); return; }
+        if (item.max <= 0) {
+            avisos.push(`"${item.nombre}" se ha agotado y lo hemos quitado del carrito.`);
+        } else {
+            avisos.push(`Solo quedan ${item.max} uds. de "${item.nombre}"; hemos ajustado tu pedido.`);
+            ajustado.push({ ...item, cantidad: item.max });
+        }
+    });
+    if (avisos.length === 0) return true;
+    guardarCarrito(ajustado);
+    renderizarCarrito();
+    mostrarToast(avisos.join(" "), 6000);
+    return false;
+}
+
+// Tras un pago correcto: descuenta el stock, guarda los datos del pedido, cierra el
+// modal de pago, vacía el carrito y muestra la ventana «Compra realizada».
+// Devuelve false (y no cobra) si el stock ha cambiado.
+function vaciarTrasPago(metodo) {
+    if (!revisarStockCarrito()) {
+        cerrarModalPago();
+        return false;
+    }
+    const carrito = leerCarrito();
+    const pedido = {
+        numero: generarNumeroPedido(),
+        metodo,
+        unidades: obtenerTotalUnidades(carrito),
+        total: calcularImportes(carrito).total,
+    };
+    descontarStock(carrito);
     cerrarModalPago();
     guardarCarrito([]);
     renderizarCarrito();
-    mostrarToast(mensaje, 5000);
+    mostrarModalCompra(pedido);
+    return true;
+}
+
+/* ---------- Ventana «Compra realizada» ---------- */
+function mostrarModalCompra(pedido) {
+    const modal = document.getElementById("modalCompra");
+    if (!modal) return;
+    document.getElementById("compraNumero").textContent = pedido.numero;
+    document.getElementById("compraMetodo").textContent = pedido.metodo;
+    document.getElementById("compraUnidades").textContent = pedido.unidades;
+    document.getElementById("compraTotal").textContent = formatearEuro(pedido.total);
+    modal.classList.add("activo");
+    document.body.style.overflow = "hidden";
+    document.getElementById("btnCompraVolver").focus();
+}
+
+function cerrarModalCompra() {
+    const modal = document.getElementById("modalCompra");
+    if (!modal || !modal.classList.contains("activo")) return;
+    modal.classList.remove("activo");
+    document.body.style.overflow = "";
 }
 
 // Botones PayPal / Apple Pay / Google Pay (simulados)
 function seleccionarMetodoRapido(metodo) {
-    vaciarTrasPago(`¡Pago completado con ${metodo}! Pedido ${generarNumeroPedido()} confirmado. Gracias por tu compra.`);
+    vaciarTrasPago(metodo);
 }
 
 /* ---------- Validación de la tarjeta (cadena vacía = correcto) ---------- */
@@ -355,14 +577,16 @@ function procesarPago(event) {
     event.preventDefault();
     if (leerCarrito().length === 0) return cerrarModalPago();
     if (!validarPago()) return;
-    document.getElementById("formPago").reset();
-    vaciarTrasPago(`¡Pago con tarjeta realizado con éxito! Pedido ${generarNumeroPedido()} confirmado.`);
+    if (vaciarTrasPago("Tarjeta de crédito")) document.getElementById("formPago").reset();
 }
 
 const modalPago = document.getElementById("modalPago");
 if (modalPago) {
     modalPago.addEventListener("click", function (e) { if (e.target === this) cerrarModalPago(); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") cerrarModalPago(); });
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") { cerrarModalPago(); cerrarModalCompra(); }
+    });
+    document.getElementById("modalCompra")?.addEventListener("click", function (e) { if (e.target === this) cerrarModalCompra(); });
 
     // Al corregir un campo se borra su error para poder volver a enviar
     ["card_holder", "card_number", "card_expiry", "card_cvv"].forEach((id) => {
