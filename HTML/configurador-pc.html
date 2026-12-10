@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Configurador PC | PC Descomponentes</title>
+<meta name="claude:search" content="Configurador interactivo de PC por piezas, con tema oscuro y acentos azules. Permite elegir procesador, placa base, RAM, caja, gráfica, almacenamiento, software, periféricos y más, viendo el precio total en vivo. Incluye botones para reiniciar, guardar, compartir y añadir al carrito. Se parece a una tienda de tecnología tipo PcComponentes.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+  --bg:#070b16; --nav:#0d1b36; --nav2:#0f2142; --card:#141b2e; --border:#232c48;
+  --text:#e8ecf5; --muted:#8b93ab; --accent:#36b0f0; --accent-dark:#1f8fd0;
+  --ok:#3ddc84; --warn:#ffb020; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,Arial,sans-serif;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:50;background:var(--nav)}
+a{color:inherit;text-decoration:none}
+header.topbar{position:sticky;top:0;z-index:40;background:var(--nav);display:flex;align-items:center;
+  justify-content:space-between;padding:14px 28px;border-bottom:1px solid var(--border)}
+.logo{font-weight:800;font-size:1.1rem;letter-spacing:.5px}
+.logo span{color:var(--accent)}
+.topnav{display:flex;gap:24px;font-weight:600;font-size:.95rem}
+.topright{display:flex;align-items:center;gap:16px}
+.btn-login{background:var(--accent);color:#06101f;font-weight:700;border:none;border-radius:8px;padding:9px 18px;cursor:pointer}
+.cart{position:relative;background:var(--card);border:1px solid var(--border);border-radius:50%;width:38px;height:38px;
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.cart .badge{position:absolute;top:-6px;right:-6px;background:var(--accent);color:#06101f;font-size:.65rem;
+  font-weight:800;border-radius:50%;width:18px;height:18px;display:flex;align-items:center;justify-content:center}
+nav.mainnav{background:var(--nav2);display:flex;gap:28px;padding:12px 28px;font-weight:600;font-size:.9rem;
+  border-bottom:2px solid var(--border);overflow-x:auto}
+nav.mainnav a{color:var(--muted);white-space:nowrap}
+nav.mainnav a.active{color:var(--accent)}
+.hero{padding:28px 28px 8px;max-width:1100px}
+.hero h1{margin:0 0 8px;font-size:1.6rem}
+.hero p{color:var(--muted);line-height:1.5;margin:0}
+.wrap{display:flex;gap:22px;padding:22px 28px 60px;max-width:1300px;align-items:flex-start}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tab-btn{background:var(--card);border:1px solid var(--border);color:var(--muted);padding:9px 16px;
+  border-radius:20px;font-weight:600;font-size:.85rem;cursor:pointer}
+.tab-btn.active{background:var(--accent);color:#06101f;border-color:var(--accent)}
+.main{flex:1;min-width:0}
+.note{color:var(--muted);font-size:.85rem;margin-bottom:18px;line-height:1.5}
+.group{margin-bottom:24px}
+.group h3{font-size:.95rem;margin:0 0 10px;color:var(--text)}
+.group h3 .req{color:var(--warn)}
+.options{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.opt{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px;cursor:pointer}
+.opt:hover{border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:#102338}
+.opt .icon{width:36px;height:36px;border-radius:8px;background:var(--nav2);display:flex;align-items:center;
+  justify-content:center;font-size:1.1rem;margin-bottom:8px}
+.opt .name{font-size:.85rem;font-weight:600;margin-bottom:4px;line-height:1.3}
+.opt .price{color:var(--accent);font-weight:700;font-size:.9rem}
+.opt .pick{margin-top:8px;font-size:.75rem;font-weight:700;color:var(--muted)}
+.opt.sel .pick{color:var(--ok)}
+aside.summary{width:300px;flex-shrink:0;background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:18px;position:sticky;top:84px}
+aside.summary h2{font-size:1.05rem;margin:0 0 4px}
+.sumlinks{display:flex;gap:10px;font-size:.78rem;color:var(--accent);margin-bottom:14px;cursor:pointer}
+.sumlist{max-height:260px;overflow-y:auto;margin-bottom:12px}
+.sumitem{display:flex;justify-content:space-between;font-size:.8rem;padding:6px 0;border-bottom:1px dashed var(--border);gap:8px}
+.sumitem .g{color:var(--muted)}
+.empty{color:var(--muted);font-size:.82rem;line-height:1.5;padding:10px 0}
+.warn{background:#2a1d10;border:1px solid var(--warn);color:var(--warn);font-size:.78rem;border-radius:8px;
+  padding:8px 10px;margin-bottom:12px;line-height:1.4}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0;font-weight:700}
+.total span:last-child{color:var(--accent);font-size:1.3rem}
+.btn-cart{width:100%;background:var(--accent);color:#06101f;border:none;border-radius:8px;padding:12px;
+  font-weight:800;cursor:pointer;font-size:.95rem}
+.btn-cart:disabled{background:#2a3350;color:var(--muted);cursor:not-allowed}
+.shipnote{color:var(--muted);font-size:.72rem;margin-top:10px;line-height:1.4}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--accent);
+  color:#06101f;font-weight:700;padding:12px 22px;border-radius:10px;opacity:0;transition:.25s;z-index:60;
+  padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{background:var(--nav);text-align:center;padding:26px;color:var(--muted);font-size:.85rem;
+  border-top:1px solid var(--border)}
+footer b{color:var(--text)}
+@media(max-width:860px){.wrap{flex-direction:column}aside.summary{width:100%;position:static}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">PC <span>DESCOMPONENTES</span></div>
+  <div class="topnav"><a href="#">Inicio</a><a href="#">Nosotros</a><a href="#">Contacto</a></div>
+  <div class="topright">
+    <button class="btn-login">Iniciar sesión</button>
+    <div class="cart">🛒<span class="badge" id="cartBadge" style="display:none">0</span></div>
+  </div>
+</header>
+<nav class="mainnav">
+  <a href="#">Componentes</a><a href="#">Ordenadores y portátiles</a><a href="#">Periféricos</a>
+  <a href="#">Monitores</a><a href="#">Gaming</a><a href="#" class="active">Configurador PC</a><a href="#">Ofertas</a>
+</nav>
+<div class="hero">
+  <h1>Configurador de PC a medida</h1>
+  <p>Elige las piezas de tu ordenador una a una, mira el presupuesto en tiempo real y añádelo al carrito cuando esté listo.</p>
+</div>
+<div class="wrap">
+  <div class="main">
+    <div class="tabs" id="tabs"></div>
+    <div id="content"></div>
+  </div>
+  <aside class="summary">
+    <h2>Mi configuración</h2>
+    <div class="sumlinks">
+      <span onclick="resetAll()">Reiniciar</span><span onclick="shareConfig()">Compartir</span><span onclick="saveConfig()">Guardar</span>
+    </div>
+    <div id="sumlist"></div>
+    <div id="warnbox"></div>
+    <div class="total"><span>Total</span><span id="totalval">0,00 €</span></div>
+    <button class="btn-cart" id="cartBtn" onclick="addToCart()">Añadir al carrito</button>
+    <div class="shipnote">La fecha estimada de entrega se mostrará al finalizar la compra. Montaje con garantía de 3 años.</div>
+  </aside>
+</div>
+<footer><b>PC DESCOMPONENTES</b> — Tu tecnología, tus reglas.</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA={
+ base:{label:"Componentes base",note:"Los componentes base son los imprescindibles para un montaje funcional.",groups:[
+  {id:"cpu",name:"Procesador",req:1,icon:"🧠",opts:[{n:"AMD Ryzen 5 5600",p:149},{n:"AMD Ryzen 7 7800X3D",p:369},{n:"Intel Core i5-14400F",p:179},{n:"Intel Core i7-14700K",p:399}]},
+  {id:"mobo",name:"Placa base",req:1,icon:"🔌",opts:[{n:"MSI B550M PRO-VDH",p:89},{n:"ASUS TUF B650-PLUS",p:179},{n:"Gigabyte B760M DS3H",p:109},{n:"ASRock Z790 Pro RS",p:199}]},
+  {id:"ram",name:"Memoria RAM",req:1,icon:"💾",opts:[{n:"16GB DDR4 3200MHz",p:39},{n:"32GB DDR4 3600MHz",p:79},{n:"32GB DDR5 6000MHz",p:109},{n:"64GB DDR5 6000MHz",p:219}]},
+  {id:"case",name:"Caja/Torre",req:1,icon:"🖥️",opts:[{n:"Corsair 4000D Airflow",p:99},{n:"NZXT H5 Flow",p:89},{n:"Lian Li Lancool 216",p:109},{n:"PcCom Essential Mesh",p:59}]},
+  {id:"liquid",name:"Refrigeración líquida",req:0,icon:"💧",opts:[{n:"Corsair H100i 240mm",p:119},{n:"NZXT Kraken 280",p:159}]},
+  {id:"aircool",name:"Refrigeración CPU",req:0,icon:"🌀",opts:[{n:"Cooler Master Hyper 212",p:29},{n:"Noctua NH-U12S",p:69}]},
+  {id:"psu",name:"Fuente de alimentación",req:0,icon:"⚡",opts:[{n:"Corsair RM650 Gold",p:89},{n:"MSI MAG A750BN",p:79}]}
+ ]},
+ gpu:{label:"Gráfica",note:"Indispensable si vas a jugar o buscas rendimiento en diseño y edición.",groups:[
+  {id:"gpu",name:"Tarjeta gráfica",req:0,icon:"🎮",opts:[{n:"NVIDIA RTX 4060 8GB",p:299},{n:"NVIDIA RTX 4070 Super",p:599},{n:"AMD RX 7700 XT",p:449},{n:"NVIDIA RTX 4090 24GB",p:1799}]}
+ ]},
+ storage:{label:"Almacenamiento",note:"Esencial para guardar fotos, vídeos y videojuegos.",groups:[
+  {id:"disk1",name:"Disco duro",req:0,icon:"💿",opts:[{n:"SSD NVMe 500GB",p:39},{n:"SSD NVMe 1TB",p:69},{n:"HDD 2TB 7200rpm",p:49}]},
+  {id:"disk2",name:"Disco duro 2",req:0,icon:"💿",opts:[{n:"SSD NVMe 1TB",p:69},{n:"HDD 4TB 7200rpm",p:89}]}
+ ]},
+ software:{label:"Software",note:"Añade el software necesario para tu configuración.",groups:[
+  {id:"os",name:"Sistema operativo",req:0,icon:"🪟",opts:[{n:"Windows 11 Home",p:109},{n:"Windows 11 Pro",p:159}]},
+  {id:"office",name:"Microsoft Office / 365",req:0,icon:"📄",opts:[{n:"Office Home & Student 2024",p:139},{n:"Microsoft 365 Personal (1 año)",p:69}]}
+ ]},
+ others:{label:"Otros componentes",note:"Pequeños extras que completan tu equipo.",groups:[
+  {id:"sound",name:"Tarjeta de sonido",req:0,icon:"🔊",opts:[{n:"Creative Sound Blaster Z",p:79}]},
+  {id:"reader",name:"Lector tarjetas/frontal",req:0,icon:"🗂️",opts:[{n:"Panel frontal USB-C + SD",p:19}]},
+  {id:"dvd",name:"Grabadora DVD",req:0,icon:"💽",opts:[{n:"Grabadora DVD/CD interna",p:25}]},
+  {id:"fan1",name:"Ventiladores suplementarios",req:0,icon:"🌬️",opts:[{n:"Pack 3 ventiladores ARGB",p:39}]},
+  {id:"fan2",name:"Ventiladores suplementarios 2",req:0,icon:"🌬️",opts:[{n:"Pack 3 ventiladores ARGB",p:39}]},
+  {id:"wifi",name:"Adaptador red/WiFi",req:0,icon:"📶",opts:[{n:"Adaptador WiFi 6 PCIe",p:29}]}
+ ]},
+ peripherals:{label:"Periféricos",note:"Todo lo que necesitas para completar tu puesto.",groups:[
+  {id:"monitor",name:"Monitor",req:0,icon:"🖥️",opts:[{n:'Monitor 24" 165Hz',p:149},{n:'Monitor 27" 4K',p:349}]},
+  {id:"keyboard",name:"Teclado",req:0,icon:"⌨️",opts:[{n:"Teclado mecánico RGB",p:59}]},
+  {id:"mouse",name:"Ratón",req:0,icon:"🖱️",opts:[{n:"Ratón gaming inalámbrico",p:49}]},
+  {id:"headset",name:"Auriculares",req:0,icon:"🎧",opts:[{n:"Auriculares gaming 7.1",p:69}]},
+  {id:"speakers",name:"Altavoces",req:0,icon:"🔈",opts:[{n:"Altavoces 2.1",p:45}]},
+  {id:"mic",name:"Micrófonos",req:0,icon:"🎙️",opts:[{n:"Micrófono USB",p:59}]},
+  {id:"chair",name:"Sillas",req:0,icon:"🪑",opts:[{n:"Silla gaming ergonómica",p:179}]}
+ ]}
+};
+let active="base", sel={}, cart=0;
+const fmt=v=>v.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
+function renderTabs(){
+  document.getElementById('tabs').innerHTML=Object.keys(DATA).map(k=>
+    `<button class="tab-btn ${k===active?'active':''}" onclick="setTab('${k}')">${DATA[k].label}</button>`).join('');
+}
+function setTab(k){active=k;render();}
+function pick(gid,idx){ sel[gid]=(sel[gid]===idx)?null:idx; render(); }
+function renderContent(){
+  const cat=DATA[active];
+  let html=`<div class="note">${cat.note}</div>`;
+  cat.groups.forEach(g=>{
+    html+=`<div class="group"><h3>${g.name.toUpperCase()} ${g.req?'<span class="req">*</span>':''}</h3><div class="options">`;
+    g.opts.forEach((o,i)=>{
+      const isSel=sel[g.id]===i;
+      html+=`<div class="opt ${isSel?'sel':''}" onclick="pick('${g.id}',${i})">
+        <div class="icon">${g.icon}</div><div class="name">${o.n}</div><div class="price">${fmt(o.p)}</div>
+        <div class="pick">${isSel?'✓ Seleccionado':'Seleccionar'}</div></div>`;
+    });
+    html+=`</div></div>`;
+  });
+  document.getElementById('content').innerHTML=html;
+}
+function renderSummary(){
+  let items=[], total=0, missing=[];
+  Object.keys(DATA).forEach(k=>DATA[k].groups.forEach(g=>{
+    const i=sel[g.id];
+    if(i!=null){ const o=g.opts[i]; items.push({g:g.name,n:o.n,p:o.p}); total+=o.p; }
+    else if(g.req) missing.push(g.name);
+  }));
+  const list=document.getElementById('sumlist');
+  list.innerHTML = items.length
+    ? items.map(it=>`<div class="sumitem"><span class="g">${it.g}: ${it.n}</span><span>${fmt(it.p)}</span></div>`).join('')
+    : `<div class="empty">Aún no has seleccionado ningún componente. Empieza por los componentes base.</div>`;
+  document.getElementById('totalval').textContent=fmt(total);
+  const warnbox=document.getElementById('warnbox'), btn=document.getElementById('cartBtn');
+  if(missing.length){
+    warnbox.innerHTML=`<div class="warn">Faltan componentes obligatorios: ${missing.join(', ')}.</div>`;
+    btn.disabled=true;
+  } else { warnbox.innerHTML=''; btn.disabled=false; }
+}
+function render(){ renderTabs(); renderContent(); renderSummary(); }
+function resetAll(){ sel={}; render(); toast('Configuración reiniciada'); }
+function saveConfig(){ toast('Configuración guardada'); }
+function shareConfig(){
+  try{ navigator.clipboard.writeText(location.href).then(()=>toast('Enlace copiado al portapapeles')).catch(()=>toast('No se pudo copiar el enlace')); }
+  catch(e){ toast('No se pudo copiar el enlace'); }
+}
+function addToCart(){
+  cart++; const b=document.getElementById('cartBadge');
+  b.style.display='flex'; b.textContent=cart; toast('Configuración añadida al carrito');
+}
+let toastTimer;
+function toast(msg){
+  const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),2200);
+}
+render();
+</script>
+</body>
+</html>
