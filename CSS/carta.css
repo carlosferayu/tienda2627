@@ -401,4 +401,5 @@ body {
 
 .contenedorCartas .carta .descripcionProd .precio span.precio-oferta {
     color: #c40000; /* mismo recuadro que los demás precios, con el número en rojo */
+    font-weight: bold;
 }

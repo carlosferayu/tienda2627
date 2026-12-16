@@ -1,8 +1,7 @@
+
 /* ==========================================================
    NOSOTROS.CSS
    Diseño exclusivo del contenido de la página Nosotros.
-   El header, las categorías y el footer se controlan desde
-   estilos.css para que sean iguales en toda la web.
    ========================================================== */
 
 /* CONFIGURACIÓN GENERAL */
@@ -92,7 +91,64 @@ main.pagina-nosotros {
     background-color: #0056b3;
 }
 
-/* DISEÑO RESPONSIVE */
+/* ==========================================================
+   NUESTROS CEOS
+   ========================================================== */
+
+.nosotros-ceos {
+    text-align: center;
+}
+
+.ceos-grid {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.ceo {
+    width: 40% !important;
+    min-height: auto !important;
+    text-align: center;
+    border-left: none !important;
+    border: 1px solid #30363d;
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.ceo img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #007bff;
+    margin-bottom: 15px;
+}
+
+.ceo h3 {
+    margin-bottom: 5px;
+}
+
+.ceo span {
+    display: block;
+    color: #00aaff;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.ceo p {
+    text-align: center;
+}
+
+.ceo:hover {
+    border-color: #00aaff !important;
+}
+
+/* ==========================================================
+   DISEÑO RESPONSIVE
+   ========================================================== */
+
 @media screen and (max-width: 700px) {
 
     main.pagina-nosotros {
@@ -110,5 +166,9 @@ main.pagina-nosotros {
 
     .pagina-nosotros h2 {
         font-size: 22px;
+    }
+
+    .ceo {
+        width: 100% !important;
     }
 }
