@@ -124,7 +124,7 @@
 
         </div>
 
-        <div class="toast" id="toast"></div>
+        <div class="toast" id="cfgToast"></div>
 
     </div>
 
@@ -455,7 +455,6 @@
 
         let active = "base";
         let sel = {};
-        let cart = 0;
 
         const fmt = v => v.toLocaleString("es-ES", {
             minimumFractionDigits: 2,
@@ -629,22 +628,43 @@
             }
         }
 
+        // Guarda la configuración como un producto en el carrito de la tienda (../JS/carrito.js)
         function addToCart() {
-            cart++;
+            const elegidos = [];
+            let total = 0;
 
-            const contador = document.getElementById("contadorCarrito");
+            Object.values(DATA).forEach(categoria => {
+                categoria.groups.forEach(g => {
+                    const i = sel[g.id];
 
-            if (contador) {
-                contador.textContent = cart;
+                    if (i != null) {
+                        elegidos.push(g.opts[i]);
+                        total += g.opts[i].p;
+                    }
+                });
+            });
+
+            const nombre = "PC a medida: " + elegidos.map(o => o.n).join(", ");
+
+            const ok = añadirAlCarrito({
+                id: "cfg-" + nombre,   // misma configuración = mismo producto
+                nombre: nombre,
+                precio: total,
+                imagen: "../IMG/Productos/PCs/producto4.png",
+                stock: 99,
+                stockBase: 99,         // se monta por encargo
+                max: 5
+            });
+
+            if (ok) {
+                toast("Configuración añadida al carrito");
             }
-
-            toast("Configuración añadida al carrito");
         }
 
         let toastTimer;
 
         function toast(msg) {
-            const t = document.getElementById("toast");
+            const t = document.getElementById("cfgToast");
 
             t.textContent = msg;
             t.classList.add("show");

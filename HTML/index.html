@@ -10,6 +10,18 @@
     <link rel="stylesheet" href="../CSS/estilos.css">
     <link rel="stylesheet" href="../CSS/bienvenida.css">
     <link rel="stylesheet" href="../CSS/carta.css">
+    <!-- «Más info» es un <button> dentro de un <form>: display:contents hace que el formulario no
+         afecte al diseño de la carta. Estilo de botón con la misma paleta naranja de masinfo.css;
+         se puede mover a carta.css. -->
+    <style>
+        .form-mas-info { display: contents; }
+        .form-mas-info .btn-mas-info {
+            display: inline-block; padding: 10px 18px; border: 2px solid #ff6000; border-radius: 10px;
+            background: #ff6000; color: #fff; font: inherit; font-weight: 700; text-align: center;
+            cursor: pointer; transition: background .15s, border-color .15s;
+        }
+        .form-mas-info .btn-mas-info:hover, .form-mas-info .btn-mas-info:focus-visible { background: #e05500; border-color: #e05500; }
+    </style>
 </head>
 <body>
         <!-- RECUADRO DE BIENVENIDA -->
@@ -127,12 +139,13 @@
 				     - en la carta: data-marca, data-oferta y data-categorias (filtros.js)
 				     - en «Añadir al carrito»: id, nombre, precio, imagen, stock y límite por
 				       cliente (carrito.js). Deben coincidir con ../ordenadores.json. -->
-				<!-- DDAV-34: «Más info» (y la foto de cada carta) llevan a la ficha común de artículos,
-				     producto.html?id=<id>. Esa página la está haciendo otro compañero: si la llama de otra
-				     forma, hay que cambiar aquí los enlaces. Sus datos están en ../ordenadores.json (mismo id). -->
+				<!-- «Más info»: cada carta envía un formulario GET a masinfo.html con dos campos ocultos:
+				     categoria (ordenadores, monitores…) e id (nº del producto DENTRO de su categoría: 1, 2, 3…).
+				     ../JS/masinfo.js usa ese par para pintar la ficha; los productos nuevos hay que darlos de alta
+				     también allí. La foto de cada carta lleva al mismo sitio. -->
 				<div class="carta" data-id="p1" data-marca="asus" data-oferta="false" data-categorias="ordenadores">
 					<div class="imagenProd">
-						<a href="producto.html?id=p1" title="Ver la ficha de NovaWork Studio i5">
+						<a href="masinfo.html?categoria=ordenadores&amp;id=1" title="Ver la ficha de NovaWork Studio i5">
 							<img src="../IMG/Productos/PCs/producto1.webp" alt="NovaWork Studio i5" />
 						</a>
 					</div>
@@ -148,12 +161,16 @@
 						</div>
 						<a href="#" class="btn-añadir" data-id="p1" data-nombre="NovaWork Studio i5" data-precio="609" data-imagen="../IMG/Productos/PCs/producto1.webp" data-stock="23" data-max="5" aria-label="Añadir NovaWork Studio i5 al carrito">
     					<img src="../IMG/Logos/carrito-de-compras.png" alt="" width="24" height="24"></a>
-						<a href="producto.html?id=p1" class="btn-mas-info">Más info</a>	
+						<form action="masinfo.html" method="get" class="form-mas-info">
+							<input type="hidden" name="categoria" value="ordenadores">
+							<input type="hidden" name="id" value="1">
+							<button type="submit" class="btn-mas-info">Más info</button>
+						</form>
 					</div>
 				</div>
 				<div class="carta" data-id="p2" data-marca="msi" data-oferta="false" data-categorias="ordenadores">
 					<div class="imagenProd">
-						<a href="producto.html?id=p2" title="Ver la ficha de Aether Mini S1">
+						<a href="masinfo.html?categoria=ordenadores&amp;id=2" title="Ver la ficha de Aether Mini S1">
 							<img src="../IMG/Productos/PCs/producto2.webp" alt="Aether Mini S1" />
 						</a>
 					</div>
@@ -169,12 +186,16 @@
 						</div>
 						<a href="#" class="btn-añadir" data-id="p2" data-nombre="Aether Mini S1" data-precio="777.77" data-imagen="../IMG/Productos/PCs/producto2.webp" data-stock="3" data-max="3" aria-label="Añadir al carrito">
     					<img src="../IMG/Logos/carrito-de-compras.png" alt="" width="24" height="24"></a>
-						<a href="producto.html?id=p2" class="btn-mas-info">Más info</a>
+						<form action="masinfo.html" method="get" class="form-mas-info">
+							<input type="hidden" name="categoria" value="ordenadores">
+							<input type="hidden" name="id" value="2">
+							<button type="submit" class="btn-mas-info">Más info</button>
+						</form>
 					</div>
 				</div>
 				<div class="carta" data-id="p3" data-marca="gigabyte" data-oferta="true" data-categorias="ordenadores">
 					<div class="imagenProd">
-						<a href="producto.html?id=p3" title="Ver la ficha de TitanCore Workstation Z9">
+						<a href="masinfo.html?categoria=ordenadores&amp;id=3" title="Ver la ficha de TitanCore Workstation Z9">
 							<img src="../IMG/Productos/PCs/producto3.webp" alt="TitanCore Workstation Z9" />
 						</a>
 					</div>
@@ -182,7 +203,7 @@
 						<h2>TitanCore Workstation Z9</h2>
 						<div class="precio">
 							<h3>Oferta:</h3>
-							<span>69.69€</span>
+							<s class="precio-normal" aria-label="Precio normal 89.99€">89.99€</s><span class="precio-oferta">69.69€</span>
 						</div>
 						<div class="stock">
 							<h3>Cantidad:</h3>
@@ -190,12 +211,16 @@
 						</div>
 						<a href="#" class="btn-añadir" data-id="p3" data-nombre="TitanCore Workstation Z9" data-precio="69.69" data-imagen="../IMG/Productos/PCs/producto3.webp" data-stock="5" data-max="5" aria-label="Añadir al carrito">
     					<img src="../IMG/Logos/carrito-de-compras.png" alt="" width="24" height="24"></a>
-						<a href="producto.html?id=p3" class="btn-mas-info">Más info</a>
+						<form action="masinfo.html" method="get" class="form-mas-info">
+							<input type="hidden" name="categoria" value="ordenadores">
+							<input type="hidden" name="id" value="3">
+							<button type="submit" class="btn-mas-info">Más info</button>
+						</form>
 					</div>
 				</div>
 				<div class="carta" data-id="p4" data-marca="corsair" data-oferta="true" data-categorias="ordenadores gaming">
 					<div class="imagenProd">
-						<a href="producto.html?id=p4" title="Ver la ficha de Vortex Gaming Pro X7">
+						<a href="masinfo.html?categoria=ordenadores&amp;id=4" title="Ver la ficha de Vortex Gaming Pro X7">
 							<img src="../IMG/Productos/PCs/producto4.png" alt="Vortex Gaming Pro X7" />
 						</a>
 					</div>
@@ -203,7 +228,7 @@
 						<h2>Vortex Gaming Pro X7</h2>
 						<div class="precio">
 							<h3>Oferta:</h3>
-							<span>33.33€</span>
+							<s class="precio-normal" aria-label="Precio normal 49.99€">49.99€</s><span class="precio-oferta">33.33€</span>
 						</div>
 						<div class="stock">
 							<h3>Cantidad:</h3>
@@ -211,13 +236,17 @@
 						</div>
 						<a href="#" class="btn-añadir" data-id="p4" data-nombre="Vortex Gaming Pro X7" data-precio="33.33" data-imagen="../IMG/Productos/PCs/producto4.png" data-stock="33" data-max="10" aria-label="Añadir al carrito">
     					<img src="../IMG/Logos/carrito-de-compras.png" alt="" width="24" height="24"></a>
-						<a href="producto.html?id=p4" class="btn-mas-info">Más info</a>
+						<form action="masinfo.html" method="get" class="form-mas-info">
+							<input type="hidden" name="categoria" value="ordenadores">
+							<input type="hidden" name="id" value="4">
+							<button type="submit" class="btn-mas-info">Más info</button>
+						</form>
 					</div>
 				</div>
 				<!-- PcCom Lite AMD Ryzen 5 5500 / 16GB / 500GB SSD / RTX 3050 (modelo real de PcComponentes) -->
 				<div class="carta" data-id="p5" data-marca="pccom" data-oferta="false" data-categorias="ordenadores gaming">
 					<div class="imagenProd">
-						<a href="producto.html?id=p5" title="Ver la ficha de PcCom Lite RTX 3050">
+						<a href="masinfo.html?categoria=ordenadores&amp;id=5" title="Ver la ficha de PcCom Lite RTX 3050">
 							<img src="../IMG/Productos/PCs/producto5.webp" alt="PcCom Lite RTX 3050" />
 						</a>
 					</div>
@@ -231,15 +260,19 @@
 							<h3>Cantidad:</h3>
 							<span>12 unidades</span>
 						</div>
-						<a href="#" class="btn-añadir" data-id="p4" data-nombre="Vortex Gaming Pro X7" data-precio="33.33" data-imagen="../IMG/Productos/PCs/producto4.png" data-stock="33" data-max="10" aria-label="Añadir al carrito">
+						<a href="#" class="btn-añadir" data-id="p5" data-nombre="PcCom Lite RTX 3050" data-precio="849" data-imagen="../IMG/Productos/PCs/producto5.webp" data-stock="12" data-max="3" aria-label="Añadir PcCom Lite RTX 3050 al carrito">
     					<img src="../IMG/Logos/carrito-de-compras.png" alt="" width="24" height="24"></a>
-						<a href="producto.html?id=p5" class="btn-mas-info">Más info</a>
+						<form action="masinfo.html" method="get" class="form-mas-info">
+							<input type="hidden" name="categoria" value="ordenadores">
+							<input type="hidden" name="id" value="5">
+							<button type="submit" class="btn-mas-info">Más info</button>
+						</form>
 					</div>
 				</div>
 				<!-- PcCom Lite V2 AMD Ryzen 5 5500 / 16GB / 1TB SSD / RTX 4060 (modelo real de PcComponentes) -->
 				<div class="carta" data-id="p6" data-marca="pccom" data-oferta="false" data-categorias="ordenadores gaming">
 					<div class="imagenProd">
-						<a href="producto.html?id=p6" title="Ver la ficha de PcCom Lite V2 RTX 4060">
+						<a href="masinfo.html?categoria=ordenadores&amp;id=6" title="Ver la ficha de PcCom Lite V2 RTX 4060">
 							<img src="../IMG/Productos/PCs/producto6.webp" alt="PcCom Lite V2 RTX 4060" />
 						</a>
 					</div>
@@ -255,13 +288,17 @@
 						</div>
 						<a href="#" class="btn-añadir" data-id="p6" data-nombre="PcCom Lite V2 RTX 4060" data-precio="1159" data-imagen="../IMG/Productos/PCs/producto6.webp" data-stock="8" data-max="3" aria-label="Añadir al carrito">
     					<img src="../IMG/Logos/carrito-de-compras.png" alt="" width="24" height="24"></a>
-						<a href="producto.html?id=p6" class="btn-mas-info">Más info</a>
+						<form action="masinfo.html" method="get" class="form-mas-info">
+							<input type="hidden" name="categoria" value="ordenadores">
+							<input type="hidden" name="id" value="6">
+							<button type="submit" class="btn-mas-info">Más info</button>
+						</form>
 					</div>
 				</div>
 				<!-- MONITORES -->
 <div class="carta" data-id="m1" data-marca="asus" data-oferta="false" data-categorias="monitores">
     <div class="imagenProd">
-        <a href="producto.html?id=m1">
+        <a href="masinfo.html?categoria=monitores&amp;id=1">
             <img src="../IMG/Productos/Monitores/monitor1.png" alt="ASUS Monitor Gaming 24">
         </a>
     </div>
@@ -276,34 +313,42 @@
            data-imagen="../IMG/Productos/Monitores/monitor1.png"
            data-stock="10"
            data-max="3">Añadir al carrito</a>
-        <a href="producto.html?id=m1" class="btn-mas-info">Más info</a>
+        <form action="masinfo.html" method="get" class="form-mas-info">
+        	<input type="hidden" name="categoria" value="monitores">
+        	<input type="hidden" name="id" value="1">
+        	<button type="submit" class="btn-mas-info">Más info</button>
+        </form>
     </div>
 </div>
 
 <div class="carta" data-id="m2" data-marca="msi" data-oferta="true" data-categorias="monitores">
     <div class="imagenProd">
-        <a href="producto.html?id=m2">
+        <a href="masinfo.html?categoria=monitores&amp;id=2">
             <img src="../IMG/Productos/Monitores/monitor2.avif" alt="MSI Monitor Gaming 27">
         </a>
     </div>
     <div class="descripcionProd">
         <h2>MSI Monitor Gaming 27</h2>
-        <div class="precio"><h3>Oferta:</h3><span>229€</span></div>
+        <div class="precio"><h3>Oferta:</h3><s class="precio-normal" aria-label="Precio normal 279€">279€</s><span class="precio-oferta">229€</span></div>
         <div class="stock"><h3>Cantidad:</h3><span>7 unidades</span></div>
         <a href="producto.html?id=m2" class="btn-añadir"
            data-id="m2"
            data-nombre="MSI Monitor Gaming 27"
            data-precio="229"
-           data-imagen="../IMG/Productos/Monitores/monitor3.avif"
+           data-imagen="../IMG/Productos/Monitores/monitor2.avif"
            data-stock="7"
            data-max="3">Añadir al carrito</a>
-        <a href="producto.html?id=m2" class="btn-mas-info">Más info</a>
+        <form action="masinfo.html" method="get" class="form-mas-info">
+        	<input type="hidden" name="categoria" value="monitores">
+        	<input type="hidden" name="id" value="2">
+        	<button type="submit" class="btn-mas-info">Más info</button>
+        </form>
     </div>
 </div>
 
 <div class="carta" data-id="m3" data-marca="gigabyte" data-oferta="false" data-categorias="monitores">
     <div class="imagenProd">
-        <a href="producto.html?id=m3">
+        <a href="masinfo.html?categoria=monitores&amp;id=3">
             <img src="../IMG/Productos/Monitores/monitor3.avif" alt="Gigabyte Monitor UltraWide">
         </a>
     </div>
@@ -318,13 +363,17 @@
            data-imagen="../IMG/Productos/Monitores/monitor3.avif"
            data-stock="5"
            data-max="2">Añadir al carrito</a>
-        <a href="producto.html?id=m3" class="btn-mas-info">Más info</a>
+        <form action="masinfo.html" method="get" class="form-mas-info">
+        	<input type="hidden" name="categoria" value="monitores">
+        	<input type="hidden" name="id" value="3">
+        	<button type="submit" class="btn-mas-info">Más info</button>
+        </form>
     </div>
 </div>
 
 <div class="carta" data-id="m4" data-marca="corsair" data-oferta="false" data-categorias="monitores">
     <div class="imagenProd">
-        <a href="producto.html?id=m4" title="Ver la ficha de Corsair Monitor Pro 32">
+        <a href="masinfo.html?categoria=monitores&amp;id=4" title="Ver la ficha de Corsair Monitor Pro 32">
             <img src="../IMG/Productos/Monitores/monitor4.png" alt="Corsair Monitor Pro 32">
         </a>
     </div>
@@ -343,17 +392,21 @@
            data-id="m4"
            data-nombre="Corsair Monitor Pro 32"
            data-precio="429"
-           data-imagen="../IMG/Productos/Monitores/monitor4.webp"
+           data-imagen="../IMG/Productos/Monitores/monitor4.png"
            data-stock="6"
            data-max="2">
             Añadir al carrito
         </a>
-        <a href="producto.html?id=m4" class="btn-mas-info">Más info</a>
+        <form action="masinfo.html" method="get" class="form-mas-info">
+        	<input type="hidden" name="categoria" value="monitores">
+        	<input type="hidden" name="id" value="4">
+        	<button type="submit" class="btn-mas-info">Más info</button>
+        </form>
     </div>
 </div>
 <div class="carta" data-id="m5" data-marca="asus" data-oferta="true" data-categorias="monitores">
     <div class="imagenProd">
-        <a href="producto.html?id=m5" title="Ver la ficha de ASUS TUF Gaming 27">
+        <a href="masinfo.html?categoria=monitores&amp;id=5" title="Ver la ficha de ASUS TUF Gaming 27">
             <img src="../IMG/Productos/Monitores/monitor5.png" alt="ASUS TUF Gaming 27">
         </a>
     </div>
@@ -361,7 +414,7 @@
         <h2>ASUS TUF Gaming 27</h2>
         <div class="precio">
             <h3>Oferta:</h3>
-            <span>259€</span>
+            <s class="precio-normal" aria-label="Precio normal 319€">319€</s><span class="precio-oferta">259€</span>
         </div>
         <div class="stock">
             <h3>Cantidad:</h3>
@@ -372,17 +425,21 @@
            data-id="m5"
            data-nombre="ASUS TUF Gaming 27"
            data-precio="259"
-           data-imagen="../IMG/Productos/Monitores/monitor5.webp"
+           data-imagen="../IMG/Productos/Monitores/monitor5.png"
            data-stock="9"
            data-max="3">
             Añadir al carrito
         </a>
-        <a href="producto.html?id=m5" class="btn-mas-info">Más info</a>
+        <form action="masinfo.html" method="get" class="form-mas-info">
+        	<input type="hidden" name="categoria" value="monitores">
+        	<input type="hidden" name="id" value="5">
+        	<button type="submit" class="btn-mas-info">Más info</button>
+        </form>
     </div>
 </div>
 <div class="carta" data-id="m6" data-marca="msi" data-oferta="false" data-categorias="monitores">
     <div class="imagenProd">
-        <a href="producto.html?id=m6" title="Ver la ficha de MSI Optix 34">
+        <a href="masinfo.html?categoria=monitores&amp;id=6" title="Ver la ficha de MSI Optix 34">
             <img src="../IMG/Productos/Monitores/monitor6.webp" alt="MSI Optix 34">
         </a>
     </div>
@@ -406,7 +463,11 @@
            data-max="2">
             Añadir al carrito
         </a>
-        <a href="producto.html?id=m6" class="btn-mas-info">Más info</a>
+        <form action="masinfo.html" method="get" class="form-mas-info">
+        	<input type="hidden" name="categoria" value="monitores">
+        	<input type="hidden" name="id" value="6">
+        	<button type="submit" class="btn-mas-info">Más info</button>
+        </form>
     </div>
 </div>
 
